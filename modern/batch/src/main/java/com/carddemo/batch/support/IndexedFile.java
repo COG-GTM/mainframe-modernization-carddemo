@@ -40,6 +40,9 @@ public final class IndexedFile<R> implements AutoCloseable {
     public static <R> IndexedFile<R> open(Path path, String ddName, int recordLength, Function<String, R> parser,
                                           Function<R, String> keyOf, Function<R, String> formatter,
                                           boolean update, String openError) {
+        if (update && Files.exists(path) && !Files.isWritable(path)) {
+            throw Abend.fileStatus(openError, "37");
+        }
         IndexedFile<R> file = new IndexedFile<>(path, ddName, keyOf, formatter, update);
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.ISO_8859_1)) {
             String line;
