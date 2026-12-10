@@ -13,7 +13,7 @@ from pathlib import Path
 
 _C_MARK = re.compile(r"/\* Line: (\d+)\s*: (\S+)(?:\s+(\S+))?\s*: (\S+) \*/")
 _TRACE = re.compile(
-    r"^Program-Id:\s+(\S+)\s+(?:(Paragraph|Section|Entry|Exit):\s+(\S+)|(\S+))\s+Line:\s+(\d+)")
+    r"^Program-Id:\s+(\S+)\s+(?:(Paragraph|Section|Entry|Exit):\s+(\S+)|(\S+(?: \S+)*))\s+Line:\s+(\d+)")
 
 
 def _universe(src_dir: Path, program: str):
