@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -106,5 +107,17 @@ class CobolDecimalTest {
     void db2TimestampUsesClockZone() {
         Clock clock = Clock.fixed(Instant.parse("2022-12-31T23:59:59.999Z"), ZoneOffset.ofHours(2));
         assertEquals("2023-01-01-01.59.59.990000", CobolDecimal.db2Timestamp(clock));
+    }
+
+    @Test
+    void db2TimestampIgnoresDefaultLocaleDigits() {
+        Locale saved = Locale.getDefault();
+        Locale.setDefault(Locale.forLanguageTag("ar-EG-u-nu-arab"));
+        try {
+            Clock clock = Clock.fixed(Instant.parse("2022-07-18T14:05:09.876Z"), ZoneOffset.UTC);
+            assertEquals("2022-07-18-14.05.09.870000", CobolDecimal.db2Timestamp(clock));
+        } finally {
+            Locale.setDefault(saved);
+        }
     }
 }

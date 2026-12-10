@@ -5,6 +5,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -209,7 +210,7 @@ public final class CobolDecimal {
      */
     public static String db2Timestamp(Clock clock) {
         LocalDateTime now = LocalDateTime.now(clock);
-        return String.format("%04d-%02d-%02d-%02d.%02d.%02d.%02d0000",
+        return String.format(Locale.ROOT, "%04d-%02d-%02d-%02d.%02d.%02d.%02d0000",
                 now.getYear(), now.getMonthValue(), now.getDayOfMonth(),
                 now.getHour(), now.getMinute(), now.getSecond(), now.getNano() / 10_000_000);
     }
