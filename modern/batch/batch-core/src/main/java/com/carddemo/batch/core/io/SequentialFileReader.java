@@ -16,6 +16,7 @@ import java.util.function.Function;
 public final class SequentialFileReader<T> implements AutoCloseable {
 
     private final InputStream in;
+    private final Path path;
     private final int recordLength;
     private final Function<byte[], T> decoder;
     private final RecordFormat format;
@@ -31,6 +32,7 @@ public final class SequentialFileReader<T> implements AutoCloseable {
         } catch (IOException e) {
             throw new UncheckedIOException("Cannot open " + path, e);
         }
+        this.path = path;
         this.recordLength = recordLength;
         this.decoder = decoder;
         this.format = format;
@@ -87,6 +89,10 @@ public final class SequentialFileReader<T> implements AutoCloseable {
 
     private byte[] readFixed() throws IOException {
         byte[] record = in.readNBytes(recordLength);
+        if (record.length > 0 && record.length < recordLength) {
+            throw new IllegalStateException("Truncated fixed-length record: " + record.length + " of "
+                    + recordLength + " bytes in " + path);
+        }
         return record.length == 0 ? null : record;
     }
 

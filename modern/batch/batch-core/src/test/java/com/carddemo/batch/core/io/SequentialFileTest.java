@@ -67,4 +67,15 @@ class SequentialFileTest {
             assertThrows(IllegalArgumentException.class, () -> writer.write(new byte[2]));
         }
     }
+
+    @Test
+    void truncatedFixedRecordIsAnError(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("partial.dat");
+        Files.write(file, FixedWidth.encode("abcd"));
+        try (SequentialFileReader<byte[]> reader =
+                new SequentialFileReader<>(file, 3, Function.identity(), RecordFormat.FIXED)) {
+            assertArrayEquals(FixedWidth.encode("abc"), reader.read().record());
+            assertThrows(IllegalStateException.class, reader::read);
+        }
+    }
 }
