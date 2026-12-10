@@ -228,12 +228,14 @@ def test_enter_after_commit_or_failure_starts_over(region, fault):
 
 
 def test_concurrent_customer_change_detected(region):
-    r1 = edit(region, fetch(region), acsfnam="Augusta")
+    r1 = edit(region, fetch(region), acsfnam="Augusta", acsttus="N")
     cust = CUSTOMER.parse(region.records("CUSTDAT")[0])
     region.dataset("CUSTDAT", CUSTOMER, [CUSTOMER.build(**{**cust, "CUST-LAST-NAME": "Byron"})])
-    assert edit(region, r1, "PF5").screen["ERRMSGO"].strip() == \
+    assert edit(region, r1, "PF5", acsttus="N").screen["ERRMSGO"].strip() == \
         "Record changed by some one else. Please review"
-    assert CUSTOMER.parse(region.records("CUSTDAT")[0])["CUST-FIRST-NAME"] == "Ada"
+    saved = CUSTOMER.parse(region.records("CUSTDAT")[0])
+    assert (saved["CUST-FIRST-NAME"], saved["CUST-LAST-NAME"]) == ("Ada", "Byron")
+    assert ACCOUNT.parse(region.records("ACCTDAT")[0])["ACCT-ACTIVE-STATUS"] == "Y"
 
 
 def test_entry_without_commarea(region):
