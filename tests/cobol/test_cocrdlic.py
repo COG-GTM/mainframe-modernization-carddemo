@@ -99,12 +99,23 @@ def test_invalid_key_is_treated_as_enter(region):
     assert rows(r) == rows(first(region))
 
 
-def test_return_from_detail_screen_redisplays_first_page(region):
+def test_pf3_from_detail_screen_redisplays_first_page(region):
+    detail = region.run("COCRDSLC", commarea=ca(
+        context=0, from_program="COCRDLIC", from_tranid="CCLI",
+        **{"CDEMO-ACCT-ID": 2, "CDEMO-CARD-NUM": f"4{4:015d}", "CDEMO-LAST-MAPSET": "COCRDLI"}))
+    back = region.send("COCRDSLC", "CCRDSLA", "PF3", detail.commarea)
+    assert back.xctl == "COCRDLIC"
+    r = region.run("COCRDLIC", commarea=back.commarea)
+    assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert r.screen["PAGENOO"].strip() == "1"
+    assert r.screen["INFOMSGO"].strip() == "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
+
+
+def test_reenter_from_other_program_redisplays_first_page(region):
     r = region.run("COCRDLIC", commarea=ca(context=1, from_program="COCRDSLC", from_tranid="CCDL",
                                            **{"CDEMO-ACCT-ID": 2, "CDEMO-CARD-NUM": f"4{4:015d}"}))
     assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
     assert r.screen["PAGENOO"].strip() == "1"
-    assert r.screen["INFOMSGO"].strip() == "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
 
 
 @pytest.mark.parametrize("row", range(3, 8))
