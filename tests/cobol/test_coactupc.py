@@ -1,5 +1,4 @@
 """COACTUPC: account + customer update (CAUP) - fetch, field edits, PF5 commit."""
-from datetime import date
 
 import pytest
 
@@ -125,7 +124,7 @@ def test_change_validate_then_commit(region):
     ({"dobyear": ""}, "Date of Birth : Year must be supplied."),
     ({"dobmon": "13"}, "Date of Birth: Month must be a number between 1 and 12."),
     ({"dobday": ""}, "Date of Birth : Day must be supplied."),
-    ({"dobyear": str(date.today().year + 1)}, "Date of Birth:cannot be in the future"),
+    ({"dobyear": "2025"}, "Date of Birth:cannot be in the future"),
     ({"acstfco": ""}, "FICO Score must be supplied."),
     ({"acstfco": "7x0"}, "FICO Score must be all numeric."),
     ({"acsfnam": ""}, "First Name must be supplied."),
