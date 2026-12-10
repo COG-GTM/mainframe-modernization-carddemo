@@ -10,6 +10,7 @@ import com.carddemo.batch.support.IndexedFile;
 import com.carddemo.batch.support.JobEnvironment;
 import com.carddemo.batch.support.SequentialReader;
 import com.carddemo.batch.support.SequentialWriter;
+import com.carddemo.batch.support.Zoned;
 import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.Locale;
@@ -129,7 +130,8 @@ public final class PostTransactionsJob implements BatchJob {
             return;
         }
         account = found.get();
-        BigDecimal tempBal = account.currCycCredit().subtract(account.currCycDebit()).add(dalytran.amt());
+        BigDecimal tempBal = Zoned.fit(account.currCycCredit().subtract(account.currCycDebit()).add(dalytran.amt()),
+                9, 2);
         if (account.creditLimit().compareTo(tempBal) < 0) {
             validationFailReason = 102;
             validationFailReasonDesc = "OVERLIMIT TRANSACTION";
@@ -168,7 +170,7 @@ public final class PostTransactionsJob implements BatchJob {
         TranCatBalance existing = found.get();
         tranCatBalFiller = existing.filler();
         TranCatBalance updated = new TranCatBalance(existing.acctId(), existing.typeCd(), existing.catCd(),
-                existing.balance().add(dalytran.amt()), existing.filler());
+                Zoned.fit(existing.balance().add(dalytran.amt()), 9, 2), existing.filler());
         if (!tcatbalFile.rewrite(updated)) {
             throw Abend.fileStatus("ERROR REWRITING TRANSACTION BALANCE FILE", "23");
         }
@@ -180,11 +182,11 @@ public final class PostTransactionsJob implements BatchJob {
         BigDecimal credit = account.currCycCredit();
         BigDecimal debit = account.currCycDebit();
         if (amt.signum() >= 0) {
-            credit = credit.add(amt);
+            credit = Zoned.fit(credit.add(amt), 10, 2);
         } else {
-            debit = debit.add(amt);
+            debit = Zoned.fit(debit.add(amt), 10, 2);
         }
-        account = account.withBalances(account.currBal().add(amt), credit, debit);
+        account = account.withBalances(Zoned.fit(account.currBal().add(amt), 10, 2), credit, debit);
         if (!accountFile.rewrite(account)) {
             validationFailReason = 109;
             validationFailReasonDesc = "ACCOUNT RECORD NOT FOUND";

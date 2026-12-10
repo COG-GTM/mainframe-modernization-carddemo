@@ -118,7 +118,7 @@ public final class InterestCalculationJob implements BatchJob {
     /** 1050-UPDATE-ACCOUNT. */
     private void updateAccount() {
         BigDecimal zero = BigDecimal.ZERO.setScale(2);
-        account = account.withBalances(account.currBal().add(totalInt), zero, zero);
+        account = account.withBalances(Zoned.fit(account.currBal().add(totalInt), 10, 2), zero, zero);
         if (!accountFile.rewrite(account)) {
             throw Abend.fileStatus("ERROR RE-WRITING ACCOUNT FILE", "23");
         }
