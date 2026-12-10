@@ -186,6 +186,7 @@ def test_enter_after_commit_or_failure_from_menu_search_prompts_again(region, fa
     assert r3.xctl is None
     assert r3.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
     assert r3.screen["CRDNAMEO"].strip() == ""
+    assert (r3.screen["ACCTSIDA"], r3.screen["CARDSIDA"]) == ("\xc1", "\xc1")  # DFHBMFSE
     assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
     r4 = region.send("COCRDUPC", "CCRDUPA", "ENTER", r3.commarea,
                      acctsid="00000000001", cardsid=NUM)
