@@ -22,19 +22,23 @@ Each step is `java -jar target/carddemo-batch.jar <program> [PARM=value] DDNAME=
 DD names from the JCL. The exit status is the step return code (an ABEND exits with 12).
 
 ```sh
-D=../../app/data/ASCII; W=/tmp/carddemo; mkdir -p $W && cp $D/acctdata.txt $D/tcatbal.txt $W/
+D=../../app/data/ASCII; W=$(mktemp -d); cp $D/acctdata.txt $D/tcatbal.txt $W/
+export CARDDEMO_CURRENT_TIMESTAMP=2022-07-18T10:30:00
 java -jar target/carddemo-batch.jar CBTRN02C DALYTRAN=$D/dailytran.txt TRANFILE=$W/transact.txt \
   XREFFILE=$D/cardxref.txt DALYREJS=$W/dalyrejs.txt ACCTFILE=$W/acctdata.txt TCATBALF=$W/tcatbal.txt
 java -jar target/carddemo-batch.jar CBACT04C PARM=2022071800 TCATBALF=$W/tcatbal.txt \
   XREFFILE=$D/cardxref.txt ACCTFILE=$W/acctdata.txt DISCGRP=$D/discgrp.txt TRANSACT=$W/systran.txt
-echo "2022-07-01 2022-07-31" > $W/dateparm.txt   # TRANFILE must be date-filtered and sorted by card, as by the JCL SORT step
-java -jar target/carddemo-batch.jar CBTRN03C TRANFILE=$W/transact.txt CARDXREF=$D/cardxref.txt \
+# The JCL SORT step: keep processing dates in range, stable sort by card number (columns 263-278)
+awk -v s=2022-07-01 -v e=2022-07-31 '{ d = substr($0, 305, 10) } d >= s && d <= e' $W/transact.txt $W/systran.txt \
+  | LC_ALL=C sort -s -t "$(printf '\001')" -k1.263,1.278 > $W/transact.daly.txt
+echo "2022-07-01 2022-07-31" > $W/dateparm.txt
+java -jar target/carddemo-batch.jar CBTRN03C TRANFILE=$W/transact.daly.txt CARDXREF=$D/cardxref.txt \
   TRANTYPE=$D/trantype.txt TRANCATG=$D/trancatg.txt DATEPARM=$W/dateparm.txt TRANREPT=$W/tranrept.txt
 ```
 
 Indexed (VSAM KSDS) datasets are fixed-width text files kept in key order; a job loads them at open and
-writes them back in key order at close. Set `CARDDEMO_CURRENT_TIMESTAMP=2022-07-18T10:30:00` to pin
-`FUNCTION CURRENT-DATE` for reproducible output.
+writes them back in key order at close. `CARDDEMO_CURRENT_TIMESTAMP` pins `FUNCTION CURRENT-DATE`
+for reproducible output.
 
 ## Parity with the COBOL
 
