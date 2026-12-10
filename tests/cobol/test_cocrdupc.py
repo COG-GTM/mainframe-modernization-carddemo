@@ -173,6 +173,9 @@ def test_enter_after_commit_or_failure_returns_to_card_list(region, fault):
     r3 = edit(region, r2, crdname="ADA KING")
     assert r3.xctl == "COCRDLIC"
     assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
+    lst = region.run("COCRDLIC", commarea=r3.commarea)
+    assert (lst.screen["ACCTSIDO"].strip(), lst.screen["CARDSIDO"].strip()) == ("", "")
+    assert lst.screen["CRDNUM1O"] == NUM
 
 
 @pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17"])
