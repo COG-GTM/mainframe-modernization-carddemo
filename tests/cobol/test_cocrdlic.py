@@ -108,6 +108,7 @@ def test_pf3_from_detail_screen_redisplays_first_page(region):
     assert back.xctl == "COCRDLIC"
     r = region.run("COCRDLIC", "PF3", commarea=back.commarea)  # XCTL keeps the task's EIBAID
     assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
     assert r.screen["PAGENOO"].strip() == "1"
     assert r.screen["INFOMSGO"].strip() == "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
 
@@ -116,6 +117,7 @@ def test_reenter_from_other_program_redisplays_first_page(region):
     r = region.run("COCRDLIC", commarea=ca(context=1, from_program="COCRDSLC", from_tranid="CCDL",
                                            **{"CDEMO-ACCT-ID": 2, "CDEMO-CARD-NUM": f"4{4:015d}"}))
     assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
     assert r.screen["PAGENOO"].strip() == "1"
 
 
