@@ -103,7 +103,9 @@ def test_invalid_key_is_treated_as_enter(region):
 def test_pf3_from_detail_screen_redisplays_first_page(region):
     detail = region.run("COCRDSLC", commarea=ca(
         context=0, from_program="COCRDLIC", from_tranid="CCLI",
-        **{"CDEMO-ACCT-ID": 2, "CDEMO-CARD-NUM": f"4{4:015d}", "CDEMO-LAST-MAPSET": "COCRDLI"}))
+        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": f"4{4:015d}", "CDEMO-LAST-MAPSET": "COCRDLI"}))
+    assert (detail.screen["INFOMSGO"].strip(), detail.screen["CRDNAMEO"].strip()) == \
+        ("Displaying requested details", "HOLDER 4")
     back = region.send("COCRDSLC", "CCRDSLA", "PF3", detail.commarea)
     assert back.xctl == "COCRDLIC"
     r = region.run("COCRDLIC", "PF3", commarea=back.commarea)  # XCTL keeps the task's EIBAID
