@@ -58,7 +58,7 @@ public final class PostTransactionsJob implements BatchJob {
                      "ERROR OPENING DALYTRAN");
              IndexedFile<TransactionRecord> tran = IndexedFile.create(
                      env.dd("TRANFILE", "ERROR OPENING TRANSACTION FILE"), "TRANSACTION",
-                     TransactionRecord::key, TransactionRecord::format);
+                     TransactionRecord::key, TransactionRecord::format, "ERROR OPENING TRANSACTION FILE");
              IndexedFile<CardXref> xref = IndexedFile.open(
                      env.dd("XREFFILE", "ERROR OPENING CROSS REF FILE"), "CROSS REF", CardXref.LENGTH,
                      CardXref::parse, CardXref::key, CardXref::format, false, "ERROR OPENING CROSS REF FILE");

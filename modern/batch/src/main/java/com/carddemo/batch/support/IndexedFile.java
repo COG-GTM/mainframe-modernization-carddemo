@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
@@ -60,7 +61,11 @@ public final class IndexedFile<R> implements AutoCloseable {
 
     /** {@code OPEN OUTPUT}: starts empty and replaces the file on close. */
     public static <R> IndexedFile<R> create(Path path, String ddName, Function<R, String> keyOf,
-                                            Function<R, String> formatter) {
+                                            Function<R, String> formatter, String openError) {
+        Path dir = path.toAbsolutePath().getParent();
+        if (!Files.isDirectory(dir) || !Files.isWritable(dir) || (Files.exists(path) && !Files.isWritable(path))) {
+            throw Abend.fileStatus(openError, "37");
+        }
         return new IndexedFile<>(path, ddName, keyOf, formatter, true);
     }
 
@@ -89,11 +94,15 @@ public final class IndexedFile<R> implements AutoCloseable {
         if (!writable) {
             return;
         }
-        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.ISO_8859_1)) {
-            for (R record : records.values()) {
-                writer.write(formatter.apply(record));
-                writer.write('\n');
+        Path temp = path.resolveSibling(path.getFileName() + ".tmp");
+        try {
+            try (BufferedWriter writer = Files.newBufferedWriter(temp, StandardCharsets.ISO_8859_1)) {
+                for (R record : records.values()) {
+                    writer.write(formatter.apply(record));
+                    writer.write('\n');
+                }
             }
+            Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (IOException e) {
             throw Abend.fileStatus("ERROR CLOSING " + ddName + " FILE", "30");
         }
