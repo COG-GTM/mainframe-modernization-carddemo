@@ -94,6 +94,11 @@ class TransactionReportJobTest {
     }
 
     @Test
+    void emptyTransactionFileProducesAnEmptyReport() {
+        assertEquals(0, run(List.of(), "2022-07-01 2022-07-31").size());
+    }
+
+    @Test
     void emptyDateParmProducesAnEmptyReport() {
         List<String> report = run(List.of(
                 Fixtures.tran("0000000000000001", "01", "0001", "10.50", CARD_A, "", IN_RANGE)), "");

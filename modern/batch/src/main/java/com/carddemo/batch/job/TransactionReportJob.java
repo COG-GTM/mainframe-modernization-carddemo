@@ -98,7 +98,7 @@ public final class TransactionReportJob implements BatchJob {
                 } else {
                     tran = TransactionRecord.parse(record);
                 }
-                String procDate = tran.procTs().substring(0, 10);
+                String procDate = FixedWidth.pad(tran.procTs(), 10).substring(0, 10);
                 if (procDate.compareTo(startDate) < 0 || procDate.compareTo(endDate) > 0) {
                     break;
                 }
