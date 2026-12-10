@@ -87,3 +87,13 @@ def test_account_without_cross_reference_skips_account_and_customer_reads(region
     r = view(region, "00000000002")
     assert r.screen["ERRMSGO"] != "" and r.screen["ACSFNAMO"] == ""
     assert not [e for e in r.called("READ") if "ACCTDAT" in e or "CUSTDAT" in e]
+
+
+def test_entry_without_commarea_prompts_for_account(region):
+    r = region.run("COACTVWC")
+    assert r.screen["INFOMSGO"].strip() == "Enter or update id of account to display"
+    assert r.return_transid == "CAVW"
+
+
+def test_star_account_is_treated_as_blank(region):
+    assert view(region, "*").screen["ERRMSGO"] == "No input received"

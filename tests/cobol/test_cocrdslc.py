@@ -71,3 +71,25 @@ def test_pf3_without_caller_returns_to_main_menu(region):
 def test_unexpected_context_sends_plain_text(region):
     r = region.run("COCRDSLC", commarea=commarea(context=2, from_program="COMEN01C"))
     assert r.texts and r.texts[0].startswith("UNEXPECTED DATA SCENARIO") and r.returned
+
+
+def test_entry_without_commarea_prompts_for_keys(region):
+    r = region.run("COCRDSLC")
+    assert r.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    assert r.return_transid == "CCDL"
+
+
+def test_star_keys_are_treated_as_blank(region):
+    assert view(region, "*", "*").screen["ERRMSGO"].strip() == "No input received"
+
+
+@pytest.mark.parametrize("card,info", [
+    (NUM, "Displaying requested details"),
+    ("4" * 16, "Please enter Account and Card Number"),
+])
+def test_entry_from_card_list_screen_protects_keys(region, card, info):
+    r = region.run("COCRDSLC", commarea=commarea(
+        context=0, from_program="COCRDLIC", from_tranid="CCLI",
+        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": card, "CDEMO-LAST-MAPSET": "COCRDLI"}))
+    assert r.screen["INFOMSGO"].strip() == info
+    assert r.screen["CARDSIDO"] == card

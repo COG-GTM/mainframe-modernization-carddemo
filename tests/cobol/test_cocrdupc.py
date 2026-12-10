@@ -114,3 +114,59 @@ def test_pf3_without_caller_returns_to_main_menu(region):
     r = region.send("COCRDUPC", "CCRDUPA", "PF3", commarea(context=1, from_program="",
                                                            from_tranid=""))
     assert r.xctl == "COMEN01C" and r.common()["CDEMO-FROM-PROGRAM"] == "COCRDUPC"
+
+
+@pytest.mark.parametrize("ca", [commarea(context=0), None])
+def test_entry_from_menu_or_without_commarea_prompts_for_keys(region, ca):
+    r = region.run("COCRDUPC", commarea=ca)
+    assert r.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
+    assert r.return_transid == "CCUP"
+
+
+@pytest.mark.parametrize("acct,card_num,message", [
+    ("", NUM, "Account number not provided"),
+    ("ABC", NUM, "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"),
+    ("00000000001", "", "Card number not provided"),
+    ("00000000001", "41X1", "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"),
+    ("", "", "No input received"),
+    ("*", "*", "No input received"),
+])
+def test_search_key_errors(region, acct, card_num, message):
+    first = region.run("COCRDUPC", commarea=commarea(context=0))
+    r = region.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea, acctsid=acct, cardsid=card_num)
+    assert r.screen["ERRMSGO"].strip() == message
+    assert r.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    # blank keys are flagged with '*' on the redisplayed screen
+    assert r.screen["ACCTSIDO"].strip() == (acct or "*")
+    assert r.screen["CARDSIDO"].strip() == (card_num or "*")
+
+
+def test_search_from_menu_fetches_card(region):
+    first = region.run("COCRDUPC", commarea=commarea(context=0))
+    r = region.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea, acctsid="00000000001",
+                    cardsid=NUM)
+    assert r.screen["INFOMSGO"].strip() == "Details of selected card shown above"
+    assert r.screen["CRDNAMEO"] == "ADA LOVELACE"
+
+
+@pytest.mark.parametrize("changes,message", [
+    ({"crdstcd": ""}, "Card Active Status must be Y or N"),
+    ({"crdstcd": "*"}, "Card Active Status must be Y or N"),
+    ({"expmon": ""}, "Card expiry month must be between 1 and 12"),
+    ({"expyear": ""}, "Invalid card expiry year"),
+])
+def test_blank_detail_fields(region, changes, message):
+    r = edit(region, from_list(region), **changes)
+    assert r.screen["ERRMSGO"].strip() == message
+    assert r.screen["INFOMSGO"].strip() == "Update card details presented above."
+
+
+@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17"])
+def test_enter_after_commit_or_failure(region, fault):
+    r1 = edit(region, from_list(region), crdname="ADA KING")
+    r2 = edit(region, r1, "PF5", faults=[fault] if fault else None, crdname="ADA KING")
+    r3 = edit(region, r2, crdname="ADA KING")
+    assert r3.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    assert r3.screen["CRDNAMEO"].strip() == ""
+    assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
