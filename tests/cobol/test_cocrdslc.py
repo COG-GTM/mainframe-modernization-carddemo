@@ -93,3 +93,4 @@ def test_entry_from_card_list_screen_protects_keys(region, card, info):
         **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": card, "CDEMO-LAST-MAPSET": "COCRDLI"}))
     assert r.screen["INFOMSGO"].strip() == info
     assert r.screen["CARDSIDO"] == card
+    assert (r.screen["ACCTSIDA"], r.screen["CARDSIDA"]) == ("\x61", "\x61")  # DFHBMPRF
