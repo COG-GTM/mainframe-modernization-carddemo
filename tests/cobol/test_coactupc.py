@@ -221,6 +221,8 @@ def test_enter_after_commit_or_failure_starts_over(region, fault):
     r3 = edit(region, r2)
     assert r3.screen["INFOMSGO"].strip() == "Enter or update id of account to update"
     assert r3.screen["ACSFNAMO"].strip() == ""
+    assert CUSTOMER.parse(region.records("CUSTDAT")[0])["CUST-FIRST-NAME"] == \
+        ("Ada" if fault else "Augusta")
 
 
 def test_concurrent_customer_change_detected(region):
