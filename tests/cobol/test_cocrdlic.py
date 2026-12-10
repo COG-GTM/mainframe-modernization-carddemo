@@ -80,6 +80,7 @@ def test_select_row_transfers(region, sel, target):
     c = r.common()
     assert str(c["CDEMO-CARD-NUM"]) == f"4{3:015d}" and c["CDEMO-ACCT-ID"] == 2
     assert (c["CDEMO-FROM-PROGRAM"], c["CDEMO-LAST-MAPSET"]) == ("COCRDLIC", "COCRDLI")
+    assert c["CDEMO-PGM-CONTEXT"] == 0  # CDEMO-PGM-ENTER
 
 
 def test_read_errors(region):
