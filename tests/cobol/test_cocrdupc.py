@@ -19,7 +19,7 @@ def region(cics):
 def from_list(cics, faults=None):
     return cics.run("COCRDUPC", faults=faults, commarea=commarea(
         context=0, from_program="COCRDLIC", from_tranid="CCLI",
-        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": NUM}))
+        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": NUM, "CDEMO-LAST-MAPSET": "COCRDLI"}))
 
 
 def edit(cics, prev, aid="ENTER", faults=None, **changes):
@@ -114,3 +114,80 @@ def test_pf3_without_caller_returns_to_main_menu(region):
     r = region.send("COCRDUPC", "CCRDUPA", "PF3", commarea(context=1, from_program="",
                                                            from_tranid=""))
     assert r.xctl == "COMEN01C" and r.common()["CDEMO-FROM-PROGRAM"] == "COCRDUPC"
+
+
+@pytest.mark.parametrize("ca", [commarea(context=0), None])
+def test_entry_from_menu_or_without_commarea_prompts_for_keys(region, ca):
+    r = region.run("COCRDUPC", commarea=ca)
+    assert r.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
+    assert r.return_transid == "CCUP"
+
+
+@pytest.mark.parametrize("acct,card_num,message", [
+    ("", NUM, "Account number not provided"),
+    ("ABC", NUM, "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"),
+    ("00000000001", "", "Card number not provided"),
+    ("00000000001", "41X1", "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER"),
+    ("", "", "No input received"),
+    ("*", "*", "No input received"),
+])
+def test_search_key_errors(region, acct, card_num, message):
+    first = region.run("COCRDUPC", commarea=commarea(context=0))
+    r = region.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea, acctsid=acct, cardsid=card_num)
+    assert r.screen["ERRMSGO"].strip() == message
+    assert r.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    # blank keys are flagged with '*' on the redisplayed screen
+    assert r.screen["ACCTSIDO"].strip() == (acct or "*")
+    assert r.screen["CARDSIDO"].strip() == (card_num or "*")
+
+
+def from_menu_search(cics):
+    first = cics.run("COCRDUPC", commarea=commarea(context=0))
+    return cics.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea,
+                     acctsid="00000000001", cardsid=NUM)
+
+
+def test_search_from_menu_fetches_card(region):
+    r = from_menu_search(region)
+    assert r.screen["INFOMSGO"].strip() == "Details of selected card shown above"
+    assert r.screen["CRDNAMEO"] == "ADA LOVELACE"
+
+
+@pytest.mark.parametrize("changes,message", [
+    ({"crdstcd": ""}, "Card Active Status must be Y or N"),
+    ({"crdstcd": "*"}, "Card Active Status must be Y or N"),
+    ({"expmon": ""}, "Card expiry month must be between 1 and 12"),
+    ({"expyear": ""}, "Invalid card expiry year"),
+])
+def test_blank_detail_fields(region, changes, message):
+    r = edit(region, from_list(region), **changes)
+    assert r.screen["ERRMSGO"].strip() == message
+    assert r.screen["INFOMSGO"].strip() == "Update card details presented above."
+
+
+@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17", "READ CARDDAT 17"])
+def test_enter_after_commit_or_failure_returns_to_card_list(region, fault):
+    r1 = edit(region, from_list(region), crdname="ADA KING")
+    r2 = edit(region, r1, "PF5", faults=[fault] if fault else None, crdname="ADA KING")
+    r3 = edit(region, r2, crdname="ADA KING")
+    assert r3.xctl == "COCRDLIC"
+    assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
+    lst = region.run("COCRDLIC", commarea=r3.commarea)
+    assert (lst.screen["ACCTSIDO"].strip(), lst.screen["CARDSIDO"].strip()) == ("", "")
+    assert lst.screen["CRDNUM1O"] == NUM
+
+
+@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17"])
+def test_enter_after_commit_or_failure_from_menu_search_prompts_again(region, fault):
+    r1 = edit(region, from_menu_search(region), crdname="ADA KING")
+    r2 = edit(region, r1, "PF5", faults=[fault] if fault else None, crdname="ADA KING")
+    r3 = edit(region, r2, crdname="ADA KING")
+    assert r3.xctl is None
+    assert r3.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
+    assert r3.screen["CRDNAMEO"].strip() == ""
+    assert (r3.screen["ACCTSIDA"], r3.screen["CARDSIDA"]) == ("\xc1", "\xc1")  # DFHBMFSE
+    assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
+    r4 = region.send("COCRDUPC", "CCRDUPA", "ENTER", r3.commarea,
+                     acctsid="00000000001", cardsid=NUM)
+    assert r4.screen["INFOMSGO"].strip() == "Details of selected card shown above"

@@ -79,7 +79,8 @@ def test_select_row_transfers(region, sel, target):
     assert r.xctl == target
     c = r.common()
     assert str(c["CDEMO-CARD-NUM"]) == f"4{3:015d}" and c["CDEMO-ACCT-ID"] == 2
-    assert c["CDEMO-FROM-PROGRAM"] == "COCRDLIC"
+    assert (c["CDEMO-FROM-PROGRAM"], c["CDEMO-LAST-MAPSET"]) == ("COCRDLIC", "COCRDLI")
+    assert c["CDEMO-PGM-CONTEXT"] == 0  # CDEMO-PGM-ENTER
 
 
 def test_read_errors(region):
@@ -97,3 +98,40 @@ def test_pf3_and_no_commarea(region):
 def test_invalid_key_is_treated_as_enter(region):
     r = region.send("COCRDLIC", "CCRDLIA", "PF5", first(region).commarea)
     assert rows(r) == rows(first(region))
+
+
+def test_pf3_from_detail_screen_redisplays_first_page(region):
+    detail = region.run("COCRDSLC", commarea=ca(
+        context=0, from_program="COCRDLIC", from_tranid="CCLI",
+        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": f"4{4:015d}", "CDEMO-LAST-MAPSET": "COCRDLI"}))
+    assert (detail.screen["INFOMSGO"].strip(), detail.screen["CRDNAMEO"].strip()) == \
+        ("Displaying requested details", "HOLDER 4")
+    back = region.send("COCRDSLC", "CCRDSLA", "PF3", detail.commarea)
+    assert back.xctl == "COCRDLIC"
+    r = region.run("COCRDLIC", "PF3", commarea=back.commarea)  # XCTL keeps the task's EIBAID
+    assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
+    assert r.screen["PAGENOO"].strip() == "1"
+    assert r.screen["INFOMSGO"].strip() == "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD"
+
+
+def test_reenter_from_other_program_redisplays_first_page(region):
+    r = region.run("COCRDLIC", commarea=ca(context=1, from_program="COCRDSLC", from_tranid="CCDL",
+                                           **{"CDEMO-ACCT-ID": 2, "CDEMO-CARD-NUM": f"4{4:015d}"}))
+    assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert (r.screen["ACCTSIDO"].strip(), r.screen["CARDSIDO"].strip()) == ("", "")
+    assert r.screen["PAGENOO"].strip() == "1"
+
+
+@pytest.mark.parametrize("row", range(3, 8))
+def test_invalid_action_code_on_any_row(region, row):
+    r = region.send("COCRDLIC", "CCRDLIA", "ENTER", first(region).commarea, **{f"crdsel{row}": "X"})
+    assert r.screen["ERRMSGO"].strip() == "INVALID ACTION CODE"
+    assert r.xctl is None
+
+
+def test_exactly_one_page_reports_no_more_records(region):
+    region.dataset("CARDDAT", CARD, CARDS[:7])
+    r = first(region)
+    assert rows(r) == [f"4{i:015d}" for i in range(1, 8)]
+    assert r.screen["ERRMSGO"].strip() == "NO MORE RECORDS TO SHOW"

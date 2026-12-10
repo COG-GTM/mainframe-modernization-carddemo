@@ -29,7 +29,7 @@ program if the behaviour is fixed.
 sudo apt-get install gnucobol3   # Ubuntu/Debian
 pip install pytest
 cd tests/cobol
-python -m pytest                 # add --cobol-cov-fail-under=85 to enforce coverage
+python -m pytest                 # add --cobol-cov-fail-under=95 to enforce coverage
 ```
 
 Programs are compiled with `-std=ibm -fsign=EBCDIC -I app/cpy`. Mainframe
