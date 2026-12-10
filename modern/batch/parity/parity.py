@@ -155,8 +155,7 @@ def build():
             src = src_dir / f"{mode}_{name}.cbl"
             src.write_text(ksds_program(name, mode))
             cobc(bin_dir / f"{mode}_{name}", src)
-    if not JAR.exists():
-        run(["mvn", "-q", "package", "-DskipTests"], cwd=BATCH)
+    run(["mvn", "-q", "package", "-DskipTests"], cwd=BATCH)
 
 
 def cobol_env(dds):
@@ -250,7 +249,8 @@ class Scenario:
                 print(f"       first difference at record {i + 1}:\n       cobol: {x!r}\n       java : {y!r}")
                 break
         else:
-            print(f"       record counts differ: cobol {records}, java {b.count(b'\n')}")
+            java_records = b.count(b"\n")
+            print(f"       record counts differ: cobol {records}, java {java_records}")
 
     def compare_rc(self, cobol_rc, java_rc):
         status = "PASS" if cobol_rc == java_rc else "FAIL"
