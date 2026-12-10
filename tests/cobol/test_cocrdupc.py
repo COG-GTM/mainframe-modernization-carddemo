@@ -19,7 +19,7 @@ def region(cics):
 def from_list(cics, faults=None):
     return cics.run("COCRDUPC", faults=faults, commarea=commarea(
         context=0, from_program="COCRDLIC", from_tranid="CCLI",
-        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": NUM}))
+        **{"CDEMO-ACCT-ID": 1, "CDEMO-CARD-NUM": NUM, "CDEMO-LAST-MAPSET": "COCRDLI"}))
 
 
 def edit(cics, prev, aid="ENTER", faults=None, **changes):
@@ -142,10 +142,14 @@ def test_search_key_errors(region, acct, card_num, message):
     assert r.screen["CARDSIDO"].strip() == (card_num or "*")
 
 
+def from_menu_search(cics):
+    first = cics.run("COCRDUPC", commarea=commarea(context=0))
+    return cics.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea,
+                     acctsid="00000000001", cardsid=NUM)
+
+
 def test_search_from_menu_fetches_card(region):
-    first = region.run("COCRDUPC", commarea=commarea(context=0))
-    r = region.send("COCRDUPC", "CCRDUPA", "ENTER", first.commarea, acctsid="00000000001",
-                    cardsid=NUM)
+    r = from_menu_search(region)
     assert r.screen["INFOMSGO"].strip() == "Details of selected card shown above"
     assert r.screen["CRDNAMEO"] == "ADA LOVELACE"
 
@@ -162,11 +166,21 @@ def test_blank_detail_fields(region, changes, message):
     assert r.screen["INFOMSGO"].strip() == "Update card details presented above."
 
 
-@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17"])
-def test_enter_after_commit_or_failure(region, fault):
+@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17", "READ CARDDAT 17"])
+def test_enter_after_commit_or_failure_returns_to_card_list(region, fault):
     r1 = edit(region, from_list(region), crdname="ADA KING")
     r2 = edit(region, r1, "PF5", faults=[fault] if fault else None, crdname="ADA KING")
     r3 = edit(region, r2, crdname="ADA KING")
+    assert r3.xctl == "COCRDLIC"
+    assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
+
+
+@pytest.mark.parametrize("fault", [None, "REWRITE CARDDAT 17"])
+def test_enter_after_commit_or_failure_from_menu_search_prompts_again(region, fault):
+    r1 = edit(region, from_menu_search(region), crdname="ADA KING")
+    r2 = edit(region, r1, "PF5", faults=[fault] if fault else None, crdname="ADA KING")
+    r3 = edit(region, r2, crdname="ADA KING")
+    assert r3.xctl is None
     assert r3.screen["INFOMSGO"].strip() == "Please enter Account and Card Number"
     assert r3.screen["CRDNAMEO"].strip() == ""
     assert card(region)["CARD-EMBOSSED-NAME"] == ("ADA LOVELACE" if fault else "ADA KING")
