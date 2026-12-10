@@ -3,6 +3,7 @@ package com.carddemo.batch.support;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
+import java.util.Locale;
 
 /**
  * Codecs for COBOL DISPLAY numerics as they appear in the CardDemo ASCII data files.
@@ -49,7 +50,7 @@ public final class Zoned {
     /** Formats {@code value} as a {@code PIC S9(intDigits)V9(scale)} DISPLAY field. */
     public static String formatSigned(BigDecimal value, int intDigits, int scale) {
         BigInteger unscaled = fit(value, intDigits, scale).unscaledValue();
-        String digits = String.format("%0" + (intDigits + scale) + "d", unscaled.abs());
+        String digits = String.format(Locale.ROOT, "%0" + (intDigits + scale) + "d", unscaled.abs());
         int lastDigit = digits.charAt(digits.length() - 1) - '0';
         char overpunch = unscaled.signum() < 0 ? NEGATIVE.charAt(lastDigit) : POSITIVE.charAt(lastDigit);
         return digits.substring(0, digits.length() - 1) + overpunch;
@@ -72,7 +73,7 @@ public final class Zoned {
         if (amount.signum() == 0) {
             return " ".repeat(15);
         }
-        String digits = String.format("%011d", amount.unscaledValue().abs());
+        String digits = String.format(Locale.ROOT, "%011d", amount.unscaledValue().abs());
         StringBuilder integerPart = new StringBuilder();
         boolean significant = false;
         for (int i = 0; i < 9; i++) {

@@ -16,6 +16,7 @@ import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Locale;
 
 /**
  * CBACT04C: monthly interest calculation (job INTCALC, {@code PARM='yyyymmddnn'}).
@@ -170,7 +171,7 @@ public final class InterestCalculationJob implements BatchJob {
         tranIdSuffix = (tranIdSuffix + 1) % 1_000_000;
         String timestamp = env.db2Timestamp();
         TransactionRecord tran = new TransactionRecord(
-                parmDate + String.format("%06d", tranIdSuffix), "01", "0005", "System",
+                parmDate + String.format(Locale.ROOT, "%06d", tranIdSuffix), "01", "0005", "System",
                 "Int. for a/c " + account.acctId(), monthlyInt, "000000000", "", "", "", cardXref.cardNum(),
                 timestamp, timestamp, "");
         transactFile.write(tran.format(), "ERROR WRITING TRANSACTION RECORD");

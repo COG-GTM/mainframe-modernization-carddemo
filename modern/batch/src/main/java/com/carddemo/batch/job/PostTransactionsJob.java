@@ -12,6 +12,7 @@ import com.carddemo.batch.support.SequentialReader;
 import com.carddemo.batch.support.SequentialWriter;
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.Locale;
 
 /**
  * CBTRN02C: posts the daily transaction file (job POSTTRAN).
@@ -88,14 +89,14 @@ public final class PostTransactionsJob implements BatchJob {
                     postTransaction();
                 } else {
                     rejectCount++;
-                    String trailer = String.format("%04d", validationFailReason)
+                    String trailer = String.format(Locale.ROOT, "%04d", validationFailReason)
                             + FixedWidth.pad(validationFailReasonDesc, 76);
                     rejectsFile.write(dalytranRecord + trailer, "ERROR WRITING TO REJECTS FILE");
                 }
             }
         }
-        env.display(String.format("TRANSACTIONS PROCESSED :%09d", transactionCount));
-        env.display(String.format("TRANSACTIONS REJECTED  :%09d", rejectCount));
+        env.display(String.format(Locale.ROOT, "TRANSACTIONS PROCESSED :%09d", transactionCount));
+        env.display(String.format(Locale.ROOT, "TRANSACTIONS REJECTED  :%09d", rejectCount));
         env.display("END OF EXECUTION OF PROGRAM CBTRN02C");
         return rejectCount > 0 ? 4 : 0;
     }
