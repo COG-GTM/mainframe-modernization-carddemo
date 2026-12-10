@@ -33,9 +33,11 @@ public final class IndexedFileStore<K extends Comparable<? super K>, V> {
     public static <K extends Comparable<? super K>, V> IndexedFileStore<K, V> of(
             Collection<V> initial, Function<V, K> keyFunction) {
         IndexedFileStore<K, V> store = new IndexedFileStore<>(keyFunction);
+        int recordNumber = 0;
         for (V record : initial) {
+            recordNumber++;
             if (!store.write(record).isOk()) {
-                throw new IllegalStateException("Duplicate key " + keyFunction.apply(record));
+                throw new IllegalStateException("Duplicate key at record " + recordNumber);
             }
         }
         return store;
