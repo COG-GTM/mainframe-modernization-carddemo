@@ -49,6 +49,7 @@ TRANSACTIONS = {
 HEADER_FIELDS = {"TRNNAME", "PGMNAME", "CURDATE", "CURTIME", "TITLE01", "TITLE02"}
 MESSAGE_FIELDS = {"ERRMSG": "error", "INFOMSG": "info"}
 SESSION_IDLE_SECONDS = 15 * 60
+MAX_SESSIONS = 1000
 MAX_XCTL = 10
 WRITE_CMDS = {"WRITE", "REWRITE", "DELETE"}
 
@@ -64,6 +65,7 @@ class Session:
     user: str | None = None
     user_type: str | None = None
     view: dict | None = None
+    held: dict[str, str] = field(default_factory=dict)
     touched: float = field(default_factory=time.monotonic)
 
 
@@ -110,6 +112,16 @@ def decode_attr(dynamic: str, static: list[str]) -> dict:
         "dark": "DRK" in static,
         "mdt": "FSET" in static,
     }
+
+
+def held_fields(screen) -> dict[str, str]:
+    """Fields whose modified-data tag is on: a 3270 sends them back on the next AID even when
+    protected (DFHBMPRF, ASKIP+FSET) or dark, so the server returns them for the browser."""
+    held = {}
+    for f in MAPS[screen.map]["fields"]:
+        if decode_attr(screen.fields.get(f["name"] + "A", ""), f["attrb"])["mdt"]:
+            held[f["name"]] = screen.fields.get(f["name"] + "O", "")
+    return held
 
 
 def parse_keys(text: str) -> list[dict]:
@@ -169,7 +181,7 @@ def build_view(screen, program: str, transid: str | None, commarea: str | None) 
                     "col": f["col"],
                     "name": name,
                     "length": f["length"],
-                    "value": value,
+                    "value": "" if attr["dark"] else value,
                     "color": color,
                     "input": not attr["protected"],
                     "secret": attr["dark"],
@@ -309,6 +321,8 @@ class Region:
             s = self.sessions[sid]
             s.touched = now
             return sid, s
+        while len(self.sessions) >= MAX_SESSIONS:
+            del self.sessions[min(self.sessions, key=lambda k: self.sessions[k].touched)]
         sid = secrets.token_urlsafe(32)
         self.sessions[sid] = Session()
         return sid, self.sessions[sid]
@@ -336,7 +350,7 @@ class Region:
                     for k, v in fields.items()
                     if k.upper() in allowed
                 }
-                maps_in = {s.view["map"]: values}
+                maps_in = {s.view["map"]: {**s.held, **values}}
             res = self.task(program, aid, commarea, maps_in)
             hops = 0
             while res.xctl:
@@ -367,6 +381,7 @@ class Region:
                 s.transid, s.commarea = res.return_transid.strip(), res.commarea
             else:
                 s.transid = s.commarea = s.user = None
+            s.held = held_fields(res.screens[-1]) if res.screens else {}
             if res.screens:
                 s.view = build_view(res.screens[-1], res.program, s.transid, s.commarea)
                 s.view["texts"] = res.texts
@@ -390,21 +405,23 @@ class Region:
         ca["CDEMO-USER-ID"], ca["CDEMO-USER-TYPE"] = "RESTAPI", "U"
         ca["CDEMO-PGM-CONTEXT"] = 0
         mp = MAP_OF[program]
-        steps: list[tuple[str, dict[str, dict[str, str]] | None]] = [("ENTER", None)]
+        steps: list[tuple[str, dict[str, str] | None]] = [("ENTER", None)]
         if inputs:
-            steps.append(("ENTER", {mp: inputs}))
-        steps += [("PF8", {mp: {}})] * (page - 1)
+            steps.append(("ENTER", inputs))
+        steps += [("PF8", {})] * (page - 1)
         commarea: str | None = ca.raw
         events: list = []
+        held: dict[str, str] = {}
         with self.lock:
-            for aid, maps_in in steps:
+            for aid, typed in steps:
+                maps_in = None if typed is None else {mp: {**held, **typed}}
                 res = self.task(program, aid, commarea, maps_in)
                 events = res.file_events
                 if res.xctl or res.abend or not res.screens:
                     raise RegionError(f"{program} left the inquiry ({res.xctl or res.abend})")
                 if any(e.cmd in WRITE_CMDS for e in events):
                     raise RegionError(f"{program} attempted a write during an inquiry")
-                commarea = res.commarea
+                commarea, held = res.commarea, held_fields(res.screens[-1])
         screen = res.screens[-1]
         return {
             "fields": {k[:-1]: v for k, v in screen.fields.items() if k.endswith("O")},

@@ -39,7 +39,8 @@
   function fieldsToSend() {
     const out = {};
     document.querySelectorAll("#screen input[data-field]").forEach((input) => {
-      if (input.value !== input.dataset.original || input.dataset.mdt === "1") {
+      const held = input.dataset.mdt === "1" && input.type !== "password";
+      if (input.value !== input.dataset.original || held) {
         out[input.dataset.field] = input.value;
       }
     });
