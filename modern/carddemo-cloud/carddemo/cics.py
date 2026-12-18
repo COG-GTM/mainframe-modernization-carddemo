@@ -304,7 +304,10 @@ class Task:
     def __init__(self, program: str, files: Files, aid: str = "ENTER",
                  commarea: str | None = None, maps_in: dict[str, dict[str, str]] | None = None,
                  now: datetime | None = None, td_faults: list[str] | None = None,
-                 applid: str = "CARDDEMO", sysid: str = "CICS"):
+                 applid: str = "CARDDEMO", sysid: str = "CICS",
+                 ceedays: Callable[[str, str], tuple[int, int]] | None = None):
+        from .dates import ceedays as real_ceedays
+        self.ceedays = ceedays or real_ceedays
         self.program = program
         self.applid, self.sysid = applid, sysid
         self.files = files

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from carddemo.cics import Files, Task, run_program
 from carddemo.copybooks import datasets as modern_datasets
+from carddemo.dates import BY_NAME
 from carddemo.online import PROGRAMS
 from carddemo.store import Collation, MemoryStore
 
@@ -32,6 +33,7 @@ class Step:
     map: str | None = None
     commarea: object = CHAIN
     faults: list[str] = field(default_factory=list)
+    env: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -55,6 +57,8 @@ def load_modern(files: dict[str, list[str]]) -> Files:
     dss = modern_datasets()
     for name, recs in files.items():
         ds = dss[name]
+        if ds.key_off or not ds.unique:
+            continue  # an alternate index is a view over its base collection
         for raw in recs:
             store.insert(ds.collection, raw[ds.key_off:ds.key_off + ds.key_len],
                          ds.to_doc(ds.layout.wrap(raw)))
@@ -125,11 +129,13 @@ class Conversation:
             mp = s.map or _default_map(s.program)
             maps_o = {mp: self.cobol.bms_maps()[mp].build_input(**s.fields)}
             maps_m = {mp: {k.upper(): str(v) for k, v in s.fields.items()}}
-        r_o = self.oracle.run(s.program, s.aid, ca_o, maps_o, s.faults, DATE, TIME)
+        r_o = self.oracle.run(s.program, s.aid, ca_o, maps_o, s.faults, DATE, TIME, env=s.env)
+        stub = BY_NAME.get(s.env.get("CEEDAYS_RESULT", "VALID"), (4, 2522))
         self.modern.faults = [f.split() for f in s.faults]
         self.modern.events = []
         r_m = run_program(PROGRAMS[s.program],
-                          Task(s.program, self.modern, s.aid, ca_m, maps_m, NOW))
+                          Task(s.program, self.modern, s.aid, ca_m, maps_m, NOW,
+                               ceedays=lambda d, f: stub))
         o, m = _oracle_outcome(r_o), _modern_outcome(r_m)
         self.ca_o, self.ca_m = o.commarea, m.commarea
         self.outcomes.append((o, m))
@@ -137,7 +143,10 @@ class Conversation:
 
     def files_diff(self) -> list[str]:
         diffs = []
+        dss = modern_datasets()
         for name in self.names:
+            if dss[name].key_off or not dss[name].unique:
+                continue
             ro = self.oracle.records(name)
             rm = modern_records(self.modern, name)
             if ro != rm:

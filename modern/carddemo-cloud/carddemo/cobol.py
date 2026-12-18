@@ -93,7 +93,7 @@ def edit(value: Decimal, picture: str) -> str:
     point = pic.find(".")
     scale = sum(c in "9Z" for c in pic[point:]) if point >= 0 else 0
     ndigits = sum(c in "9Z" for c in pic)
-    value = fit(Decimal(value), ndigits - scale, scale)
+    value = fit(Decimal(value), ndigits, scale)
     negative = value < 0
     digits = str(abs(int(value.scaleb(scale)))).rjust(ndigits, "0")
     out, di, significant = [], 0, False

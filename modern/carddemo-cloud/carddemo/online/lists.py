@@ -10,7 +10,8 @@ from __future__ import annotations
 
 from ..cics import Task
 from ..cobol import HIGH, LOW, N, X, edit, is_blank, is_numeric
-from ..copybooks import TRAN, USRSEC, commarea_with
+from ..copybooks import TRAN as TRAN_REC
+from ..copybooks import USRSEC, commarea_with
 from .base import INVALID_KEY, SimpleProgram
 
 
@@ -263,7 +264,7 @@ class COTRN00C(_ListProgram):
         X("CDEMO-CT00-TRNID-FIRST", 16), X("CDEMO-CT00-TRNID-LAST", 16),
         N("CDEMO-CT00-PAGE-NUM", 8), X("CDEMO-CT00-NEXT-PAGE-FLG", 1, "N"),
         X("CDEMO-CT00-TRN-SEL-FLG", 1), X("CDEMO-CT00-TRN-SELECTED", 16))
-    REC, KEYFIELD, ID = TRAN, "TRAN-ID", "TRNID"
+    REC, KEYFIELD, ID = TRAN_REC, "TRAN-ID", "TRNID"
     FIRST, LAST, SEL_FLG, SELECTED = "TRNID-FIRST", "TRNID-LAST", "TRN-SEL-FLG", "TRN-SELECTED"
     SEL = {"S": "COTRN01C", "s": "COTRN01C"}
     INVALID_SEL = "Invalid selection. Valid value is S"
