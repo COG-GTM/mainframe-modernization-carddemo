@@ -74,7 +74,7 @@ def test_account_view_faults(cobol, tmp_path, fault):
 
 def test_account_view_odd_context(cobol, tmp_path):
     raw = uca().ljust(160)
-    raw = raw[:37] + "7" + raw[38:]
+    raw = raw[:33] + "7" + raw[34:]  # CDEMO-PGM-CONTEXT: neither 0 nor 1
     conv = Conversation(cobol, tmp_path, bank(3))
     assert run(conv, [Step("COACTVWC", commarea=raw), Step("COACTVWC", "PF3", commarea=raw)]) == []
 

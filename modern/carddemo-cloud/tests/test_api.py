@@ -4,6 +4,7 @@ server-held terminal session."""
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import datetime
 from decimal import Decimal
 
@@ -326,3 +327,22 @@ def test_cross_site_terminal_post_is_refused(client, headers):
     assert r.status_code == 403 and "set-cookie" not in r.headers
     same = {"Sec-Fetch-Site": "same-origin", "Origin": "http://testserver"}
     assert client.post("/api/terminal/start", headers=same).status_code == 200
+
+
+def test_store_failure_during_inquiry_is_a_12_envelope():
+    app = create_app(api_token="test-token", clock=lambda: NOW, env=ENV)
+
+    def broken(*args, **kwargs):
+        raise sqlite3.OperationalError("disk I/O error")
+
+    app.state.shadow.get = broken
+    r = TestClient(app).get("/api/v1/accounts/00000000001", headers=AUTH)
+    assert r.status_code == 502 and r.json()["return_code"] == "12"
+    assert r.json()["message"] == "OperationalError reading the file"
+
+
+def test_origin_fallback_accepts_a_proxy_forwarded_host(client):
+    proxied = {"Origin": "https://carddemo.example", "X-Forwarded-Host": "carddemo.example"}
+    assert client.post("/api/terminal/start", headers=proxied).status_code == 200
+    rewritten = {"Sec-Fetch-Site": "same-origin", "Origin": "https://carddemo.example"}
+    assert client.post("/api/terminal/start", headers=rewritten).status_code == 200

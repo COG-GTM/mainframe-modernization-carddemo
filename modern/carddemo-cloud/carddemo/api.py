@@ -187,9 +187,10 @@ def create_app(
         elif length and length.isdigit() and int(length) > MAX_BODY_BYTES:
             response = JSONResponse({"detail": "request body too large"}, 413)
         elif request.url.path.startswith("/api/terminal/") and (
-            request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none")
-            or urlsplit(request.headers.get("origin", "")).netloc
-            not in ("", request.headers.get("host"))
+            request.headers["sec-fetch-site"] not in ("same-origin", "none")
+            if "sec-fetch-site" in request.headers  # every current browser; survives proxies
+            else urlsplit(request.headers.get("origin", "")).netloc
+            not in ("", request.headers.get("host"), request.headers.get("x-forwarded-host"))
         ):
             response = JSONResponse({"detail": "cross-site terminal request"}, 403)
         else:
@@ -258,8 +259,26 @@ def create_app(
         return terminal_reply(sid, view)
 
     # ---------------------------------------------------------------- inquiries
+    def file_error(program: str, exc: Exception) -> JSONResponse:
+        """A store failure mid-inquiry: the envelope's 12, as for a bad file response."""
+        body = {
+            "program": program,
+            "return_code": "12",
+            "message": f"{type(exc).__name__} reading the file",
+            "record_count": 0,
+            "more_data": False,
+            "page": None,
+            "records": [],
+        }
+        return JSONResponse(body, status_code=HTTP_OF["12"])
+
     def single(program: str, inputs: dict[str, str], spec: dict[str, str]) -> JSONResponse:
-        out = region.inquire(program, inputs)
+        try:
+            out = region.inquire(program, inputs)
+        except RegionError:
+            raise
+        except Exception as exc:
+            return file_error(program, exc)
         f = out["fields"]
         record = {k: f.get(v, "").strip() for k, v in spec.items()}
         found = not f.get("ERRMSG", "").strip() and any(record[k] for k in spec if k not in inputs)
@@ -267,7 +286,12 @@ def create_app(
         return JSONResponse(body, status_code=HTTP_OF[body["return_code"]])
 
     def listing(program: str, inputs: dict[str, str], page: int) -> JSONResponse:
-        out = region.inquire(program, inputs, page)
+        try:
+            out = region.inquire(program, inputs, page)
+        except RegionError:
+            raise
+        except Exception as exc:
+            return file_error(program, exc)
         rows, spec, key = LISTS[program]
         f = out["fields"]
         records = [
