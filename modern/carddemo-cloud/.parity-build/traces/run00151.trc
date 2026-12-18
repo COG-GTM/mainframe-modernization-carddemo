@@ -1,0 +1,66 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COADM01C.cbl'
+Program-Id:  COADM01C
+Program-Id:  COADM01C             Entry: COADM01C                        Line:     74
+Program-Id:  COADM01C         Paragraph: MAIN-PARA                       Line:     75
+Program-Id:  COADM01C                    SET                             Line:     77
+Program-Id:  COADM01C                    MOVE                            Line:     79
+Program-Id:  COADM01C                    IF                              Line:     82
+Program-Id:  COADM01C                    MOVE                            Line:     86
+Program-Id:  COADM01C                    IF                              Line:     87
+Program-Id:  COADM01C                    PERFORM                         Line:     92
+Program-Id:  COADM01C         Paragraph: RECEIVE-MENU-SCREEN             Line:    189
+Program-Id:  COADM01C                    CALL                            Line:    191
+Program-Id:  COADM01C                    EVALUATE                        Line:     93
+Program-Id:  COADM01C                    WHEN                            Line:     94
+Program-Id:  COADM01C                    WHEN                            Line:     96
+Program-Id:  COADM01C                    MOVE                            Line:    100
+Program-Id:  COADM01C                    MOVE                            Line:    101
+Program-Id:  COADM01C                    PERFORM                         Line:    102
+Program-Id:  COADM01C         Paragraph: SEND-MENU-SCREEN                Line:    172
+Program-Id:  COADM01C                    PERFORM                         Line:    174
+Program-Id:  COADM01C         Paragraph: POPULATE-HEADER-INFO            Line:    202
+Program-Id:  COADM01C                    MOVE                            Line:    204
+Program-Id:  COADM01C                    MOVE                            Line:    206
+Program-Id:  COADM01C                    MOVE                            Line:    207
+Program-Id:  COADM01C                    MOVE                            Line:    208
+Program-Id:  COADM01C                    MOVE                            Line:    209
+Program-Id:  COADM01C                    MOVE                            Line:    211
+Program-Id:  COADM01C                    MOVE                            Line:    212
+Program-Id:  COADM01C                    MOVE                            Line:    213
+Program-Id:  COADM01C                    MOVE                            Line:    215
+Program-Id:  COADM01C                    MOVE                            Line:    217
+Program-Id:  COADM01C                    MOVE                            Line:    218
+Program-Id:  COADM01C                    MOVE                            Line:    219
+Program-Id:  COADM01C                    MOVE                            Line:    221
+Program-Id:  COADM01C                    PERFORM                         Line:    175
+Program-Id:  COADM01C         Paragraph: BUILD-MENU-OPTIONS              Line:    226
+Program-Id:  COADM01C                    PERFORM                         Line:    228
+Program-Id:  COADM01C                    MOVE                            Line:    231
+Program-Id:  COADM01C                    STRING                          Line:    233
+Program-Id:  COADM01C                    EVALUATE                        Line:    238
+Program-Id:  COADM01C                    WHEN                            Line:    239
+Program-Id:  COADM01C                    MOVE                            Line:    240
+Program-Id:  COADM01C                    MOVE                            Line:    231
+Program-Id:  COADM01C                    STRING                          Line:    233
+Program-Id:  COADM01C                    EVALUATE                        Line:    238
+Program-Id:  COADM01C                    WHEN                            Line:    239
+Program-Id:  COADM01C                    WHEN                            Line:    241
+Program-Id:  COADM01C                    MOVE                            Line:    242
+Program-Id:  COADM01C                    MOVE                            Line:    231
+Program-Id:  COADM01C                    STRING                          Line:    233
+Program-Id:  COADM01C                    EVALUATE                        Line:    238
+Program-Id:  COADM01C                    WHEN                            Line:    239
+Program-Id:  COADM01C                    WHEN                            Line:    241
+Program-Id:  COADM01C                    WHEN                            Line:    243
+Program-Id:  COADM01C                    MOVE                            Line:    244
+Program-Id:  COADM01C                    MOVE                            Line:    231
+Program-Id:  COADM01C                    STRING                          Line:    233
+Program-Id:  COADM01C                    EVALUATE                        Line:    238
+Program-Id:  COADM01C                    WHEN                            Line:    239
+Program-Id:  COADM01C                    WHEN                            Line:    241
+Program-Id:  COADM01C                    WHEN                            Line:    243
+Program-Id:  COADM01C                    WHEN                            Line:    245
+Program-Id:  COADM01C                    MOVE                            Line:    246
+Program-Id:  COADM01C                    MOVE                            Line:    177
+Program-Id:  COADM01C                    CALL                            Line:    179
+Program-Id:  COADM01C                    CALL                            Line:    107

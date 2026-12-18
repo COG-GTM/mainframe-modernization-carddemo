@@ -1,0 +1,43 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COUSR02C.cbl'
+Program-Id:  COUSR02C
+Program-Id:  COUSR02C             Entry: COUSR02C                        Line:     81
+Program-Id:  COUSR02C         Paragraph: MAIN-PARA                       Line:     82
+Program-Id:  COUSR02C                    SET                             Line:     84
+Program-Id:  COUSR02C                    SET                             Line:     85
+Program-Id:  COUSR02C                    MOVE                            Line:     87
+Program-Id:  COUSR02C                    IF                              Line:     90
+Program-Id:  COUSR02C                    MOVE                            Line:     94
+Program-Id:  COUSR02C                    IF                              Line:     95
+Program-Id:  COUSR02C                    PERFORM                         Line:    107
+Program-Id:  COUSR02C         Paragraph: RECEIVE-USRUPD-SCREEN           Line:    283
+Program-Id:  COUSR02C                    CALL                            Line:    285
+Program-Id:  COUSR02C                    EVALUATE                        Line:    108
+Program-Id:  COUSR02C                    WHEN                            Line:    109
+Program-Id:  COUSR02C                    WHEN                            Line:    111
+Program-Id:  COUSR02C                    WHEN                            Line:    120
+Program-Id:  COUSR02C                    PERFORM                         Line:    121
+Program-Id:  COUSR02C         Paragraph: CLEAR-CURRENT-SCREEN            Line:    395
+Program-Id:  COUSR02C                    PERFORM                         Line:    397
+Program-Id:  COUSR02C         Paragraph: INITIALIZE-ALL-FIELDS           Line:    403
+Program-Id:  COUSR02C                    MOVE                            Line:    405
+Program-Id:  COUSR02C                    MOVE                            Line:    406
+Program-Id:  COUSR02C                    PERFORM                         Line:    398
+Program-Id:  COUSR02C         Paragraph: SEND-USRUPD-SCREEN              Line:    266
+Program-Id:  COUSR02C                    PERFORM                         Line:    268
+Program-Id:  COUSR02C         Paragraph: POPULATE-HEADER-INFO            Line:    296
+Program-Id:  COUSR02C                    MOVE                            Line:    298
+Program-Id:  COUSR02C                    MOVE                            Line:    300
+Program-Id:  COUSR02C                    MOVE                            Line:    301
+Program-Id:  COUSR02C                    MOVE                            Line:    302
+Program-Id:  COUSR02C                    MOVE                            Line:    303
+Program-Id:  COUSR02C                    MOVE                            Line:    305
+Program-Id:  COUSR02C                    MOVE                            Line:    306
+Program-Id:  COUSR02C                    MOVE                            Line:    307
+Program-Id:  COUSR02C                    MOVE                            Line:    309
+Program-Id:  COUSR02C                    MOVE                            Line:    311
+Program-Id:  COUSR02C                    MOVE                            Line:    312
+Program-Id:  COUSR02C                    MOVE                            Line:    313
+Program-Id:  COUSR02C                    MOVE                            Line:    315
+Program-Id:  COUSR02C                    MOVE                            Line:    270
+Program-Id:  COUSR02C                    CALL                            Line:    272
+Program-Id:  COUSR02C                    CALL                            Line:    135

@@ -1,0 +1,28 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COADM01C.cbl'
+Program-Id:  COADM01C
+Program-Id:  COADM01C             Entry: COADM01C                        Line:     74
+Program-Id:  COADM01C         Paragraph: MAIN-PARA                       Line:     75
+Program-Id:  COADM01C                    SET                             Line:     77
+Program-Id:  COADM01C                    MOVE                            Line:     79
+Program-Id:  COADM01C                    IF                              Line:     82
+Program-Id:  COADM01C                    MOVE                            Line:     86
+Program-Id:  COADM01C                    IF                              Line:     87
+Program-Id:  COADM01C                    PERFORM                         Line:     92
+Program-Id:  COADM01C         Paragraph: RECEIVE-MENU-SCREEN             Line:    189
+Program-Id:  COADM01C                    CALL                            Line:    191
+Program-Id:  COADM01C                    EVALUATE                        Line:     93
+Program-Id:  COADM01C                    WHEN                            Line:     94
+Program-Id:  COADM01C                    PERFORM                         Line:     95
+Program-Id:  COADM01C         Paragraph: PROCESS-ENTER-KEY               Line:    115
+Program-Id:  COADM01C                    PERFORM                         Line:    117
+Program-Id:  COADM01C                    MOVE                            Line:    122
+Program-Id:  COADM01C                    INSPECT                         Line:    123
+Program-Id:  COADM01C                    MOVE                            Line:    124
+Program-Id:  COADM01C                    MOVE                            Line:    125
+Program-Id:  COADM01C                    IF                              Line:    127
+Program-Id:  COADM01C                    IF                              Line:    137
+Program-Id:  COADM01C                    IF                              Line:    138
+Program-Id:  COADM01C                    MOVE                            Line:    139
+Program-Id:  COADM01C                    MOVE                            Line:    140
+Program-Id:  COADM01C                    MOVE                            Line:    141
+Program-Id:  COADM01C                    CALL                            Line:    142

@@ -1,0 +1,10285 @@
+{
+ "CACTUPA": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "IC",
+     "UNPROT"
+    ],
+    "col": 38,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTSID",
+    "row": 5
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 70,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "ACSTTUS",
+    "row": 5
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "OPNYEAR",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 24,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "OPNMON",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 29,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "OPNDAY",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRDLIM",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "EXPYEAR",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 24,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "EXPMON",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 29,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "EXPDAY",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACSHLIM",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "RISYEAR",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 24,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "RISMON",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 29,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "RISDAY",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACURBAL",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRCYCR",
+    "row": 9
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "AADDGRP",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRCYDB",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 9,
+    "name": "ACSTNUM",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 55,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "999",
+    "length": 3,
+    "name": "ACTSSN1",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "99",
+    "length": 2,
+    "name": "ACTSSN2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 66,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "9999",
+    "length": 4,
+    "name": "ACTSSN3",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "DOBYEAR",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 30,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "DOBMON",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 35,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "DOBDAY",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 62,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSTFCO",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 1,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSFNAM",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 28,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSMNAM",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 55,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSLNAM",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSADL1",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "ACSSTTE",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSADL2",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 5,
+    "name": "ACSZIPC",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSCITY",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSCTRY",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSPH1A",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 14,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSPH1B",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 18,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "ACSPH1C",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 58,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "ACSGOVT",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSPH2A",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 14,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSPH2B",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 18,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "ACSPH2C",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 41,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "ACSEFTC",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 78,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "ACSPFLG",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP"
+    ],
+    "col": 23,
+    "color": "NEUTRAL",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 45,
+    "name": "INFOMSG",
+    "row": 22
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Process F3=Exit",
+    "length": 21,
+    "name": "FKEYS",
+    "row": 24
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK"
+    ],
+    "col": 23,
+    "color": "YELLOW",
+    "initial": "F5=Save",
+    "length": 7,
+    "name": "FKEY05",
+    "row": 24
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK"
+    ],
+    "col": 31,
+    "color": "YELLOW",
+    "initial": "F12=Cancel",
+    "length": 10,
+    "name": "FKEY12",
+    "row": 24
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 33,
+    "color": "NEUTRAL",
+    "initial": "Update Account",
+    "length": 14,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "TURQUOISE",
+    "initial": "Account Number :",
+    "length": 16,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 50,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 57,
+    "color": "TURQUOISE",
+    "initial": "Active Y/N: ",
+    "length": 12,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 72,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Opened :",
+    "length": 8,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 22,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 32,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Credit Limit        :",
+    "length": 21,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Expiry :",
+    "length": 8,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 22,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 32,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Cash credit Limit   :",
+    "length": 21,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Reissue:",
+    "length": 8,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 22,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 32,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Balance     :",
+    "length": 21,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Cycle Credit:",
+    "length": 21,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Account Group:",
+    "length": 14,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 34,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Cycle Debit :",
+    "length": 21,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 32,
+    "color": "NEUTRAL",
+    "initial": "Customer Details",
+    "length": 16,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Customer id  :",
+    "length": 14,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 33,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 49,
+    "color": "TURQUOISE",
+    "initial": "SSN:",
+    "length": 4,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 59,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 64,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 71,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Date of birth:",
+    "length": 14,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 33,
+    "color": "",
+    "initial": "-",
+    "length": 1,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 38,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 49,
+    "color": "TURQUOISE",
+    "initial": "FICO Score:",
+    "length": 11,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 66,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "First Name",
+    "length": 10,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "TURQUOISE",
+    "initial": "Middle Name: ",
+    "length": 13,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 55,
+    "color": "TURQUOISE",
+    "initial": "Last Name : ",
+    "length": 12,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 54,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Address:",
+    "length": 8,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "State ",
+    "length": 6,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 76,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "Zip",
+    "length": 3,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "City ",
+    "length": 5,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "Country",
+    "length": 7,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Phone 1:",
+    "length": 8,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 23,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 24,
+    "color": "TURQUOISE",
+    "initial": "Government Issued Id Ref    : ",
+    "length": 30,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Phone 2:",
+    "length": 8,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 23,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 24,
+    "color": "TURQUOISE",
+    "initial": "EFT Account Id: ",
+    "length": 16,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 52,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 53,
+    "color": "TURQUOISE",
+    "initial": "Primary Card Holder Y/N:",
+    "length": 24,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 80,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 69,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 22
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "",
+    "initial": "",
+    "length": 9,
+    "row": 1
+   }
+  ],
+  "mapset": "COACTUP"
+ },
+ "CACTVWA": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 38,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "ipic": "99999999999",
+    "length": 11,
+    "name": "ACCTSID",
+    "row": 5
+   },
+   {
+    "attrb": [
+     "ASKIP"
+    ],
+    "col": 70,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "ACSTTUS",
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "ADTOPEN",
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRDLIM",
+    "opic": "+ZZZ,ZZZ,ZZZ.99",
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "AEXPDT",
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACSHLIM",
+    "opic": "+ZZZ,ZZZ,ZZZ.99",
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 17,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "AREISDT",
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACURBAL",
+    "opic": "+ZZZ,ZZZ,ZZZ.99",
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRCYCR",
+    "opic": "+ZZZ,ZZZ,ZZZ.99",
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "AADDGRP",
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 15,
+    "name": "ACRCYDB",
+    "opic": "+ZZZ,ZZZ,ZZZ.99",
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 9,
+    "name": "ACSTNUM",
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 54,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 12,
+    "name": "ACSTSSN",
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 23,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "ACSTDOB",
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSTFCO",
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSFNAM",
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSMNAM",
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 55,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 25,
+    "name": "ACSLNAM",
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSADL1",
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "ACSSTTE",
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSADL2",
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 5,
+    "name": "ACSZIPC",
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "ACSCITY",
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 73,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 3,
+    "name": "ACSCTRY",
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 13,
+    "name": "ACSPHN1",
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 58,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "ACSGOVT",
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 13,
+    "name": "ACSPHN2",
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 41,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 10,
+    "name": "ACSEFTC",
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 78,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "ACSPFLG",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "PROT"
+    ],
+    "col": 23,
+    "color": "NEUTRAL",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 45,
+    "name": "INFOMSG",
+    "row": 22
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 33,
+    "color": "NEUTRAL",
+    "initial": "View Account",
+    "length": 12,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "TURQUOISE",
+    "initial": "Account Number :",
+    "length": 16,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 50,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 57,
+    "color": "TURQUOISE",
+    "initial": "Active Y/N: ",
+    "length": 12,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 72,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 5
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Opened:",
+    "length": 7,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Credit Limit        :",
+    "length": 21,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Expiry:",
+    "length": 7,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Cash credit Limit   :",
+    "length": 21,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Reissue:",
+    "length": 8,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Balance     :",
+    "length": 21,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Cycle Credit:",
+    "length": 21,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Account Group:",
+    "length": 14,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 34,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "TURQUOISE",
+    "initial": "Current Cycle Debit :",
+    "length": 21,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 32,
+    "color": "NEUTRAL",
+    "initial": "Customer Details",
+    "length": 16,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Customer id  :",
+    "length": 14,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 33,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 49,
+    "color": "TURQUOISE",
+    "initial": "SSN:",
+    "length": 4,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 67,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 8,
+    "color": "TURQUOISE",
+    "initial": "Date of birth:",
+    "length": 14,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 34,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 49,
+    "color": "TURQUOISE",
+    "initial": "FICO Score:",
+    "length": 11,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "First Name",
+    "length": 10,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "TURQUOISE",
+    "initial": "Middle Name: ",
+    "length": 13,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 55,
+    "color": "TURQUOISE",
+    "initial": "Last Name : ",
+    "length": 12,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 54,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Address:",
+    "length": 8,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "State ",
+    "length": 6,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 76,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "Zip",
+    "length": 3,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "City ",
+    "length": 5,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 63,
+    "color": "TURQUOISE",
+    "initial": "Country",
+    "length": 7,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 77,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Phone 1:",
+    "length": 8,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 24,
+    "color": "TURQUOISE",
+    "initial": "Government Issued Id Ref    : ",
+    "length": 30,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "Phone 2:",
+    "length": 8,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 24,
+    "color": "TURQUOISE",
+    "initial": "EFT Account Id: ",
+    "length": 16,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 52,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 53,
+    "color": "TURQUOISE",
+    "initial": "Primary Card Holder Y/N:",
+    "length": 24,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 80,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 69,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 22
+   },
+   {
+    "attrb": [],
+    "col": 1,
+    "color": "",
+    "initial": "",
+    "length": 9,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "  F3=Exit ",
+    "length": 60,
+    "row": 24
+   }
+  ],
+  "mapset": "COACTVW"
+ },
+ "CCRDLIA": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 76,
+    "color": "",
+    "initial": "",
+    "length": 3,
+    "name": "PAGENO",
+    "row": 4
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 44,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTSID",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 44,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 16,
+    "name": "CARDSID",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL1",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO1",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM1",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS1",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS2",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL3",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP3",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO3",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM3",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS3",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL4",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP4",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO4",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM4",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS4",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL5",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP5",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO5",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM5",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS5",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL6",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP6",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO6",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM6",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS6",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 12,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSEL7",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK",
+     "FSET"
+    ],
+    "col": 14,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTP7",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 22,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTNO7",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 43,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 16,
+    "name": "CRDNUM7",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "NORM",
+     "PROT"
+    ],
+    "col": 67,
+    "color": "DEFAULT",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTS7",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "PROT"
+    ],
+    "col": 19,
+    "color": "NEUTRAL",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 45,
+    "name": "INFOMSG",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 31,
+    "color": "NEUTRAL",
+    "initial": "List Credit Cards",
+    "length": 17,
+    "row": 4
+   },
+   {
+    "attrb": [],
+    "col": 70,
+    "color": "",
+    "initial": "Page ",
+    "length": 5,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 22,
+    "color": "TURQUOISE",
+    "initial": "Account Number    :",
+    "length": 19,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 56,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 22,
+    "color": "TURQUOISE",
+    "initial": "Credit Card Number:",
+    "length": 19,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 61,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "NEUTRAL",
+    "initial": "Select    ",
+    "length": 10,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 21,
+    "color": "NEUTRAL",
+    "initial": "Account Number",
+    "length": 14,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 45,
+    "color": "NEUTRAL",
+    "initial": " Card Number ",
+    "length": 13,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 66,
+    "color": "NEUTRAL",
+    "initial": "Active ",
+    "length": 7,
+    "row": 9
+   },
+   {
+    "attrb": [],
+    "col": 10,
+    "color": "NEUTRAL",
+    "initial": "------",
+    "length": 6,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 20,
+    "color": "NEUTRAL",
+    "initial": "---------------",
+    "length": 15,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 43,
+    "color": "NEUTRAL",
+    "initial": "---------------",
+    "length": 15,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "NEUTRAL",
+    "initial": "--------",
+    "length": 8,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 14,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "TURQUOISE",
+    "initial": "  F3=Exit F7=Backward  F8=Forward",
+    "length": 78,
+    "row": 24
+   }
+  ],
+  "mapset": "COCRDLI"
+ },
+ "CCRDSLA": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 45,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTSID",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 45,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 16,
+    "name": "CARDSID",
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "CRDNAME",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP"
+    ],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTCD",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP"
+    ],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "EXPMON",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP"
+    ],
+    "col": 30,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "EXPYEAR",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "PROT"
+    ],
+    "col": 25,
+    "color": "NEUTRAL",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 40,
+    "name": "INFOMSG",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 80,
+    "name": "ERRMSG",
+    "row": 23
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Search Cards  F3=Exit",
+    "length": 75,
+    "name": "FKEYS",
+    "row": 24
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "View Credit Card Detail",
+    "length": 23,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Account Number    :",
+    "length": 19,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 57,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Card Number       :",
+    "length": 19,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 62,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Name on card      :",
+    "length": 20,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 76,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Card Active Y/N   : ",
+    "length": 20,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Expiry Date       : ",
+    "length": 20,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "/",
+    "length": 1,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 35,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   }
+  ],
+  "mapset": "COCRDSL"
+ },
+ "CCRDUPA": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "PROT"
+    ],
+    "col": 45,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 11,
+    "name": "ACCTSID",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 45,
+    "color": "DEFAULT",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 16,
+    "name": "CARDSID",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 50,
+    "name": "CRDNAME",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CRDSTCD",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 25,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "EXPMON",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "UNPROT"
+    ],
+    "col": 30,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 4,
+    "name": "EXPYEAR",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "DRK",
+     "FSET",
+     "PROT"
+    ],
+    "col": 36,
+    "color": "",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 2,
+    "name": "EXPDAY",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "PROT"
+    ],
+    "col": 25,
+    "color": "NEUTRAL",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 40,
+    "name": "INFOMSG",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 80,
+    "name": "ERRMSG",
+    "row": 23
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Process F3=Exit",
+    "length": 21,
+    "name": "FKEYS",
+    "row": 24
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "DRK"
+    ],
+    "col": 23,
+    "color": "YELLOW",
+    "initial": "F5=Save F12=Cancel",
+    "length": 18,
+    "name": "FKEYSC",
+    "row": 24
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "Update Credit Card Details",
+    "length": 26,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Account Number    :",
+    "length": 19,
+    "row": 7
+   },
+   {
+    "attrb": [],
+    "col": 57,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Card Number       :",
+    "length": 19,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 62,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Name on card      :",
+    "length": 20,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 76,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Card Active Y/N   : ",
+    "length": 20,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 4,
+    "color": "TURQUOISE",
+    "initial": "Expiry Date       : ",
+    "length": 20,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 28,
+    "color": "",
+    "initial": "/",
+    "length": 1,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 35,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 39,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   }
+  ],
+  "mapset": "COCRDUP"
+ },
+ "COADM1A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN001",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN002",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN003",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN004",
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN005",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN006",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN007",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN008",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN009",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN010",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN011",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN012",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 41,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "OPTION",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Admin Menu",
+    "length": 10,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Please select an option :",
+    "length": 25,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 44,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Exit",
+    "length": 23,
+    "row": 24
+   }
+  ],
+  "mapset": "COADM01"
+ },
+ "COBIL0A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 11,
+    "name": "ACTIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 32,
+    "color": "BLUE",
+    "initial": "",
+    "length": 14,
+    "name": "CURBAL",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 60,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CONFIRM",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Bill Payment",
+    "length": 12,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "initial": "Enter Acct ID:",
+    "length": 14,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 33,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 6,
+    "color": "YELLOW",
+    "initial": "----------------------------------------------------------------------",
+    "length": 70,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Your current balance is: ",
+    "length": 25,
+    "row": 11
+   },
+   {
+    "attrb": [],
+    "col": 47,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Do you want to pay your balance now. Please confirm: ",
+    "length": 53,
+    "row": 15
+   },
+   {
+    "attrb": [],
+    "col": 62,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 63,
+    "color": "NEUTRAL",
+    "initial": "(Y/N)",
+    "length": 5,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Back  F4=Clear",
+    "length": 33,
+    "row": 24
+   }
+  ],
+  "mapset": "COBIL00"
+ },
+ "COMEN1A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN001",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN002",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN003",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN004",
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN005",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN006",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN007",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN008",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN009",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN010",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN011",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 20,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 40,
+    "name": "OPTN012",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 41,
+    "color": "",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 2,
+    "name": "OPTION",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Main Menu",
+    "length": 9,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Please select an option :",
+    "length": 25,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 44,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Exit",
+    "length": 23,
+    "row": 24
+   }
+  ],
+  "mapset": "COMEN01"
+ },
+ "CORPT0A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "MONTHLY",
+    "row": 7
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "YEARLY",
+    "row": 9
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 10,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "CUSTOM",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 29,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "  ",
+    "length": 2,
+    "name": "SDTMM",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 34,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "  ",
+    "length": 2,
+    "name": "SDTDD",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 39,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "    ",
+    "length": 4,
+    "name": "SDTYYYY",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 29,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "  ",
+    "length": 2,
+    "name": "EDTMM",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 34,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "  ",
+    "length": 2,
+    "name": "EDTDD",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "NUM",
+     "UNPROT"
+    ],
+    "col": 39,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "    ",
+    "length": 4,
+    "name": "EDTYYYY",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 66,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CONFIRM",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "Transaction Reports",
+    "length": 19,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Monthly (Current Month)",
+    "length": 23,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Yearly (Current Year)",
+    "length": 23,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Custom (Date Range)",
+    "length": 23,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "Start Date :",
+    "length": 12,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 32,
+    "color": "BLUE",
+    "initial": "/",
+    "length": 1,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 37,
+    "color": "BLUE",
+    "initial": "/",
+    "length": 1,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 44,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [],
+    "col": 46,
+    "color": "BLUE",
+    "initial": "(MM/DD/YYYY)",
+    "length": 12,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 15,
+    "color": "TURQUOISE",
+    "initial": "  End Date :",
+    "length": 12,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 32,
+    "color": "BLUE",
+    "initial": "/",
+    "length": 1,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 37,
+    "color": "BLUE",
+    "initial": "/",
+    "length": 1,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 44,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 46,
+    "color": "BLUE",
+    "initial": "(MM/DD/YYYY)",
+    "length": 12,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "The Report will be submitted for printing. Please confirm: ",
+    "length": 59,
+    "row": 19
+   },
+   {
+    "attrb": [],
+    "col": 68,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 69,
+    "color": "NEUTRAL",
+    "initial": "(Y/N)",
+    "length": 5,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Back",
+    "length": 23,
+    "row": 24
+   }
+  ],
+  "mapset": "CORPT00"
+ },
+ "COSGN0A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "Ahh:mm:ss",
+    "length": 9,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "APPLID",
+    "row": 3
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "        ",
+    "length": 8,
+    "name": "SYSID",
+    "row": 3
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 43,
+    "color": "GREEN",
+    "hilight": "OFF",
+    "initial": "",
+    "length": 8,
+    "name": "USERID",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "DRK",
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 43,
+    "color": "GREEN",
+    "hilight": "OFF",
+    "initial": "________",
+    "length": 8,
+    "name": "PASSWD",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran :",
+    "length": 6,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 64,
+    "color": "BLUE",
+    "initial": "Date :",
+    "length": 6,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog :",
+    "length": 6,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 64,
+    "color": "BLUE",
+    "initial": "Time :",
+    "length": 6,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "PROT"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "AppID:",
+    "length": 6,
+    "row": 3
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 64,
+    "color": "BLUE",
+    "initial": "SysID:",
+    "length": 6,
+    "row": 3
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "NEUTRAL",
+    "initial": "This is a Credit Card Demo Application for Mainframe Modernization",
+    "length": 66,
+    "row": 5
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "+========================================+",
+    "length": 42,
+    "row": 7
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%%%%%%%  NATIONAL RESERVE NOTE  %%%%%%%%|",
+    "length": 42,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%(1)  THE UNITED STATES OF KICSLAND (1)%|",
+    "length": 42,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%$$              ___       ********  $$%|",
+    "length": 42,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%$    {x}       (o o)                 $%|",
+    "length": 42,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%$     ******  (  V  )      O N E     $%|",
+    "length": 42,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%(1)          ---m-m---             (1)%|",
+    "length": 42,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "|%%~~~~~~~~~~~ ONE DOLLAR ~~~~~~~~~~~~~%%|",
+    "length": 42,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": "+========================================+",
+    "length": 42,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 16,
+    "color": "TURQUOISE",
+    "initial": "Type your User ID and Password, then press ENTER:",
+    "length": 49,
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 29,
+    "color": "TURQUOISE",
+    "initial": "User ID     :",
+    "length": 13,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 52,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 52,
+    "color": "BLUE",
+    "initial": "(8 Char)",
+    "length": 8,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 29,
+    "color": "TURQUOISE",
+    "initial": "Password    :",
+    "length": 13,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 52,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 52,
+    "color": "BLUE",
+    "initial": "(8 Char)",
+    "length": 8,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "DRK",
+     "UNPROT"
+    ],
+    "col": 61,
+    "color": "",
+    "initial": " ",
+    "length": 1,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 63,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Sign-on  F3=Exit",
+    "length": 22,
+    "row": 24
+   }
+  ],
+  "mapset": "COSGN00"
+ },
+ "COTRN0A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "PAGENUM",
+    "row": 4
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 16,
+    "name": "TRNIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0001",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT001",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0002",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT002",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0003",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT003",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0004",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT004",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0005",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT005",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0006",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT006",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0007",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT007",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0008",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT008",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0009",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT009",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 3,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0010",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "TDATE10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 26,
+    "name": "TDESC10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TAMT010",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "List Transactions",
+    "length": 17,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 65,
+    "color": "TURQUOISE",
+    "initial": "Page:",
+    "length": 5,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "TURQUOISE",
+    "initial": "Search Tran ID:",
+    "length": 15,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 2,
+    "color": "NEUTRAL",
+    "initial": "Sel",
+    "length": 3,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "NEUTRAL",
+    "initial": " Transaction ID ",
+    "length": 16,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "NEUTRAL",
+    "initial": "  Date  ",
+    "length": 8,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "NEUTRAL",
+    "initial": "     Description          ",
+    "length": 26,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "NEUTRAL",
+    "initial": "   Amount   ",
+    "length": 12,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 2,
+    "color": "NEUTRAL",
+    "initial": "---",
+    "length": 3,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "NEUTRAL",
+    "initial": "----------------",
+    "length": 16,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 27,
+    "color": "NEUTRAL",
+    "initial": "--------",
+    "length": 8,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "NEUTRAL",
+    "initial": "--------------------------",
+    "length": 26,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "NEUTRAL",
+    "initial": "------------",
+    "length": 12,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 12,
+    "color": "NEUTRAL",
+    "initial": "Type 'S' to View Transaction details from the list",
+    "length": 50,
+    "row": 21
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Back  F7=Backward  F8=Forward",
+    "length": 48,
+    "row": 24
+   }
+  ],
+  "mapset": "COTRN00"
+ },
+ "COTRN1A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 22,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "TRNID",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 58,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 16,
+    "name": "CARDNUM",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 15,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 2,
+    "name": "TTYPCD",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 36,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 4,
+    "name": "TCATCD",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 54,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 10,
+    "name": "TRNSRC",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 60,
+    "name": "TDESC",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 14,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 12,
+    "name": "TRNAMT",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 42,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 10,
+    "name": "TORIGDT",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 68,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 10,
+    "name": "TPROCDT",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 9,
+    "name": "MID",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 30,
+    "name": "MNAME",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 25,
+    "name": "MCITY",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 10,
+    "name": "MZIP",
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "View Transaction",
+    "length": 16,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Enter Tran ID:",
+    "length": 14,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 38,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "NEUTRAL",
+    "initial": "----------------------------------------------------------------------",
+    "length": 70,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Transaction ID:",
+    "length": 15,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 45,
+    "color": "TURQUOISE",
+    "initial": "Card Number:",
+    "length": 12,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 75,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Type CD:",
+    "length": 8,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 18,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Category CD:",
+    "length": 12,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 41,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 46,
+    "color": "TURQUOISE",
+    "initial": "Source:",
+    "length": 7,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Description:",
+    "length": 12,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 80,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Amount:",
+    "length": 7,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 31,
+    "color": "TURQUOISE",
+    "initial": "Orig Date:",
+    "length": 10,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 53,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 57,
+    "color": "TURQUOISE",
+    "initial": "Proc Date:",
+    "length": 10,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Merchant ID:",
+    "length": 12,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 29,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 33,
+    "color": "TURQUOISE",
+    "initial": "Merchant Name:",
+    "length": 14,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Merchant City:",
+    "length": 14,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 47,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 53,
+    "color": "TURQUOISE",
+    "initial": "Merchant Zip:",
+    "length": 13,
+    "row": 20
+   },
+   {
+    "attrb": [],
+    "col": 78,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 20
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Fetch  F3=Back  F4=Clear  F5=Browse Tran.",
+    "length": 47,
+    "row": 24
+   }
+  ],
+  "mapset": "COTRN01"
+ },
+ "COTRN2A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 11,
+    "name": "ACTIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 55,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 16,
+    "name": "CARDNIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 15,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 2,
+    "name": "TTYPCD",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 36,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 4,
+    "name": "TCATCD",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 54,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 10,
+    "name": "TRNSRC",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 19,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 60,
+    "name": "TDESC",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 14,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 12,
+    "name": "TRNAMT",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 42,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 10,
+    "name": "TORIGDT",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 68,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 10,
+    "name": "TPROCDT",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 19,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 9,
+    "name": "MID",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 48,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 30,
+    "name": "MNAME",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 25,
+    "name": "MCITY",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 67,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 10,
+    "name": "MZIP",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 63,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "CONFIRM",
+    "row": 21
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 30,
+    "color": "NEUTRAL",
+    "initial": "Add Transaction",
+    "length": 15,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Enter Acct #:",
+    "length": 13,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 33,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 37,
+    "color": "NEUTRAL",
+    "initial": "(or)",
+    "length": 4,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 46,
+    "color": "TURQUOISE",
+    "initial": "Card #:",
+    "length": 7,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 72,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "NEUTRAL",
+    "initial": "----------------------------------------------------------------------",
+    "length": 70,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Type CD:",
+    "length": 8,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 18,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 23,
+    "color": "TURQUOISE",
+    "initial": "Category CD:",
+    "length": 12,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 41,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 46,
+    "color": "TURQUOISE",
+    "initial": "Source:",
+    "length": 7,
+    "row": 10
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Description:",
+    "length": 12,
+    "row": 12
+   },
+   {
+    "attrb": [],
+    "col": 80,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Amount:",
+    "length": 7,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 27,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 31,
+    "color": "TURQUOISE",
+    "initial": "Orig Date:",
+    "length": 10,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 53,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 57,
+    "color": "TURQUOISE",
+    "initial": "Proc Date:",
+    "length": 10,
+    "row": 14
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 13,
+    "color": "BLUE",
+    "initial": "(-99999999.99)",
+    "length": 14,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 41,
+    "color": "BLUE",
+    "initial": "(YYYY-MM-DD)",
+    "length": 12,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 67,
+    "color": "BLUE",
+    "initial": "(YYYY-MM-DD)",
+    "length": 12,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Merchant ID:",
+    "length": 12,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 29,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 33,
+    "color": "TURQUOISE",
+    "initial": "Merchant Name:",
+    "length": 14,
+    "row": 16
+   },
+   {
+    "attrb": [],
+    "col": 79,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Merchant City:",
+    "length": 14,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 47,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 53,
+    "color": "TURQUOISE",
+    "initial": "Merchant Zip:",
+    "length": 13,
+    "row": 18
+   },
+   {
+    "attrb": [],
+    "col": 78,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "You are about to add this transaction. Please confirm :",
+    "length": 55,
+    "row": 21
+   },
+   {
+    "attrb": [],
+    "col": 65,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 21
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 66,
+    "color": "NEUTRAL",
+    "initial": "(Y/N)",
+    "length": 5,
+    "row": 21
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Back  F4=Clear  F5=Copy Last Tran.",
+    "length": 53,
+    "row": 24
+   }
+  ],
+  "mapset": "COTRN02"
+ },
+ "COUSR0A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "PAGENUM",
+    "row": 4
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "USRIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0001",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE01",
+    "row": 10
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0002",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE02",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0003",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE03",
+    "row": 12
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0004",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE04",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0005",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE05",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0006",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE06",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0007",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE07",
+    "row": 16
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0008",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE08",
+    "row": 17
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0009",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE09",
+    "row": 18
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": " ",
+    "length": 1,
+    "name": "SEL0010",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 8,
+    "name": "USRID10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "FNAME10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 20,
+    "name": "LNAME10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 73,
+    "color": "BLUE",
+    "initial": " ",
+    "length": 1,
+    "name": "UTYPE10",
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "List Users",
+    "length": 10,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 65,
+    "color": "TURQUOISE",
+    "initial": "Page:",
+    "length": 5,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "TURQUOISE",
+    "initial": "Search User ID:",
+    "length": 15,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 30,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "NEUTRAL",
+    "initial": "Sel",
+    "length": 3,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "NEUTRAL",
+    "initial": "User ID ",
+    "length": 8,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "NEUTRAL",
+    "initial": "     First Name     ",
+    "length": 20,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "NEUTRAL",
+    "initial": "     Last Name      ",
+    "length": 20,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 72,
+    "color": "NEUTRAL",
+    "initial": "Type",
+    "length": 4,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 5,
+    "color": "NEUTRAL",
+    "initial": "---",
+    "length": 3,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 12,
+    "color": "NEUTRAL",
+    "initial": "--------",
+    "length": 8,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "NEUTRAL",
+    "initial": "--------------------",
+    "length": 20,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 48,
+    "color": "NEUTRAL",
+    "initial": "--------------------",
+    "length": 20,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 72,
+    "color": "NEUTRAL",
+    "initial": "----",
+    "length": 4,
+    "row": 9
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 10
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 12
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 16
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 17
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 18
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 8,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 19
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 12,
+    "color": "NEUTRAL",
+    "initial": "Type 'U' to Update or 'D' to Delete a Userfrom the list",
+    "length": 56,
+    "row": 21
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Continue  F3=Back  F7=Backward  F8=Forward",
+    "length": 48,
+    "row": 24
+   }
+  ],
+  "mapset": "COUSR00"
+ },
+ "COUSR1A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 18,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "FNAME",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 56,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "LNAME",
+    "row": 8
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 15,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "USERID",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "DRK",
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 55,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "PASSWD",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 17,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "USRTYPE",
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Add User",
+    "length": 9,
+    "row": 4
+   },
+   {
+    "attrb": [],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "First Name:",
+    "length": 11,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 45,
+    "color": "TURQUOISE",
+    "initial": "Last Name:",
+    "length": 10,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 77,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "User ID:",
+    "length": 8,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 24,
+    "color": "BLUE",
+    "initial": "(8 Char)",
+    "length": 8,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 45,
+    "color": "TURQUOISE",
+    "initial": "Password:",
+    "length": 9,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 64,
+    "color": "BLUE",
+    "initial": "(8 Char)",
+    "length": 8,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "User Type: ",
+    "length": 11,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "BLUE",
+    "initial": "(A=Admin, U=User)",
+    "length": 17,
+    "row": 14
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Add User  F3=Back  F4=Clear  F12=Exit",
+    "length": 43,
+    "row": 24
+   }
+  ],
+  "mapset": "COUSR01"
+ },
+ "COUSR2A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "USRIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 18,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "FNAME",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 56,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "LNAME",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "DRK",
+     "FSET",
+     "UNPROT"
+    ],
+    "col": 16,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "PASSWD",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "FSET",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 17,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "USRTYPE",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Update User",
+    "length": 11,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "initial": "Enter User ID:",
+    "length": 14,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 30,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 6,
+    "color": "YELLOW",
+    "initial": "**********************************************************************",
+    "length": 70,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "First Name:",
+    "length": 11,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 45,
+    "color": "TURQUOISE",
+    "initial": "Last Name:",
+    "length": 10,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 77,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Password:",
+    "length": 9,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 25,
+    "color": "BLUE",
+    "initial": "(8 Char)",
+    "length": 8,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "User Type: ",
+    "length": 11,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "BLUE",
+    "initial": "(A=Admin, U=User)",
+    "length": 17,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Fetch  F3=Save&&Exit  F4=Clear  F5=SaveF12=Cancel",
+    "length": 58,
+    "row": 24
+   }
+  ],
+  "mapset": "COUSR02"
+ },
+ "COUSR3A": {
+  "fields": [
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 4,
+    "name": "TRNNAME",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE01",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "mm/dd/yy",
+    "length": 8,
+    "name": "CURDATE",
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 7,
+    "color": "BLUE",
+    "initial": "",
+    "length": 8,
+    "name": "PGMNAME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 21,
+    "color": "YELLOW",
+    "initial": "",
+    "length": 40,
+    "name": "TITLE02",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 71,
+    "color": "BLUE",
+    "initial": "hh:mm:ss",
+    "length": 8,
+    "name": "CURTIME",
+    "row": 2
+   },
+   {
+    "attrb": [
+     "FSET",
+     "IC",
+     "NORM",
+     "UNPROT"
+    ],
+    "col": 21,
+    "color": "GREEN",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 8,
+    "name": "USRIDIN",
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 18,
+    "color": "BLUE",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "FNAME",
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 18,
+    "color": "BLUE",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 20,
+    "name": "LNAME",
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "FSET",
+     "NORM"
+    ],
+    "col": 17,
+    "color": "BLUE",
+    "hilight": "UNDERLINE",
+    "initial": "",
+    "length": 1,
+    "name": "USRTYPE",
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT",
+     "FSET"
+    ],
+    "col": 1,
+    "color": "RED",
+    "initial": "",
+    "length": 78,
+    "name": "ERRMSG",
+    "row": 23
+   }
+  ],
+  "literals": [
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Tran:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Date:",
+    "length": 5,
+    "row": 1
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "BLUE",
+    "initial": "Prog:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 65,
+    "color": "BLUE",
+    "initial": "Time:",
+    "length": 5,
+    "row": 2
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "BRT"
+    ],
+    "col": 35,
+    "color": "NEUTRAL",
+    "initial": "Delete User",
+    "length": 11,
+    "row": 4
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "GREEN",
+    "initial": "Enter User ID:",
+    "length": 14,
+    "row": 6
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 30,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 6
+   },
+   {
+    "attrb": [],
+    "col": 6,
+    "color": "YELLOW",
+    "initial": "**********************************************************************",
+    "length": 70,
+    "row": 8
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "First Name:",
+    "length": 11,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "",
+    "initial": "",
+    "length": 0,
+    "row": 11
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "Last Name:",
+    "length": 10,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 39,
+    "color": "GREEN",
+    "initial": "",
+    "length": 0,
+    "row": 13
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 6,
+    "color": "TURQUOISE",
+    "initial": "User Type: ",
+    "length": 11,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 19,
+    "color": "BLUE",
+    "initial": "(A=Admin, U=User)",
+    "length": 17,
+    "row": 15
+   },
+   {
+    "attrb": [
+     "ASKIP",
+     "NORM"
+    ],
+    "col": 1,
+    "color": "YELLOW",
+    "initial": "ENTER=Fetch  F3=Back  F4=Clear  F5=Delete",
+    "length": 58,
+    "row": 24
+   }
+  ],
+  "mapset": "COUSR03"
+ }
+}

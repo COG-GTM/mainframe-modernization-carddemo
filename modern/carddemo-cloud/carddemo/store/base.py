@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+import abc
+import contextlib
+from decimal import Decimal
+from enum import Enum
+from typing import Iterator
+
+
+class DuplicateKey(Exception):
+    pass
+
+
+class NotFound(Exception):
+    pass
+
+
+class Collation(str, Enum):
+    """Byte order used for key comparison and browse ordering."""
+
+    EBCDIC = "ebcdic"
+    ASCII = "ascii"
+
+    def sort_key(self, key: str) -> bytes:
+        return key.encode("cp037" if self is Collation.EBCDIC else "latin-1")
+
+
+class DocumentStore(abc.ABC):
+    """Keyed documents per collection with ordered browse and atomic updates."""
+
+    collation: Collation
+
+    @abc.abstractmethod
+    def get(self, coll: str, key: str) -> dict | None: ...
+
+    @abc.abstractmethod
+    def insert(self, coll: str, key: str, doc: dict) -> None:
+        """Raise DuplicateKey if the key exists."""
+
+    @abc.abstractmethod
+    def replace(self, coll: str, key: str, doc: dict) -> None:
+        """Raise NotFound if the key is absent."""
+
+    @abc.abstractmethod
+    def delete(self, coll: str, key: str) -> None:
+        """Raise NotFound if the key is absent."""
+
+    @abc.abstractmethod
+    def keys(self, coll: str) -> list[str]:
+        """All keys in collation order."""
+
+    @abc.abstractmethod
+    def lock(self, coll: str, key: str) -> contextlib.AbstractContextManager:
+        """Exclusive lock spanning a read-modify-write of one document."""
+
+    @abc.abstractmethod
+    def increment(self, coll: str, key: str, deltas: dict[str, Decimal],
+                  create: dict | None = None) -> dict:
+        """Atomically add ``deltas`` to decimal fields (stored as strings).
+
+        When the document is absent it is created from ``create`` (with the deltas
+        applied) or NotFound is raised. Returns the stored document.
+        """
+
+    @abc.abstractmethod
+    def claim(self, scope: str, key: str, info: dict) -> bool:
+        """Durably record an idempotency key; False if it was already recorded."""
+
+    @abc.abstractmethod
+    def settle(self, scope: str, key: str, status: str, info: dict | None = None) -> None: ...
+
+    @abc.abstractmethod
+    def release(self, scope: str, key: str) -> None: ...
+
+    @abc.abstractmethod
+    def claims(self, scope: str) -> dict[str, dict]: ...
+
+    def scan(self, coll: str) -> Iterator[tuple[str, dict]]:
+        for k in self.keys(coll):
+            doc = self.get(coll, k)
+            if doc is not None:
+                yield k, doc
+
+
+def add_deltas(doc: dict, deltas: dict[str, Decimal]) -> dict:
+    out = dict(doc)
+    for field, delta in deltas.items():
+        out[field] = str(Decimal(out.get(field) or "0") + delta)
+    return out

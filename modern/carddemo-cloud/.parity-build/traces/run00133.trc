@@ -1,0 +1,20 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COMEN01C.cbl'
+Program-Id:  COMEN01C
+Program-Id:  COMEN01C             Entry: COMEN01C                        Line:     74
+Program-Id:  COMEN01C         Paragraph: MAIN-PARA                       Line:     75
+Program-Id:  COMEN01C                    SET                             Line:     77
+Program-Id:  COMEN01C                    MOVE                            Line:     79
+Program-Id:  COMEN01C                    IF                              Line:     82
+Program-Id:  COMEN01C                    MOVE                            Line:     86
+Program-Id:  COMEN01C                    IF                              Line:     87
+Program-Id:  COMEN01C                    PERFORM                         Line:     92
+Program-Id:  COMEN01C         Paragraph: RECEIVE-MENU-SCREEN             Line:    199
+Program-Id:  COMEN01C                    CALL                            Line:    201
+Program-Id:  COMEN01C                    EVALUATE                        Line:     93
+Program-Id:  COMEN01C                    WHEN                            Line:     94
+Program-Id:  COMEN01C                    WHEN                            Line:     96
+Program-Id:  COMEN01C                    MOVE                            Line:     97
+Program-Id:  COMEN01C                    PERFORM                         Line:     98
+Program-Id:  COMEN01C         Paragraph: RETURN-TO-SIGNON-SCREEN         Line:    170
+Program-Id:  COMEN01C                    IF                              Line:    172
+Program-Id:  COMEN01C                    CALL                            Line:    175

@@ -1,0 +1,23 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COUSR01C.cbl'
+Program-Id:  COUSR01C
+Program-Id:  COUSR01C             Entry: COUSR01C                        Line:     70
+Program-Id:  COUSR01C         Paragraph: MAIN-PARA                       Line:     71
+Program-Id:  COUSR01C                    SET                             Line:     73
+Program-Id:  COUSR01C                    MOVE                            Line:     75
+Program-Id:  COUSR01C                    IF                              Line:     78
+Program-Id:  COUSR01C                    MOVE                            Line:     82
+Program-Id:  COUSR01C                    IF                              Line:     83
+Program-Id:  COUSR01C                    PERFORM                         Line:     89
+Program-Id:  COUSR01C         Paragraph: RECEIVE-USRADD-SCREEN           Line:    201
+Program-Id:  COUSR01C                    CALL                            Line:    203
+Program-Id:  COUSR01C                    EVALUATE                        Line:     90
+Program-Id:  COUSR01C                    WHEN                            Line:     91
+Program-Id:  COUSR01C                    WHEN                            Line:     93
+Program-Id:  COUSR01C                    MOVE                            Line:     94
+Program-Id:  COUSR01C                    PERFORM                         Line:     95
+Program-Id:  COUSR01C         Paragraph: RETURN-TO-PREV-SCREEN           Line:    165
+Program-Id:  COUSR01C                    IF                              Line:    167
+Program-Id:  COUSR01C                    MOVE                            Line:    170
+Program-Id:  COUSR01C                    MOVE                            Line:    171
+Program-Id:  COUSR01C                    MOVE                            Line:    174
+Program-Id:  COUSR01C                    CALL                            Line:    175

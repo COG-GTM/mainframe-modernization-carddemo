@@ -1,0 +1,80 @@
+Source: '/home/ubuntu/repos/mainframe-modernization-carddemo/modern/carddemo-cloud/.parity-build/src/online/COUSR00C.cbl'
+Program-Id:  COUSR00C
+Program-Id:  COUSR00C             Entry: COUSR00C                        Line:     97
+Program-Id:  COUSR00C         Paragraph: MAIN-PARA                       Line:     98
+Program-Id:  COUSR00C                    SET                             Line:    100
+Program-Id:  COUSR00C                    SET                             Line:    101
+Program-Id:  COUSR00C                    SET                             Line:    102
+Program-Id:  COUSR00C                    SET                             Line:    103
+Program-Id:  COUSR00C                    MOVE                            Line:    105
+Program-Id:  COUSR00C                    MOVE                            Line:    108
+Program-Id:  COUSR00C                    IF                              Line:    110
+Program-Id:  COUSR00C                    MOVE                            Line:    114
+Program-Id:  COUSR00C                    IF                              Line:    115
+Program-Id:  COUSR00C                    SET                             Line:    116
+Program-Id:  COUSR00C                    MOVE                            Line:    117
+Program-Id:  COUSR00C                    PERFORM                         Line:    118
+Program-Id:  COUSR00C         Paragraph: PROCESS-ENTER-KEY               Line:    149
+Program-Id:  COUSR00C                    EVALUATE                        Line:    151
+Program-Id:  COUSR00C                    MOVE                            Line:    183
+Program-Id:  COUSR00C                    MOVE                            Line:    184
+Program-Id:  COUSR00C                    IF                              Line:    187
+Program-Id:  COUSR00C                    IF                              Line:    218
+Program-Id:  COUSR00C                    MOVE                            Line:    219
+Program-Id:  COUSR00C                    MOVE                            Line:    224
+Program-Id:  COUSR00C                    MOVE                            Line:    227
+Program-Id:  COUSR00C                    PERFORM                         Line:    228
+Program-Id:  COUSR00C         Paragraph: PROCESS-PAGE-FORWARD            Line:    282
+Program-Id:  COUSR00C                    PERFORM                         Line:    284
+Program-Id:  COUSR00C         Paragraph: STARTBR-USER-SEC-FILE           Line:    586
+Program-Id:  COUSR00C                    CALL                            Line:    588
+Program-Id:  COUSR00C                    EVALUATE                        Line:    597
+Program-Id:  COUSR00C                    WHEN                            Line:    598
+Program-Id:  COUSR00C                    WHEN                            Line:    600
+Program-Id:  COUSR00C                    DISPLAY                         Line:    608
+Program-Id:  COUSR00C                    MOVE                            Line:    609
+Program-Id:  COUSR00C                    MOVE                            Line:    610
+Program-Id:  COUSR00C                    MOVE                            Line:    612
+Program-Id:  COUSR00C                    PERFORM                         Line:    613
+Program-Id:  COUSR00C         Paragraph: SEND-USRLST-SCREEN              Line:    522
+Program-Id:  COUSR00C                    PERFORM                         Line:    524
+Program-Id:  COUSR00C         Paragraph: POPULATE-HEADER-INFO            Line:    562
+Program-Id:  COUSR00C                    MOVE                            Line:    564
+Program-Id:  COUSR00C                    MOVE                            Line:    566
+Program-Id:  COUSR00C                    MOVE                            Line:    567
+Program-Id:  COUSR00C                    MOVE                            Line:    568
+Program-Id:  COUSR00C                    MOVE                            Line:    569
+Program-Id:  COUSR00C                    MOVE                            Line:    571
+Program-Id:  COUSR00C                    MOVE                            Line:    572
+Program-Id:  COUSR00C                    MOVE                            Line:    573
+Program-Id:  COUSR00C                    MOVE                            Line:    575
+Program-Id:  COUSR00C                    MOVE                            Line:    577
+Program-Id:  COUSR00C                    MOVE                            Line:    578
+Program-Id:  COUSR00C                    MOVE                            Line:    579
+Program-Id:  COUSR00C                    MOVE                            Line:    581
+Program-Id:  COUSR00C                    MOVE                            Line:    526
+Program-Id:  COUSR00C                    IF                              Line:    528
+Program-Id:  COUSR00C                    CALL                            Line:    529
+Program-Id:  COUSR00C                    IF                              Line:    286
+Program-Id:  COUSR00C                    IF                              Line:    230
+Program-Id:  COUSR00C                    PERFORM                         Line:    119
+Program-Id:  COUSR00C         Paragraph: SEND-USRLST-SCREEN              Line:    522
+Program-Id:  COUSR00C                    PERFORM                         Line:    524
+Program-Id:  COUSR00C         Paragraph: POPULATE-HEADER-INFO            Line:    562
+Program-Id:  COUSR00C                    MOVE                            Line:    564
+Program-Id:  COUSR00C                    MOVE                            Line:    566
+Program-Id:  COUSR00C                    MOVE                            Line:    567
+Program-Id:  COUSR00C                    MOVE                            Line:    568
+Program-Id:  COUSR00C                    MOVE                            Line:    569
+Program-Id:  COUSR00C                    MOVE                            Line:    571
+Program-Id:  COUSR00C                    MOVE                            Line:    572
+Program-Id:  COUSR00C                    MOVE                            Line:    573
+Program-Id:  COUSR00C                    MOVE                            Line:    575
+Program-Id:  COUSR00C                    MOVE                            Line:    577
+Program-Id:  COUSR00C                    MOVE                            Line:    578
+Program-Id:  COUSR00C                    MOVE                            Line:    579
+Program-Id:  COUSR00C                    MOVE                            Line:    581
+Program-Id:  COUSR00C                    MOVE                            Line:    526
+Program-Id:  COUSR00C                    IF                              Line:    528
+Program-Id:  COUSR00C                    CALL                            Line:    529
+Program-Id:  COUSR00C                    CALL                            Line:    141
