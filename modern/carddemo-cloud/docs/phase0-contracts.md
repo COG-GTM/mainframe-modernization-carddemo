@@ -388,7 +388,7 @@ the batch parity gate fail on both the interest transaction amount and the accou
   That stand-in, not the COBOL, is the part that is not z/OS.
 - **Diff.** `parity/online.py` and `tests/test_parity_batch.py` run both sides over identical
   fixed-width fixtures and compare every map field and attribute, plain text, XCTL target,
-  RETURN TRANSID, ABEND code, COMMAREA byte, file record (field by field) and SYSOUT line.
+  RETURN TRANSID, ABEND code, cursor field (`MOVE -1 TO xxxL`), COMMAREA byte, file record (field by field) and SYSOUT line.
   Any difference fails the test (non-zero pytest exit).
 - **Boundaries.** User list 0/9/10/11/19/20/23 rows, transaction list 0/1/9/10/11/20/21, card
   list 0/1/6/7/8/14/15/22 (page sizes 10, 10, 7), each driven PF8 x3, PF7 x3, PF8; every

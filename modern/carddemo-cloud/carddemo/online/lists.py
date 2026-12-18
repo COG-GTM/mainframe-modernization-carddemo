@@ -59,6 +59,7 @@ class _ListProgram(SimpleProgram):
             self.send_screen()
         else:
             self.receive_screen()
+            self.map.cursor[self.ID + "IN"] = -1  # every screen this task sends sets it
             aid = self.t.eibaid
             if aid == "ENTER":
                 self.process_enter_key()
@@ -99,6 +100,7 @@ class _ListProgram(SimpleProgram):
                 self.ca["CDEMO-PGM-CONTEXT"] = 0
                 self.t.xctl(target, self.ca.raw)
             self.message = self.INVALID_SEL
+        self.map.cursor[self.ID + "IN"] = -1  # after MOVE LOW-VALUES on first entry, too
         self.set_start_key()
         self.ca[self.k("PAGE-NUM")] = 0
         self.process_page_forward()

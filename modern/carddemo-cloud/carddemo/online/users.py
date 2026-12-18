@@ -28,6 +28,7 @@ class COUSR01C(SimpleProgram):
         if self.ca["CDEMO-PGM-CONTEXT"] != "1":
             self.ca["CDEMO-PGM-CONTEXT"] = 1
             self.map.low()
+            self.map.cursor["FNAME"] = -1
             self.send_screen()
         else:
             self.receive_screen()
@@ -40,7 +41,7 @@ class COUSR01C(SimpleProgram):
             elif aid == "PF4":
                 self.clear_current_screen()
             else:
-                self.fail(INVALID_KEY)
+                self.fail(INVALID_KEY, "FNAME")
         self.common_return()
 
     def process_enter_key(self) -> None:
@@ -53,8 +54,10 @@ class COUSR01C(SimpleProgram):
             ("USRTYPE", "User Type"),
         ):
             if is_blank(m[field]):
-                self.fail(f"{label} can NOT be empty...")
+                self.fail(f"{label} can NOT be empty...", field)
                 break
+        else:
+            m.cursor["FNAME"] = -1
         if not self.err:
             sec = USRSEC.wrap()
             sec["SEC-USR-ID"] = m["USERID"]
@@ -72,15 +75,16 @@ class COUSR01C(SimpleProgram):
             self.message = f"User {sec['SEC-USR-ID'].split(' ')[0]} has been added ..."
             self.send_screen()
         elif resp in (14, 15):
-            self.fail("User ID already exist...")
+            self.fail("User ID already exist...", "USERID")
         else:
-            self.fail("Unable to Add User...")
+            self.fail("Unable to Add User...", "FNAME")
 
     def clear_current_screen(self) -> None:
         self.initialize_all_fields()
         self.send_screen()
 
     def initialize_all_fields(self) -> None:
+        self.map.cursor["FNAME"] = -1
         for f in ("USERID", "FNAME", "LNAME", "PASSWD", "USRTYPE"):
             self.map[f] = " "
         self.message = ""
@@ -101,6 +105,7 @@ class _UserMaint(SimpleProgram):
         if self.ca["CDEMO-PGM-CONTEXT"] != "1":
             self.ca["CDEMO-PGM-CONTEXT"] = 1
             self.map.low()
+            self.map.cursor["USRIDIN"] = -1
             selected = self.ca[f"CDEMO-{self.PREFIX}-USR-SELECTED"]
             if not is_blank(selected):
                 self.map["USRIDIN"] = selected
@@ -128,6 +133,7 @@ class _UserMaint(SimpleProgram):
         self.back_to("COADM01C")
 
     def process_enter_key(self) -> None:
+        self.map.cursor["USRIDIN"] = -1  # both branches of the EVALUATE
         if is_blank(self.map["USRIDIN"]):
             self.fail("User ID can NOT be empty...")
         if not self.err:
@@ -157,15 +163,16 @@ class _UserMaint(SimpleProgram):
             self.map.color["ERRMSG"] = DFHNEUTR
             self.send_screen()
         elif resp == 13:
-            self.fail("User ID NOT found...")
+            self.fail("User ID NOT found...", "USRIDIN")
         else:
-            self.fail("Unable to lookup User...")
+            self.fail("Unable to lookup User...", "FNAME")
 
     def clear_current_screen(self) -> None:
         self.initialize_all_fields()
         self.send_screen()
 
     def initialize_all_fields(self) -> None:
+        self.map.cursor["USRIDIN"] = -1
         for f in ("USRIDIN",) + self.FIELDS:
             self.map[f] = " "
         self.message = ""
@@ -190,8 +197,10 @@ class COUSR02C(_UserMaint):
             ("USRTYPE", "User Type"),
         ):
             if is_blank(m[field]):
-                self.fail(f"{label} can NOT be empty...")
+                self.fail(f"{label} can NOT be empty...", field)
                 break
+        else:
+            m.cursor["FNAME"] = -1
         if self.err:
             return
         self.sec = USRSEC.wrap()
@@ -221,9 +230,9 @@ class COUSR02C(_UserMaint):
             self.map.color["ERRMSG"] = DFHGREEN
             self.send_screen()
         elif resp == 13:
-            self.fail("User ID NOT found...")
+            self.fail("User ID NOT found...", "USRIDIN")
         else:
-            self.fail("Unable to Update User...")
+            self.fail("Unable to Update User...", "FNAME")
 
 
 class COUSR03C(_UserMaint):
@@ -232,6 +241,7 @@ class COUSR03C(_UserMaint):
     PROMPT = "Press PF5 key to delete this user ..."
 
     def delete_user_info(self) -> None:
+        self.map.cursor["USRIDIN"] = -1  # both branches of the EVALUATE
         if is_blank(self.map["USRIDIN"]):
             self.fail("User ID can NOT be empty...")
         if not self.err:
@@ -248,9 +258,9 @@ class COUSR03C(_UserMaint):
             self.map.color["ERRMSG"] = DFHGREEN
             self.send_screen()
         elif resp == 13:
-            self.fail("User ID NOT found...")
+            self.fail("User ID NOT found...", "USRIDIN")
         else:
-            self.fail("Unable to Update User...")
+            self.fail("Unable to Update User...", "FNAME")
 
 
 def run_cousr01c(t: Task) -> None:

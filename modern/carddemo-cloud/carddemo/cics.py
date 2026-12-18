@@ -447,5 +447,8 @@ def run_program(fn: ProgramFn, task: Task) -> TaskResult:
         fn(task)
     except TaskEnd:
         pass
+    except Exception:
+        task.syncpoint(rollback=True)  # an abending task's unit of work is backed out
+        raise
     task.result.file_events = list(task.files.events)
     return task.result

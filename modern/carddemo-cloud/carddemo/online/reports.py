@@ -50,6 +50,7 @@ class CORPT00C(SimpleProgram):
         if self.ca["CDEMO-PGM-CONTEXT"] != "1":
             self.ca["CDEMO-PGM-CONTEXT"] = 1
             self.map.low()
+            self.map.cursor["MONTHLY"] = -1
             self.send_screen()
         else:
             self.receive_screen()
@@ -59,7 +60,7 @@ class CORPT00C(SimpleProgram):
                 self.ca["CDEMO-TO-PROGRAM"] = "COMEN01C"
                 self.return_to_prev_screen()
             else:
-                self.fail(INVALID_KEY)
+                self.fail(INVALID_KEY, "MONTHLY")
         self.common_return()
 
     def send_screen(self) -> None:
@@ -84,7 +85,7 @@ class CORPT00C(SimpleProgram):
             if not self.err:
                 self.submit_job_to_intrdr(name, start, end)
         else:
-            self.fail("Select a report type to print report...")
+            self.fail("Select a report type to print report...", "MONTHLY")
         if not self.err:
             self.initialize_all_fields()
             self.map.color["ERRMSG"] = DFHGREEN
@@ -95,7 +96,7 @@ class CORPT00C(SimpleProgram):
         m = self.map
         for f, label, _ in self.DATE_FIELDS:
             if is_blank(m[f]):
-                self.fail(f"{label} can NOT be empty...")
+                self.fail(f"{label} can NOT be empty...", f)
                 break
         for f, _, n in self.DATE_FIELDS:
             m[f] = encode_zoned(fit(numval(m[f], currency=True), n, 0, False), n, 0, False)
@@ -106,19 +107,19 @@ class CORPT00C(SimpleProgram):
             ("EDTDD", "End Date - Not a valid Day...", "31"),
         ):
             if m[f] > limit:
-                self.fail(which)
+                self.fail(which, f)
         start = f"{m['SDTYYYY']}-{m['SDTMM']}-{m['SDTDD']}"
         end = f"{m['EDTYYYY']}-{m['EDTMM']}-{m['EDTDD']}"
-        for d, label in ((start, "Start Date"), (end, "End Date")):
+        for d, label, f in ((start, "Start Date", "SDTMM"), (end, "End Date", "EDTMM")):
             sev, msg = csutldtc(self.t.ceedays, d)
             if sev != "0000" and msg != "2513":
-                self.fail(f"{label} - Not a valid date...")
+                self.fail(f"{label} - Not a valid date...", f)
         return start, end
 
     def submit_job_to_intrdr(self, name: str, start: str, end: str) -> None:
         c = self.map["CONFIRM"]
         if is_blank(c):
-            self.fail(f"Please confirm to print the {name} report...")
+            self.fail(f"Please confirm to print the {name} report...", "CONFIRM")
         if c in ("Y", "y"):
             pass
         elif c in ("N", "n"):
@@ -126,10 +127,10 @@ class CORPT00C(SimpleProgram):
             self.err = True
             self.send_screen()
         else:
-            self.fail(f'"{c.split(" ")[0]}" is not a valid value to confirm...')
+            self.fail(f'"{c.split(" ")[0]}" is not a valid value to confirm...', "CONFIRM")
         for line in job_lines(start, end):
             if self.t.writeq_td("JOBS", line) != 0:
-                self.fail("Unable to Write TDQ (JOBS)...")
+                self.fail("Unable to Write TDQ (JOBS)...", "MONTHLY")
 
     def initialize_all_fields(self) -> None:
         m = self.map

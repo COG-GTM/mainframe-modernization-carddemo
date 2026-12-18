@@ -40,6 +40,7 @@ def _tran_ext(prefix: str):
 class _TranProgram(SimpleProgram):
     PREFIX = ""
     SELECTED_INTO = ""
+    CURSOR = "ACTIDIN"  # the key field the MOVE -1 TO xxxL statements mostly point at
 
     def __init__(self, t: Task):
         super().__init__(t)
@@ -50,6 +51,7 @@ class _TranProgram(SimpleProgram):
         if self.ca["CDEMO-PGM-CONTEXT"] != "1":
             self.ca["CDEMO-PGM-CONTEXT"] = 1
             self.map.low()
+            self.map.cursor[self.CURSOR] = -1
             selected = self.ca[f"CDEMO-{self.PREFIX}-TRN-SELECTED"]
             if not is_blank(selected):
                 self.map[self.SELECTED_INTO] = selected
@@ -88,16 +90,16 @@ class _TranProgram(SimpleProgram):
         self.tran["TRAN-ID"] = HIGH
         resp = self.t.files.startbr("TRANSACT", self.tran["TRAN-ID"])
         if resp == 13:
-            self.fail("Transaction ID NOT found...")
+            self.fail("Transaction ID NOT found...", self.CURSOR)
         elif resp != 0:
-            self.fail("Unable to lookup Transaction...")
+            self.fail("Unable to lookup Transaction...", self.CURSOR)
         resp, raw = self.t.files.readprev("TRANSACT")
         if raw is not None:
             self.tran = TRAN.wrap(raw)
         if resp == 20:
             self.tran["TRAN-ID"] = "0" * 16
         elif resp not in (0, 15):
-            self.fail("Unable to lookup Transaction...")
+            self.fail("Unable to lookup Transaction...", self.CURSOR)
         self.t.files.endbr("TRANSACT")
 
     def next_tran_id(self) -> str:
@@ -108,6 +110,7 @@ class _TranProgram(SimpleProgram):
 class COTRN01C(_TranProgram):
     PGM, TRAN, MAP, PREFIX, SELECTED_INTO = "COTRN01C", "CT01", "COTRN1A", "CT01", "TRNIDIN"
     LAYOUT = _tran_ext("CT01")
+    CURSOR = "TRNIDIN"
     FIELDS = (
         "TRNID",
         "CARDNUM",
@@ -130,8 +133,9 @@ class COTRN01C(_TranProgram):
         return True
 
     def process_enter_key(self) -> None:
+        self.map.cursor["TRNIDIN"] = -1  # both branches of the EVALUATE
         if is_blank(self.map["TRNIDIN"]):
-            self.fail("Tran ID can NOT be empty...")
+            self.fail("Tran ID can NOT be empty...", self.CURSOR)
         if not self.err:
             for f in self.FIELDS:
                 self.map[f] = " "
@@ -159,11 +163,12 @@ class COTRN01C(_TranProgram):
         if raw is not None:
             self.tran = TRAN.wrap(raw)
         if resp == 13:
-            self.fail("Transaction ID NOT found...")
+            self.fail("Transaction ID NOT found...", self.CURSOR)
         elif resp not in (0,):
-            self.fail("Unable to lookup Transaction...")
+            self.fail("Unable to lookup Transaction...", self.CURSOR)
 
     def initialize_all_fields(self) -> None:
+        self.map.cursor[self.CURSOR] = -1
         for f in ("TRNIDIN",) + self.FIELDS:
             self.map[f] = " "
         self.message = ""
@@ -206,15 +211,15 @@ class COTRN02C(_TranProgram):
         if c in ("Y", "y"):
             self.add_transaction()
         elif c in ("N", "n", " ", LOW):
-            self.fail("Confirm to add this transaction...")
+            self.fail("Confirm to add this transaction...", "CONFIRM")
         else:
-            self.fail("Invalid value. Valid values are (Y/N)...")
+            self.fail("Invalid value. Valid values are (Y/N)...", "CONFIRM")
 
     def validate_input_key_fields(self) -> None:
         m = self.map
         if not is_blank(m["ACTIDIN"]):
             if not is_numeric(m["ACTIDIN"]):
-                self.fail("Account ID must be Numeric...")
+                self.fail("Account ID must be Numeric...", self.CURSOR)
             acct = encode_zoned(numval(m["ACTIDIN"]), 11, 0, False)
             self.xref.put("XREF-ACCT-ID", acct)
             m["ACTIDIN"] = acct
@@ -222,14 +227,14 @@ class COTRN02C(_TranProgram):
             m["CARDNIN"] = self.xref["XREF-CARD-NUM"]
         elif not is_blank(m["CARDNIN"]):
             if not is_numeric(m["CARDNIN"]):
-                self.fail("Card Number must be Numeric...")
+                self.fail("Card Number must be Numeric...", "CARDNIN")
             card = encode_zoned(numval(m["CARDNIN"]), 16, 0, False)
             self.xref["XREF-CARD-NUM"] = card
             m["CARDNIN"] = card
             self.read_ccxref_file()
             m["ACTIDIN"] = self.xref["XREF-ACCT-ID"]
         else:
-            self.fail("Account or Card Number must be entered...")
+            self.fail("Account or Card Number must be entered...", self.CURSOR)
 
     def validate_input_data_fields(self) -> None:
         m = self.map
@@ -238,12 +243,12 @@ class COTRN02C(_TranProgram):
                 m[f] = " "
         for f, label in self.DATA:
             if is_blank(m[f]):
-                self.fail(f"{label} can NOT be empty...")
+                self.fail(f"{label} can NOT be empty...", f)
                 break
         if not is_numeric(m["TTYPCD"]):
-            self.fail("Type CD must be Numeric...")
+            self.fail("Type CD must be Numeric...", "TTYPCD")
         elif not is_numeric(m["TCATCD"]):
-            self.fail("Category CD must be Numeric...")
+            self.fail("Category CD must be Numeric...", "TCATCD")
         amt = m["TRNAMT"]
         if (
             amt[0] not in "-+"
@@ -251,7 +256,7 @@ class COTRN02C(_TranProgram):
             or amt[9] != "."
             or not is_numeric(amt[10:12])
         ):
-            self.fail("Amount should be in format -99999999.99")
+            self.fail("Amount should be in format -99999999.99", "TRNAMT")
         for f, label in (("TORIGDT", "Orig Date"), ("TPROCDT", "Proc Date")):
             d = m[f]
             if (
@@ -261,16 +266,14 @@ class COTRN02C(_TranProgram):
                 or d[7] != "-"
                 or not is_numeric(d[8:10])
             ):
-                self.fail(f"{label} should be in format YYYY-MM-DD")
+                self.fail(f"{label} should be in format YYYY-MM-DD", f)
         m["TRNAMT"] = edit(fit(numval(m["TRNAMT"], currency=True), 11, 2), AMT_PIC)
         for f, label in (("TORIGDT", "Orig Date"), ("TPROCDT", "Proc Date")):
             sev, msg = csutldtc(self.t.ceedays, m[f])
             if sev != "0000" and msg != "2513":
-                self.message = f"{label} - Not a valid date..."
-                self.err = True
-                self.send_screen()
+                self.fail(f"{label} - Not a valid date...", f)
         if not is_numeric(m["MID"]):
-            self.fail("Merchant ID must be Numeric...")
+            self.fail("Merchant ID must be Numeric...", "MID")
 
     def add_transaction(self) -> None:
         m = self.map
@@ -316,18 +319,18 @@ class COTRN02C(_TranProgram):
         if raw is not None:
             self.xref = XREF.wrap(raw)
         if resp == 13:
-            self.fail("Account ID NOT found...")
+            self.fail("Account ID NOT found...", self.CURSOR)
         elif resp != 0:
-            self.fail("Unable to lookup Acct in XREF AIX file...")
+            self.fail("Unable to lookup Acct in XREF AIX file...", self.CURSOR)
 
     def read_ccxref_file(self) -> None:
         resp, raw = self.t.files.read("CCXREF", self.xref["XREF-CARD-NUM"])
         if raw is not None:
             self.xref = XREF.wrap(raw)
         if resp == 13:
-            self.fail("Card Number NOT found...")
+            self.fail("Card Number NOT found...", "CARDNIN")
         elif resp != 0:
-            self.fail("Unable to lookup Card # in XREF file...")
+            self.fail("Unable to lookup Card # in XREF file...", "CARDNIN")
 
     def write_transact_file(self) -> None:
         resp = self.t.files.write("TRANSACT", self.tran.raw)
@@ -338,11 +341,12 @@ class COTRN02C(_TranProgram):
             self.message = f"Transaction added successfully.  Your Tran ID is {tid}."
             self.send_screen()
         elif resp in (14, 15):
-            self.fail("Tran ID already exist...")
+            self.fail("Tran ID already exist...", self.CURSOR)
         else:
-            self.fail("Unable to Add Transaction...")
+            self.fail("Unable to Add Transaction...", self.CURSOR)
 
     def initialize_all_fields(self) -> None:
+        self.map.cursor[self.CURSOR] = -1
         for f in ("ACTIDIN", "CARDNIN", *(f for f, _ in self.DATA), "CONFIRM"):
             self.map[f] = " "
         self.message = ""
@@ -361,7 +365,7 @@ class COBIL00C(_TranProgram):
         m = self.map
         conf_pay = False
         if is_blank(m["ACTIDIN"]):
-            self.fail("Acct ID can NOT be empty...")
+            self.fail("Acct ID can NOT be empty...", self.CURSOR)
         if not self.err:
             acct_id = move_to_numeric(m["ACTIDIN"], 11)
             self.acct.put("ACCT-ID", acct_id)
@@ -376,16 +380,17 @@ class COBIL00C(_TranProgram):
             elif c in (" ", LOW):
                 self.read_acctdat_file()
             else:
-                self.fail("Invalid value. Valid values are (Y/N)...")
+                self.fail("Invalid value. Valid values are (Y/N)...", "CONFIRM")
             m["CURBAL"] = edit(self.acct.num("ACCT-CURR-BAL"), "+9999999999.99")
         if not self.err:
             if self.acct.num("ACCT-CURR-BAL") <= 0 and not is_blank(m["ACTIDIN"]):
-                self.fail("You have nothing to pay...")
+                self.fail("You have nothing to pay...", self.CURSOR)
         if not self.err:
             if conf_pay:
                 self.pay_current_balance()
             else:
                 self.message = "Confirm to make a bill payment..."
+                self.map.cursor["CONFIRM"] = -1
             self.send_screen()
 
     def pay_current_balance(self) -> None:
@@ -418,25 +423,25 @@ class COBIL00C(_TranProgram):
         if raw is not None:
             self.acct = ACCOUNT.wrap(raw)
         if resp == 13:
-            self.fail("Account ID NOT found...")
+            self.fail("Account ID NOT found...", self.CURSOR)
         elif resp != 0:
-            self.fail("Unable to lookup Account...")
+            self.fail("Unable to lookup Account...", self.CURSOR)
 
     def update_acctdat_file(self) -> None:
         resp = self.t.files.rewrite("ACCTDAT", self.acct.raw)
         if resp == 13:
-            self.fail("Account ID NOT found...")
+            self.fail("Account ID NOT found...", self.CURSOR)
         elif resp != 0:
-            self.fail("Unable to Update Account...")
+            self.fail("Unable to Update Account...", self.CURSOR)
 
     def read_cxacaix_file(self) -> None:
         resp, raw = self.t.files.read("CXACAIX", self.xref["XREF-ACCT-ID"])
         if raw is not None:
             self.xref = XREF.wrap(raw)
         if resp == 13:
-            self.fail("Account ID NOT found...")
+            self.fail("Account ID NOT found...", self.CURSOR)
         elif resp != 0:
-            self.fail("Unable to lookup XREF AIX file...")
+            self.fail("Unable to lookup XREF AIX file...", self.CURSOR)
 
     def write_transact_file(self) -> None:
         resp = self.t.files.write("TRANSACT", self.tran.raw)
@@ -447,11 +452,12 @@ class COBIL00C(_TranProgram):
             self.message = f"Payment successful.  Your Transaction ID is {tid}."
             self.send_screen()
         elif resp in (14, 15):
-            self.fail("Tran ID already exist...")
+            self.fail("Tran ID already exist...", self.CURSOR)
         else:
-            self.fail("Unable to Add Bill pay Transaction...")
+            self.fail("Unable to Add Bill pay Transaction...", self.CURSOR)
 
     def initialize_all_fields(self) -> None:
+        self.map.cursor[self.CURSOR] = -1
         for f in ("ACTIDIN", "CURBAL", "CONFIRM"):
             self.map[f] = " "
         self.message = ""

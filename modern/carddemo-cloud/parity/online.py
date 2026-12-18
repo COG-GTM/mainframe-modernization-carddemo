@@ -69,7 +69,7 @@ class Step:
 
 @dataclass
 class Outcome:
-    screens: list[tuple[str, dict[str, str]]]
+    screens: list[tuple[str, dict[str, str], str | None]]
     texts: list[str]
     xctl: str | None
     transid: str | None
@@ -106,7 +106,7 @@ def modern_records(files: Files, name: str) -> list[str]:
 
 def _oracle_outcome(res) -> Outcome:
     return Outcome(
-        [(s.map, dict(s.fields)) for s in res.screens],
+        [(s.map, dict(s.fields), s.cursor) for s in res.screens],
         list(res.texts),
         res.xctl,
         res.return_transid,
@@ -116,7 +116,7 @@ def _oracle_outcome(res) -> Outcome:
 
 
 def _modern_outcome(res) -> Outcome:
-    screens = [(s.map, {k: v for k, v in s.fields.items()}) for s in res.screens]
+    screens = [(s.map, dict(s.fields), s.cursor) for s in res.screens]
     return Outcome(
         screens,
         res.texts + [f"TD:{q.strip()}:{d}" for q, d in res.td],
@@ -137,10 +137,12 @@ def _diff_outcome(i: int, o: Outcome, m: Outcome) -> list[str]:
         diffs.append(f"step {i}: texts: cobol={o.texts!r} modern={m.texts!r}")
     if len(o.screens) != len(m.screens):
         diffs.append(f"step {i}: screens sent: cobol={len(o.screens)} modern={len(m.screens)}")
-    for j, ((om, of), (mm, mf)) in enumerate(zip(o.screens, m.screens, strict=False)):
+    for j, ((om, of, oc), (mm, mf, mc)) in enumerate(zip(o.screens, m.screens, strict=False)):
         if om != mm:
             diffs.append(f"step {i}: screen {j}: map cobol={om} modern={mm}")
             continue
+        if oc != mc:
+            diffs.append(f"step {i}: screen {j} {om} cursor: cobol={oc} modern={mc}")
         for name in sorted(set(of) | set(mf)):
             if of.get(name, "") != mf.get(name, ""):
                 diffs.append(

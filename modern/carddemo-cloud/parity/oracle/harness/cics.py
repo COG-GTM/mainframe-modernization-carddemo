@@ -168,6 +168,13 @@ class MapLayout:
                 result[name] = data[off:off + ln].decode("latin-1").replace("\x00", " ").rstrip()
         return result
 
+    def cursor(self, data: bytes) -> str | None:
+        """Symbolic cursor: the first field whose length was set to -1 (MOVE -1 TO xxxL)."""
+        for name, (off, ln) in self.fields.items():
+            if name.endswith("L") and data[off:off + ln] == b"\xff" * ln:
+                return name[:-1]
+        return None
+
     def raw(self, data: bytes, name: str) -> bytes:
         off, ln = self.fields[name]
         return data[off:off + ln]
@@ -257,6 +264,7 @@ class Screen:
     flags: list[str]
     data: bytes
     fields: dict[str, str]
+    cursor: str | None = None
 
     def __getitem__(self, name: str) -> str:
         return self.fields[name.upper()]
@@ -373,7 +381,7 @@ class Cics:
                 data = (task / "out" / e[-1]).read_bytes()
                 layout = self.cobol.bms_maps()[e[2]]
                 result.screens.append(Screen(e[2], e[3], e[4].split(",") if e[4] else [],
-                                             data, layout.parse_output(data)))
+                                             data, layout.parse_output(data), layout.cursor(data)))
             elif e[0] in ("SEND", "WRITEQ") and e[1] in ("TEXT", "TD"):
                 text = (task / "out" / e[-1]).read_bytes().decode("latin-1")
                 result.texts.append(f"TD:{e[2].strip()}:{text}" if e[1] == "TD" else text)

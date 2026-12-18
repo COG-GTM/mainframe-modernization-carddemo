@@ -23,9 +23,12 @@ class SimpleProgram:
         self.err = False
         self.message = ""
 
-    def fail(self, message: str) -> None:
+    def fail(self, message: str, cursor: str | None = None) -> None:
+        """MOVE 'Y' TO WS-ERR-FLG, the message [, MOVE -1 TO <cursor>L], then the send."""
         self.err = True
         self.message = message
+        if cursor:
+            self.map.cursor[cursor] = -1
         self.send_screen()
 
     def send_screen(self) -> None:

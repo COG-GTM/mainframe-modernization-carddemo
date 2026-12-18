@@ -7,6 +7,7 @@ import pytest
 from fixtures import bank
 from test_parity_users import ca, run
 
+from carddemo.online.transactions import COBIL00C
 from parity.online import Conversation, Step
 
 
@@ -268,6 +269,22 @@ def test_bill_pay_keys(cobol, tmp_path, aid, n, fault):
         )
         == []
     )
+
+
+def test_confirmation_focus_is_compared(cobol, tmp_path, monkeypatch):
+    steps = [Step("COBIL00C", commarea=uca()), Step("COBIL00C", fields={"ACTIDIN": "00000000001"})]
+    conv = Conversation(cobol, tmp_path / "ok", bank(3))
+    assert run(conv, steps) == []
+    assert [side.screens[-1][2] for side in conv.outcomes[-1]] == ["CONFIRM", "CONFIRM"]
+    send = COBIL00C.send_screen
+
+    def lose_focus(self):
+        self.map.cursor["CONFIRM"] = 0
+        send(self)
+
+    monkeypatch.setattr(COBIL00C, "send_screen", lose_focus)
+    diffs = run(Conversation(cobol, tmp_path / "seeded", bank(3)), steps)
+    assert any("cursor: cobol=CONFIRM modern=" in d for d in diffs)
 
 
 def test_bill_pay_twice(cobol, tmp_path):

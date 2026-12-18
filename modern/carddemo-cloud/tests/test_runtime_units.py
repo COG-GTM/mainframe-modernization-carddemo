@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from fixtures import account, bank
 
-from carddemo.cics import NORMAL, NOTFND, Task
+from carddemo.cics import NORMAL, NOTFND, Task, run_program
 from carddemo.dates import BAD_DATE_VALUE, INSUFFICIENT, NON_NUMERIC, VALID, ceedays
 from parity.online import load_modern, modern_records
 
@@ -36,6 +36,22 @@ def test_rollback_undoes_every_change_since_last_syncpoint():
     assert modern_records(files, "ACCTDAT") == committed != before
     Task.syncpoint(task, rollback=True)  # nothing left to undo
     assert modern_records(files, "ACCTDAT") == committed
+
+
+def test_abending_task_backs_out_its_unit_of_work():
+    files = load_modern(bank(1))
+    before = modern_records(files, "ACCTDAT")
+
+    def half_save(t: Task) -> None:
+        raw = t.files.read("ACCTDAT", "00000000001", update=True)[1]
+        assert raw is not None
+        assert t.files.rewrite("ACCTDAT", changed(raw, "N")) == NORMAL
+        raise RuntimeError("store failed before CUSTDAT was rewritten")
+
+    task = Task("COACTUPC", files, "ENTER", None, None, None)
+    with pytest.raises(RuntimeError):
+        run_program(half_save, task)
+    assert modern_records(files, "ACCTDAT") == before
 
 
 @pytest.mark.parametrize(
