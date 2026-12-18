@@ -24,7 +24,11 @@ class OverlayStore(DocumentStore):
         return self.base.get(coll, key)
 
     def _put(self, coll, key, doc):
-        if self.overlay.get(coll, key) is None:
+        base = self.base.get(coll, key)
+        if doc == base or (base is None and doc.get("__deleted__")):  # back to the base state
+            if self.overlay.get(coll, key) is not None:
+                self.overlay.delete(coll, key)
+        elif self.overlay.get(coll, key) is None:
             self.overlay.insert(coll, key, doc)
         else:
             self.overlay.replace(coll, key, doc)

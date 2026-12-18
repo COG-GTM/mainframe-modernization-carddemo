@@ -213,14 +213,15 @@ def create_app(
             raise HTTPException(401, "missing or invalid bearer token")
 
     # ---------------------------------------------------------------- terminal
-    def terminal_reply(sid: str, view: dict) -> JSONResponse:
+    def terminal_reply(sid: str, view: dict, request: Request) -> JSONResponse:
         response = JSONResponse(view)
+        https = "https" in (request.url.scheme, request.headers.get("x-forwarded-proto"))
         response.set_cookie(
             COOKIE,
             sid,
             httponly=True,
             samesite="strict",
-            secure=secure_cookie,
+            secure=secure_cookie or https,
             path="/api/terminal",
         )
         return response
@@ -232,7 +233,7 @@ def create_app(
             with region.sessions_lock:
                 region.sessions.pop(old, None)
         sid, session = region.session(None)
-        return terminal_reply(sid, region.converse(session, "ENTER", None))
+        return terminal_reply(sid, region.converse(session, "ENTER", None), request)
 
     @app.post("/api/terminal/input")
     def terminal_input(body: TerminalInput, request: Request) -> Response:
@@ -256,7 +257,7 @@ def create_app(
             )
         except RegionError as exc:
             raise HTTPException(400, str(exc)) from None
-        return terminal_reply(sid, view)
+        return terminal_reply(sid, view, request)
 
     # ---------------------------------------------------------------- inquiries
     def file_error(program: str, exc: Exception) -> JSONResponse:

@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 from carddemo.api import create_app
 from carddemo.batch import PostTran
 from carddemo.seed import DATA_DIR
+from carddemo.store import Collation, MemoryStore, OverlayStore
 from carddemo.store.base import add_deltas
 from carddemo.terminal import SessionExpired
 
@@ -346,3 +347,25 @@ def test_origin_fallback_accepts_a_proxy_forwarded_host(client):
     assert client.post("/api/terminal/start", headers=proxied).status_code == 200
     rewritten = {"Sec-Fetch-Site": "same-origin", "Origin": "https://carddemo.example"}
     assert client.post("/api/terminal/start", headers=rewritten).status_code == 200
+
+
+def test_https_terminal_cookie_is_secure(app):
+    https = TestClient(app, base_url="https://testserver").post("/api/terminal/start")
+    assert "secure" in https.headers["set-cookie"].lower()
+    proxied = TestClient(app).post("/api/terminal/start", headers={"X-Forwarded-Proto": "https"})
+    assert "secure" in proxied.headers["set-cookie"].lower()
+    plain = TestClient(app).post("/api/terminal/start")
+    assert "secure" not in plain.headers["set-cookie"].lower()
+
+
+def test_rolled_back_shadow_writes_leave_no_change():
+    base = MemoryStore(Collation.EBCDIC)
+    base.insert("accounts", "1", {"bal": "1.00"})
+    shadow = OverlayStore(base)
+    shadow.replace("accounts", "1", {"bal": "2.00"})
+    shadow.insert("accounts", "2", {"bal": "5.00"})
+    assert shadow.overlay.keys("accounts") == ["1", "2"]
+    shadow.delete("accounts", "1")  # SYNCPOINT ROLLBACK: delete, then reinsert the prior
+    shadow.insert("accounts", "1", {"bal": "1.00"})
+    shadow.delete("accounts", "2")
+    assert shadow.overlay.keys("accounts") == [] and shadow.keys("accounts") == ["1"]
