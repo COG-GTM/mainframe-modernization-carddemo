@@ -1,6 +1,7 @@
 # Synthetic data: no PHI
 from __future__ import annotations
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -21,6 +22,8 @@ def cobol():
     from harness.cobol import Cobol, cobc_available
 
     if not cobc_available():
+        if os.environ.get("CARDDEMO_REQUIRE_PARITY") == "1":
+            pytest.fail("CARDDEMO_REQUIRE_PARITY=1 but GnuCOBOL (cobc) is not installed")
         pytest.skip("GnuCOBOL (cobc) not installed: parity NOT verified")
     global _cobol
     if _cobol is None:

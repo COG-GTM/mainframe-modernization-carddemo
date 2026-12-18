@@ -78,6 +78,10 @@ def test_batch_runs_in_shadow_and_is_exactly_once():
     app = create_app(api_token="test-token", clock=lambda: NOW, env=ENV)
     c = TestClient(app)
     live_before = app.state.base.get("accounts", "00000000001")
+    replay = c.post("/api/v1/batch/posttran", json={}, headers=AUTH).json()
+    # seeding already posted dailytran.txt: every posted record is a duplicate, none re-applied
+    assert replay["transactions_written"] == 0 and not replay["abended"]
+    assert len(replay["duplicates"]) == 221 and app.state.shadow.overlay.keys("accounts") == []
     r = c.post("/api/v1/batch/intcalc", json={"parm_date": "2022071800"}, headers=AUTH).json()
     assert r["mode"] == "shadow" and r["transactions_written"] > 0
     again = c.post("/api/v1/batch/intcalc", json={"parm_date": "2022071800"}, headers=AUTH).json()
@@ -85,8 +89,6 @@ def test_batch_runs_in_shadow_and_is_exactly_once():
     assert app.state.base.get("accounts", "00000000001") == live_before
     changes = c.get("/api/v1/shadow/changes", headers=AUTH).json()
     assert "00000000001" in changes["accounts"]
-    replay = c.post("/api/v1/batch/posttran", json={}, headers=AUTH).json()
-    assert replay["transactions_written"] == 0  # seeding already posted dailytran.txt
     bad = c.post("/api/v1/batch/intcalc", json={"parm_date": "x"}, headers=AUTH)
     assert bad.status_code == 422
 
@@ -144,3 +146,88 @@ def test_security_headers(client):
     r = client.get("/")
     assert "default-src 'self'" in r.headers["Content-Security-Policy"]
     assert r.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_terminal_sends_back_held_fields_for_updates_and_row_selection(client):
+    client.post("/api/terminal/start")
+    screen(client, USERID="TEST-USR", PASSWD="us3r")
+    screen(client, OPTION="5")  # card number is protected but FSET (COCRDUPC)
+    screen(client, ACCTSID="00000000050", CARDSID="0500024453765740")
+    assert screen(client, CRDNAME="TEST CARD HOLDER")["messages"]["info"].startswith(
+        "Changes validated"
+    )
+    assert screen(client, "PF5")["messages"]["info"] == "Changes committed to database"
+    screen(client, "PF3")
+    screen(client, OPTION="2")  # country is DFHBMPRF: protected with MDT on (COACTUPC 3547)
+    screen(client, ACCTSID="00000000001")
+    v = screen(client, ACSTFCO="700", ACSPH2A="212", ACSSTTE="NY", ACSZIPC="10001")
+    assert v["messages"]["info"].startswith("Changes validated"), v["messages"]
+    assert screen(client, "PF5")["messages"]["info"] == "Changes committed to database"
+    screen(client, "PF3")
+    first_id = screen(client, OPTION="6")["table"]["rows"][0][1]["value"]
+    v = screen(client, SEL0001="S")  # TRNID01 is ASKIP,FSET
+    assert v["title"] == "View Transaction"
+    assert {it.get("name"): it.get("value") for line in v["rows"] for it in line}[
+        "TRNID"
+    ] == first_id
+
+
+def test_terminal_never_returns_dark_field_values(client):
+    client.post("/api/terminal/start")
+    v = screen(client, USERID="TEST-ADM", PASSWD="wrong")
+    assert all(it["value"] == "" for line in v["rows"] for it in line if it.get("secret"))
+    screen(client, USERID="TEST-ADM", PASSWD="adm1n")
+    screen(client, OPTION="3")
+    v = screen(client, USRIDIN="TEST-USR")
+    pw = [it for line in v["rows"] for it in line if it.get("name") == "PASSWD"]
+    assert pw and pw[0]["value"] == ""
+    assert screen(client, "PF5")["messages"]["error"] == "Please modify to update ..."
+
+
+def test_session_id_rotates_at_sign_on_and_sessions_are_bounded(app, monkeypatch):
+    c = TestClient(app)
+    c.post("/api/terminal/start")
+    anonymous = c.cookies.get("carddemo_sid")
+    screen(c, USERID="TEST-USR", PASSWD="us3r")
+    assert c.cookies.get("carddemo_sid") not in (None, anonymous)
+    assert anonymous not in app.state.region.sessions
+    monkeypatch.setattr("carddemo.terminal.MAX_SESSIONS", 3)
+    for _ in range(6):
+        TestClient(app).post("/api/terminal/start")
+    assert len(app.state.region.sessions) <= 3
+
+
+def test_list_input_errors_and_pages_past_the_end(client):
+    r = client.get("/api/v1/cards?account_id=abc", headers=AUTH)
+    assert r.status_code == 422 and r.json()["return_code"] == "08" and not r.json()["records"]
+    assert r.json()["message"] == "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER"
+    r = client.get("/api/v1/transactions?start_id=abc", headers=AUTH)
+    assert r.status_code == 422 and r.json()["message"] == "Tran ID must be Numeric ..."
+    last = client.get("/api/v1/cards?page=8", headers=AUTH).json()
+    assert last["return_code"] == "00" and last["page"] == 8 and not last["more_data"]
+    past = client.get("/api/v1/cards?page=9", headers=AUTH).json()
+    assert past["return_code"] == "04" and past["records"] == []
+    filtered = client.get("/api/v1/cards?account_id=00000000050&page=2", headers=AUTH).json()
+    assert filtered["return_code"] == "04" and filtered["records"] == []
+
+
+def test_oversized_or_unsized_bodies_are_refused(client):
+    big = client.post("/api/v1/batch/posttran", content=b" " * (4 * 1024 * 1024 + 1))
+    assert big.status_code == 413
+    r = client.post(
+        "/api/terminal/start", headers={"Transfer-Encoding": "chunked"}, content=iter([b""])
+    )
+    assert r.status_code == 411
+
+
+def test_ebcdic_high_values_sort_after_every_key(app, client):
+    from carddemo.store import Collation
+
+    assert Collation.EBCDIC.sort_key("\xff" * 16) > Collation.EBCDIC.sort_key("9" * 16)
+    top = max(app.state.shadow.keys("transactions"))
+    client.post("/api/terminal/start")
+    screen(client, USERID="TEST-USR", PASSWD="us3r")
+    screen(client, OPTION="10")
+    screen(client, ACTIDIN="00000000002")
+    v = screen(client, ACTIDIN="00000000002", CONFIRM="Y")
+    assert f"Your Transaction ID is {int(top) + 1:016d}" in v["messages"]["error"], v["messages"]
