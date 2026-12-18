@@ -90,7 +90,7 @@ def _modern_outcome(res) -> Outcome:
     screens = [(s.map, {k: v for k, v in s.fields.items()}) for s in res.screens]
     return Outcome(
         screens,
-        res.texts + [d for _, d in res.td],
+        res.texts + [f"TD:{q.strip()}:{d}" for q, d in res.td],
         res.xctl,
         res.return_transid,
         res.abend,

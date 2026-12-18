@@ -375,7 +375,8 @@ class Cics:
                 result.screens.append(Screen(e[2], e[3], e[4].split(",") if e[4] else [],
                                              data, layout.parse_output(data)))
             elif e[0] in ("SEND", "WRITEQ") and e[1] in ("TEXT", "TD"):
-                result.texts.append((task / "out" / e[-1]).read_bytes().decode("latin-1"))
+                text = (task / "out" / e[-1]).read_bytes().decode("latin-1")
+                result.texts.append(f"TD:{e[2].strip()}:{text}" if e[1] == "TD" else text)
         if (task / "out" / "commarea").exists():
             result.commarea = (task / "out" / "commarea").read_bytes()
         return result
