@@ -308,3 +308,21 @@ def test_add_deltas_drops_stale_raw_bytes():
     doc = {"acct_curr_bal": "1.00", "_raw": {"ACCT-CURR-BAL": "junk", "ACCT-GROUP-ID": "g"}}
     out = add_deltas(doc, {"acct_curr_bal": Decimal("2.00")})
     assert out["acct_curr_bal"] == "3.00" and out["_raw"] == {"ACCT-GROUP-ID": "g"}
+
+
+@pytest.mark.parametrize(
+    "url", ["/api/v1/users?start_id=99999999", "/api/v1/transactions?start_id=9999999999999999"]
+)
+def test_start_key_past_the_end_returns_no_stale_rows(client, url):
+    body = client.get(url, headers=AUTH).json()
+    assert body["return_code"] == "04" and body["records"] == [] and body["record_count"] == 0
+
+
+@pytest.mark.parametrize(
+    "headers", [{"Sec-Fetch-Site": "cross-site"}, {"Origin": "https://evil.example"}]
+)
+def test_cross_site_terminal_post_is_refused(client, headers):
+    r = client.post("/api/terminal/start", headers=headers)
+    assert r.status_code == 403 and "set-cookie" not in r.headers
+    same = {"Sec-Fetch-Site": "same-origin", "Origin": "http://testserver"}
+    assert client.post("/api/terminal/start", headers=same).status_code == 200

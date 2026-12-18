@@ -161,7 +161,10 @@ def run_intcalc(cobol, tmp_path, files):
     actual = {
         "rc": "ABEND" if res.abended else res.rc,
         "sysout": [line.rstrip() for line in res.sysout],  # RunResult.lines are rstripped
-        "TRANSACT": res.transactions,
+        "TRANSACT": [  # as stored, in write order: what transaction inquiries read
+            datasets()["TRANSACT"].from_doc(store.get("transactions", t[:16]))
+            for t in res.transactions
+        ],
         "ACCTDAT": modern_dump(store, "ACCTDAT"),
         "TCATBALF": modern_dump(store, "TCATBALF"),
     }

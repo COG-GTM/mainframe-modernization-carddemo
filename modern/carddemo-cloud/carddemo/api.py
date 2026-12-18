@@ -16,6 +16,7 @@ from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
@@ -185,6 +186,12 @@ def create_app(
             response: Response = JSONResponse({"detail": "Content-Length required"}, 411)
         elif length and length.isdigit() and int(length) > MAX_BODY_BYTES:
             response = JSONResponse({"detail": "request body too large"}, 413)
+        elif request.url.path.startswith("/api/terminal/") and (
+            request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none")
+            or urlsplit(request.headers.get("origin", "")).netloc
+            not in ("", request.headers.get("host"))
+        ):
+            response = JSONResponse({"detail": "cross-site terminal request"}, 403)
         else:
             response = await call_next(request)
         response.headers["Content-Security-Policy"] = (
@@ -268,8 +275,9 @@ def create_app(
             for i in range(1, rows + 1)
         ]
         body = envelope(program, out, [r for r in records if r[key]], is_list=True)
-        if body["return_code"] == "00" and out["past_end"]:
-            # past the last page the program repaints the last one; that is not page `page`
+        if body["return_code"] == "00" and (out["past_end"] or out["notfound"]):
+            # past the last page, or a start key past the last record, the program repaints
+            # the rows already on the screen; those are not results for this request
             body.update(return_code="04", records=[], record_count=0, more_data=False)
         body["page_size"] = rows
         status = 200 if body["return_code"] in ("00", "04") else HTTP_OF[body["return_code"]]
@@ -344,8 +352,8 @@ def create_app(
             if daily is not None
             else read_records(DATA_DIR / "dailytran.txt", DALYTRAN.length)
         )
-        job = PostTran(shadow, clock())
         with region.lock:  # a batch step and a terminal task never interleave on a record
+            job = PostTran(shadow, clock())  # processing time is when the step starts
             try:
                 return batch_body(job.run(records))
             except Exception as exc:
@@ -354,8 +362,8 @@ def create_app(
     @app.post("/api/v1/batch/intcalc", dependencies=auth)
     def intcalc(body: IntCalcRequest):
         """INTCALC / CBACT04C against the shadow overlay."""
-        job = IntCalc(shadow, clock())
         with region.lock:
+            job = IntCalc(shadow, clock())
             try:
                 return batch_body(job.run(body.parm_date))
             except Exception as exc:
