@@ -53,8 +53,8 @@ def main() -> int:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome"), headless=True)
         page = browser.new_context(bypass_csp=True).new_page()
         messages: list = []
-        page.on("console", messages.append)
-        page.on("pageerror", messages.append)
+        page.on("console", lambda m: messages.append(m))
+        page.on("pageerror", lambda e: messages.append(e))
         page.goto(URL)
         page.wait_for_selector("#f-USERID")
         check(page, "sign-on")
