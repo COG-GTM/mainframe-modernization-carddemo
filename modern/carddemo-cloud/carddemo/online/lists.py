@@ -4,9 +4,8 @@ Both programs share PROCESS-PF7/PF8-KEY, PROCESS-PAGE-FORWARD/BACKWARD and the
 STARTBR/READNEXT/READPREV paragraphs line for line; they differ in the selection
 codes, the key field and how a row is populated.
 """
+
 from __future__ import annotations
-
-
 
 from ..cics import Task
 from ..cobol import HIGH, LOW, N, X, edit, is_blank, is_numeric
@@ -228,9 +227,13 @@ class COUSR00C(_ListProgram):
     PGM, TRAN, MAP, PREFIX, FILE = "COUSR00C", "CU00", "COUSR0A", "CU00", "USRSEC"
     LAYOUT = commarea_with(
         "CARDDEMO-COMMAREA + CDEMO-CU00-INFO",
-        X("CDEMO-CU00-USRID-FIRST", 8), X("CDEMO-CU00-USRID-LAST", 8),
-        N("CDEMO-CU00-PAGE-NUM", 8), X("CDEMO-CU00-NEXT-PAGE-FLG", 1, "N"),
-        X("CDEMO-CU00-USR-SEL-FLG", 1), X("CDEMO-CU00-USR-SELECTED", 8))
+        X("CDEMO-CU00-USRID-FIRST", 8),
+        X("CDEMO-CU00-USRID-LAST", 8),
+        N("CDEMO-CU00-PAGE-NUM", 8),
+        X("CDEMO-CU00-NEXT-PAGE-FLG", 1, "N"),
+        X("CDEMO-CU00-USR-SEL-FLG", 1),
+        X("CDEMO-CU00-USR-SELECTED", 8),
+    )
     REC, KEYFIELD, ID = USRSEC, "SEC-USR-ID", "USRID"
     FIRST, LAST, SEL_FLG, SELECTED = "USRID-FIRST", "USRID-LAST", "USR-SEL-FLG", "USR-SELECTED"
     SEL = {"U": "COUSR02C", "u": "COUSR02C", "D": "COUSR03C", "d": "COUSR03C"}
@@ -261,9 +264,13 @@ class COTRN00C(_ListProgram):
     PGM, TRAN, MAP, PREFIX, FILE = "COTRN00C", "CT00", "COTRN0A", "CT00", "TRANSACT"
     LAYOUT = commarea_with(
         "CARDDEMO-COMMAREA + CDEMO-CT00-INFO",
-        X("CDEMO-CT00-TRNID-FIRST", 16), X("CDEMO-CT00-TRNID-LAST", 16),
-        N("CDEMO-CT00-PAGE-NUM", 8), X("CDEMO-CT00-NEXT-PAGE-FLG", 1, "N"),
-        X("CDEMO-CT00-TRN-SEL-FLG", 1), X("CDEMO-CT00-TRN-SELECTED", 16))
+        X("CDEMO-CT00-TRNID-FIRST", 16),
+        X("CDEMO-CT00-TRNID-LAST", 16),
+        N("CDEMO-CT00-PAGE-NUM", 8),
+        X("CDEMO-CT00-NEXT-PAGE-FLG", 1, "N"),
+        X("CDEMO-CT00-TRN-SEL-FLG", 1),
+        X("CDEMO-CT00-TRN-SELECTED", 16),
+    )
     REC, KEYFIELD, ID = TRAN_REC, "TRAN-ID", "TRNID"
     FIRST, LAST, SEL_FLG, SELECTED = "TRNID-FIRST", "TRNID-LAST", "TRN-SEL-FLG", "TRN-SELECTED"
     SEL = {"S": "COTRN01C", "s": "COTRN01C"}
@@ -310,6 +317,3 @@ def run_cousr00c(t: Task) -> None:
 
 def run_cotrn00c(t: Task) -> None:
     COTRN00C(t).main_para()
-
-
-

@@ -5,35 +5,68 @@ carried between tasks, BMS map buffers for screen I/O, and file control over the
 document store. Command semantics (RESP codes, browse positioning, DUPKEY on
 duplicate alternate keys, REWRITE needing READ UPDATE) follow CICS file control.
 """
+
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Callable
 
 from .cobol import HIGH, LOW, Layout, Rec, edit
 from .store import DocumentStore, DuplicateKey, NotFound
 
 NORMAL, ERROR, NOTFND, DUPREC, DUPKEY, INVREQ, IOERR = 0, 1, 13, 14, 15, 16, 17
 NOSPACE, NOTOPEN, ENDFILE, LENGERR, MAPFAIL, FILENOTFOUND = 18, 19, 20, 22, 36, 12
-RESP_NAMES = {"NORMAL": NORMAL, "ERROR": ERROR, "FILENOTFOUND": FILENOTFOUND,
-              "NOTFND": NOTFND, "DUPREC": DUPREC, "DUPKEY": DUPKEY, "INVREQ": INVREQ,
-              "IOERR": IOERR, "NOSPACE": NOSPACE, "NOTOPEN": NOTOPEN, "ENDFILE": ENDFILE,
-              "LENGERR": LENGERR, "MAPFAIL": MAPFAIL}
+RESP_NAMES = {
+    "NORMAL": NORMAL,
+    "ERROR": ERROR,
+    "FILENOTFOUND": FILENOTFOUND,
+    "NOTFND": NOTFND,
+    "DUPREC": DUPREC,
+    "DUPKEY": DUPKEY,
+    "INVREQ": INVREQ,
+    "IOERR": IOERR,
+    "NOSPACE": NOSPACE,
+    "NOTOPEN": NOTOPEN,
+    "ENDFILE": ENDFILE,
+    "LENGERR": LENGERR,
+    "MAPFAIL": MAPFAIL,
+}
 
 AIDS = ["ENTER", "CLEAR", "PA1", "PA2", "PA3"] + [f"PF{i}" for i in range(1, 25)]
 
 # DFHBMSCA attribute/colour bytes (IBM-defined EBCDIC code points, as in DFHBMSCA).
 DFHBMPRF, DFHBMFSE, DFHBMPRO, DFHBMASK, DFHBMDAR, DFHBMBRY = (
-    "\x61", "\xc1", "\x60", "\xf0", "\x4c", "\xc8")
+    "\x61",
+    "\xc1",
+    "\x60",
+    "\xf0",
+    "\x4c",
+    "\xc8",
+)
 DFHBMUNP, DFHBMUNN, DFHBMASB = "\x40", "\x50", "\xf8"
 DFHDFCOL, DFHBLUE, DFHRED, DFHPINK, DFHGREEN, DFHTURQ, DFHYELLO, DFHNEUTR = (
-    "\x00", "\xf1", "\xf2", "\xf3", "\xf4", "\xf5", "\xf6", "\xf7")
-COLOR_NAMES = {DFHBLUE: "blue", DFHRED: "red", DFHPINK: "pink", DFHGREEN: "green",
-               DFHTURQ: "turquoise", DFHYELLO: "yellow", DFHNEUTR: "neutral"}
+    "\x00",
+    "\xf1",
+    "\xf2",
+    "\xf3",
+    "\xf4",
+    "\xf5",
+    "\xf6",
+    "\xf7",
+)
+COLOR_NAMES = {
+    DFHBLUE: "blue",
+    DFHRED: "red",
+    DFHPINK: "pink",
+    DFHGREEN: "green",
+    DFHTURQ: "turquoise",
+    DFHYELLO: "yellow",
+    DFHNEUTR: "neutral",
+}
 
 MAPS: dict = json.loads((Path(__file__).parent / "contracts" / "bms_maps.json").read_text())
 
@@ -119,21 +152,23 @@ class FileEvent:
 class Files:
     """EXEC CICS file control over the document store."""
 
-    def __init__(self, store: DocumentStore, datasets: dict[str, Dataset],
-                 faults: list[str] | None = None):
+    def __init__(
+        self, store: DocumentStore, datasets: dict[str, Dataset], faults: list[str] | None = None
+    ):
         self.store = store
         self.datasets = datasets
         self.faults = [f.split() for f in faults or []]
         self.events: list[FileEvent] = []
         self._browse: dict[str, dict] = {}
         self._update: dict[str, str] = {}
+        self._journal: list[tuple[str, str, dict | None]] = []
 
     # -- records ordered by the dataset key (alternate indexes may repeat keys)
     def _records(self, ds: Dataset) -> list[tuple[str, str]]:
         rows = []
         for _, doc in self.store.scan(ds.collection):
             raw = ds.from_doc(doc)
-            rows.append((raw[ds.key_off:ds.key_off + ds.key_len], raw))
+            rows.append((raw[ds.key_off : ds.key_off + ds.key_len], raw))
         if not ds.unique or ds.key_off:
             rows.sort(key=lambda r: self.store.collation.sort_key(r[0]))
         return rows
@@ -190,11 +225,12 @@ class Files:
         if forced is not None:
             return self._done("WRITE", name, forced)
         ds = self.datasets[name]
-        key = self._key(ds, raw[ds.key_off:])
+        key = self._key(ds, raw[ds.key_off :])
         try:
             self.store.insert(ds.collection, key, ds.to_doc(ds.layout.wrap(raw)))
         except DuplicateKey:
             return self._done("WRITE", name, DUPREC)
+        self._journal.append((ds.collection, key, None))
         return self._done("WRITE", name, NORMAL)
 
     def rewrite(self, name: str, raw: str) -> int:
@@ -204,11 +240,13 @@ class Files:
         ds = self.datasets[name]
         if name not in self._update:
             return self._done("REWRITE", name, INVREQ)
-        key = self._key(ds, raw[ds.key_off:])
+        key = self._key(ds, raw[ds.key_off :])
+        prior = self.store.get(ds.collection, key)
         try:
             self.store.replace(ds.collection, key, ds.to_doc(ds.layout.wrap(raw)))
         except NotFound:
             return self._done("REWRITE", name, NOTFND)
+        self._journal.append((ds.collection, key, prior))
         del self._update[name]
         return self._done("REWRITE", name, NORMAL)
 
@@ -221,10 +259,13 @@ class Files:
             if name not in self._update:
                 return self._done("DELETE", name, INVREQ)
             key = self._update[name]
+        key = self._key(ds, key)
+        prior = self.store.get(ds.collection, key)
         try:
-            self.store.delete(ds.collection, self._key(ds, key))
+            self.store.delete(ds.collection, key)
         except NotFound:
             return self._done("DELETE", name, NOTFND)
+        self._journal.append((ds.collection, key, prior))
         self._update.pop(name, None)
         return self._done("DELETE", name, NORMAL)
 
@@ -301,12 +342,21 @@ class TaskResult:
 class Task:
     """EIB + command surface for one program invocation."""
 
-    def __init__(self, program: str, files: Files, aid: str = "ENTER",
-                 commarea: str | None = None, maps_in: dict[str, dict[str, str]] | None = None,
-                 now: datetime | None = None, td_faults: list[str] | None = None,
-                 applid: str = "CARDDEMO", sysid: str = "CICS",
-                 ceedays: Callable[[str, str], tuple[int, int]] | None = None):
+    def __init__(
+        self,
+        program: str,
+        files: Files,
+        aid: str = "ENTER",
+        commarea: str | None = None,
+        maps_in: dict[str, dict[str, str]] | None = None,
+        now: datetime | None = None,
+        td_faults: list[str] | None = None,
+        applid: str = "CARDDEMO",
+        sysid: str = "CICS",
+        ceedays: Callable[[str, str], tuple[int, int]] | None = None,
+    ):
         from .dates import ceedays as real_ceedays
+
         self.ceedays = ceedays or real_ceedays
         self.program = program
         self.applid, self.sysid = applid, sysid
@@ -335,8 +385,9 @@ class Task:
 
     def send_map(self, buf: MapBuf, flags: tuple[str, ...] = ("ERASE", "CURSOR")) -> None:
         cur = next((n for n, c in buf.cursor.items() if c == -1), None)
-        self.result.screens.append(Screen(buf.name, MAPS[buf.name]["mapset"], list(flags),
-                                          buf.output(), cur))
+        self.result.screens.append(
+            Screen(buf.name, MAPS[buf.name]["mapset"], list(flags), buf.output(), cur)
+        )
 
     def send_text(self, text: str) -> None:
         self.result.texts.append(text)
@@ -361,8 +412,18 @@ class Task:
         self.result.commarea = commarea
         raise TaskEnd
 
-    def syncpoint(self) -> None:
-        """EXEC CICS SYNCPOINT: every file call is already durable, so committing is a no-op."""
+    def syncpoint(self, rollback: bool = False) -> None:
+        """EXEC CICS SYNCPOINT [ROLLBACK]: commit, or undo every file change since the last
+        syncpoint (the unit of work starts with the task)."""
+        journal, self.files._journal = self.files._journal, []
+        if not rollback:
+            return
+        store = self.files.store
+        for collection, key, prior in reversed(journal):
+            if store.get(collection, key) is not None:
+                store.delete(collection, key)
+            if prior is not None:
+                store.insert(collection, key, prior)
 
     def abend(self, code: str) -> None:
         self.result.abend = code

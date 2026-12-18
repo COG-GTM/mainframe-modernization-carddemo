@@ -31,8 +31,9 @@ class SqliteStore(DocumentStore):
     def _db(self) -> sqlite3.Connection:
         db = getattr(self._local, "db", None)
         if db is None:
-            db = sqlite3.connect(self.path, timeout=30, isolation_level=None,
-                                 check_same_thread=False)
+            db = sqlite3.connect(
+                self.path, timeout=30, isolation_level=None, check_same_thread=False
+            )
             db.execute("PRAGMA journal_mode=WAL")
             self._local.db = db
         return db
@@ -49,21 +50,29 @@ class SqliteStore(DocumentStore):
         db.execute("COMMIT")
 
     def get(self, coll, key):
-        row = self._db().execute("SELECT doc FROM docs WHERE coll=? AND k=?", (coll, key)).fetchone()
+        row = (
+            self._db().execute("SELECT doc FROM docs WHERE coll=? AND k=?", (coll, key)).fetchone()
+        )
         return json.loads(row[0]) if row else None
 
     def insert(self, coll, key, doc):
         try:
             with self._tx() as db:
-                db.execute("INSERT INTO docs VALUES (?,?,?,?)",
-                           (coll, key, self.collation.sort_key(key), json.dumps(doc)))
+                db.execute(
+                    "INSERT INTO docs VALUES (?,?,?,?)",
+                    (coll, key, self.collation.sort_key(key), json.dumps(doc)),
+                )
         except sqlite3.IntegrityError:
             raise DuplicateKey(key) from None
 
     def replace(self, coll, key, doc):
         with self._tx() as db:
-            if db.execute("UPDATE docs SET doc=? WHERE coll=? AND k=?",
-                          (json.dumps(doc), coll, key)).rowcount == 0:
+            if (
+                db.execute(
+                    "UPDATE docs SET doc=? WHERE coll=? AND k=?", (json.dumps(doc), coll, key)
+                ).rowcount
+                == 0
+            ):
                 raise NotFound(key)
 
     def delete(self, coll, key):
@@ -72,8 +81,9 @@ class SqliteStore(DocumentStore):
                 raise NotFound(key)
 
     def keys(self, coll):
-        return [r[0] for r in self._db().execute(
-            "SELECT k FROM docs WHERE coll=? ORDER BY sk", (coll,))]
+        return [
+            r[0] for r in self._db().execute("SELECT k FROM docs WHERE coll=? ORDER BY sk", (coll,))
+        ]
 
     @contextlib.contextmanager
     def lock(self, coll, key):
@@ -89,34 +99,44 @@ class SqliteStore(DocumentStore):
                 if create is None:
                     raise NotFound(key)
                 updated = add_deltas(create, deltas)
-                db.execute("INSERT INTO docs VALUES (?,?,?,?)",
-                           (coll, key, self.collation.sort_key(key), json.dumps(updated)))
+                db.execute(
+                    "INSERT INTO docs VALUES (?,?,?,?)",
+                    (coll, key, self.collation.sort_key(key), json.dumps(updated)),
+                )
             else:
                 updated = add_deltas(json.loads(row[0]), deltas)
-                db.execute("UPDATE docs SET doc=? WHERE coll=? AND k=?",
-                           (json.dumps(updated), coll, key))
+                db.execute(
+                    "UPDATE docs SET doc=? WHERE coll=? AND k=?", (json.dumps(updated), coll, key)
+                )
             return updated
 
     def claim(self, scope, key, info):
         try:
             with self._tx() as db:
-                db.execute("INSERT INTO claims VALUES (?,?,?)",
-                           (scope, key, json.dumps({"status": "pending", **info})))
+                db.execute(
+                    "INSERT INTO claims VALUES (?,?,?)",
+                    (scope, key, json.dumps({"status": "pending", **info})),
+                )
             return True
         except sqlite3.IntegrityError:
             return False
 
     def settle(self, scope, key, status, info=None):
         with self._tx() as db:
-            row = db.execute("SELECT info FROM claims WHERE scope=? AND k=?", (scope, key)).fetchone()
+            row = db.execute(
+                "SELECT info FROM claims WHERE scope=? AND k=?", (scope, key)
+            ).fetchone()
             merged = {**(json.loads(row[0]) if row else {}), **(info or {}), "status": status}
-            db.execute("INSERT OR REPLACE INTO claims VALUES (?,?,?)",
-                       (scope, key, json.dumps(merged)))
+            db.execute(
+                "INSERT OR REPLACE INTO claims VALUES (?,?,?)", (scope, key, json.dumps(merged))
+            )
 
     def release(self, scope, key):
         with self._tx() as db:
             db.execute("DELETE FROM claims WHERE scope=? AND k=?", (scope, key))
 
     def claims(self, scope):
-        return {k: json.loads(v) for k, v in self._db().execute(
-            "SELECT k, info FROM claims WHERE scope=?", (scope,))}
+        return {
+            k: json.loads(v)
+            for k, v in self._db().execute("SELECT k, info FROM claims WHERE scope=?", (scope,))
+        }

@@ -5,11 +5,12 @@ Records keep the exact bytes a COBOL program would see (as latin-1 text) so that
 quirks such as an unpadded key being moved into a ``PIC 9`` field survive the port.
 Money is always ``Decimal``; nothing in this module touches ``float``.
 """
+
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from decimal import ROUND_DOWN, Decimal, InvalidOperation
+from decimal import ROUND_DOWN, Decimal
 
 LOW = "\x00"
 HIGH = "\xff"
@@ -37,7 +38,7 @@ def fit(value: Decimal, length: int, scale: int = 0, signed: bool = True) -> Dec
     value = trunc(Decimal(value), scale)
     units = int(value.scaleb(scale))
     sign = -1 if units < 0 and signed else 1
-    units = abs(units) % (10 ** length)
+    units = abs(units) % (10**length)
     return Decimal(sign * units).scaleb(-scale)
 
 
@@ -60,27 +61,114 @@ def decode_zoned(text: str, scale: int = 0) -> Decimal:
     return Decimal(sign * int(digits or "0")).scaleb(-scale)
 
 
-def numval(text: str, currency: bool = False) -> Decimal:
-    """FUNCTION NUMVAL / NUMVAL-C. Invalid input yields 0, as GnuCOBOL does."""
-    s = text.replace(LOW, " ").strip()
-    sign = 1
-    if currency:
-        s = s.replace(",", "").replace("$", "").strip()
-    for tail in ("CR", "DB", "cr", "db", "-", "+"):
-        if s.endswith(tail):
-            sign = -1 if tail not in ("+",) else 1
-            s = s[: -len(tail)].strip()
+def check_numval(text: str, currency: bool = False) -> int:
+    """FUNCTION TEST-NUMVAL / TEST-NUMVAL-C: 0 when valid, else the 1-based offending position.
+
+    Statement-for-statement port of cob_check_numval (GnuCOBOL 3.1.2 libcob/intrinsic.c)
+    with the default '$' currency sign and '.' decimal point.
+    """
+    size = len(text)
+    if not size:
+        return 1
+    plus_minus = dec_seen = space_seen = False
+    digits, n = 0, 0
+    while n < size:
+        c = text[n]
+        if "0" <= c <= "9" or c == ".":
             break
-    else:
-        if s[:1] in "+-" and s:
-            sign = -1 if s[0] == "-" else 1
-            s = s[1:].strip()
-    if not s or not re.fullmatch(r"\d*\.?\d*", s) or s == ".":
+        if c == " ":
+            n += 1
+            continue
+        if c in "+-":
+            if plus_minus:
+                return n + 1
+            plus_minus = True
+            n += 1
+            continue
+        if currency and c == "$" and n < size - 1:
+            n += 1
+            continue
+        return n + 1
+    if n == size:
+        return n + 1
+    while n < size:
+        c = text[n]
+        if "0" <= c <= "9":
+            digits += 1
+            if digits > 38 or space_seen:
+                return n + 1
+        elif c in ",.":
+            if dec_seen or space_seen:
+                return n + 1
+            if c == ".":
+                dec_seen = True
+            elif not currency:
+                return n + 1
+        elif c == " ":
+            space_seen = True
+        elif c in "+-":
+            if plus_minus:
+                return n + 1
+            plus_minus = True
+        elif c in "CD":
+            if plus_minus:
+                return n + 1
+            if n < size - 1 and text[n + 1] == ("R" if c == "C" else "B"):
+                plus_minus = True
+                n += 2
+                continue
+            return n + 2
+        else:
+            return n + 1
+        n += 1
+    return 0 if digits else n + 1
+
+
+def numval(text: str, currency: bool = False) -> Decimal:
+    """FUNCTION NUMVAL / NUMVAL-C: port of GnuCOBOL 3.1.2 numval(); invalid input yields 0."""
+    if check_numval(text, currency):
         return Decimal(0)
-    try:
-        return sign * Decimal(s)
-    except InvalidOperation:
-        return Decimal(0)
+    size, digits, scale, sign, point = len(text), [], 0, False, False
+    for i, c in enumerate(text):
+        if i + 2 < size and text[i : i + 2] in ("CR", "DB"):
+            sign = True
+            break
+        if c in " +" or (currency and c == "$"):
+            continue
+        if c == "-":
+            sign = True
+        elif c == ".":
+            point = True
+        elif "0" <= c <= "9":
+            scale += point
+            digits.append(c)
+    value = Decimal(int("".join(digits) or "0")).scaleb(-scale)
+    return -value if sign and value else value
+
+
+def numdisp(text: str) -> int:
+    """Value an unsigned DISPLAY item has in a comparison (cob_cmp_numdisp): each byte
+    contributes ``byte - '0'``, so spaces and LOW-VALUES give the odd values COBOL sees."""
+    value = 0
+    for c in text:
+        value = value * 10 + ord(c) - 48
+    return value
+
+
+def display_int(text: str) -> int:
+    """Value an unsigned integer DISPLAY item has in arithmetic (cob_decimal_set_display),
+    including GnuCOBOL's unsigned 64-bit wrap-around on non-digit bytes."""
+    if text[:1] == HIGH:
+        return 10 ** len(text)
+    if text[:1] == LOW:
+        return -(10 ** len(text))
+    i = 0
+    while len(text) - i > 1 and ord(text[i]) & 0x0F == 0:
+        i += 1
+    value = 0
+    for c in text[i:]:
+        value = ((value * 10 if value else 0) + ord(c) - 48) % 2**64
+    return value
 
 
 def _expand(picture: str) -> str:
@@ -134,25 +222,33 @@ class F:
     scale: int = 0
     value: object = None
     redefines: str | None = None
-    children: tuple["F", ...] = ()
+    children: tuple[F, ...] = ()
 
 
 def X(name: str, length: int, value: object = None, redefines: str | None = None) -> F:
     return F(name, "X", length, value=value, redefines=redefines)
 
 
-def N(name: str, length: int, scale: int = 0, value: object = None,
-      redefines: str | None = None) -> F:
+def N(
+    name: str, length: int, scale: int = 0, value: object = None, redefines: str | None = None
+) -> F:
     return F(name, "9", length, scale, value, redefines)
 
 
-def S(name: str, length: int, scale: int = 0, value: object = None) -> F:
-    return F(name, "S9", length, scale, value)
+def S(
+    name: str, length: int, scale: int = 0, value: object = None, redefines: str | None = None
+) -> F:
+    return F(name, "S9", length, scale, value, redefines)
 
 
 def G(name: str, *children: F, redefines: str | None = None) -> F:
-    return F(name, "G", sum(c.length for c in children if c.redefines is None),
-             redefines=redefines, children=children)
+    return F(
+        name,
+        "G",
+        sum(c.length for c in children if c.redefines is None),
+        redefines=redefines,
+        children=children,
+    )
 
 
 class Layout:
@@ -193,22 +289,28 @@ class Layout:
             if f.redefines:
                 continue
             if f.children:
-                self._init(buf, f.children, self.items.get(f.name, (off,))[0]
-                           if f.name in self.items else off)
+                self._init(
+                    buf,
+                    f.children,
+                    self.items.get(f.name, (off,))[0] if f.name in self.items else off,
+                )
             else:
                 text = _initial_text(f)
                 start = self.items[f.name][0] if f.name in self.items else off
-                buf[start:start + f.length] = list(text)
+                buf[start : start + f.length] = list(text)
             off += f.length
 
-    def wrap(self, raw: str | None = None) -> "Rec":
+    def wrap(self, raw: str | None = None) -> Rec:
         return Rec(self, self.initial() if raw is None else raw.ljust(self.length)[: self.length])
 
 
 def _initial_text(f: F) -> str:
     if f.value is None:
-        return " " * f.length if f.kind in ("X", "G") else encode_zoned(Decimal(0), f.length,
-                                                                       f.scale, f.kind == "S9")
+        return (
+            " " * f.length
+            if f.kind in ("X", "G")
+            else encode_zoned(Decimal(0), f.length, f.scale, f.kind == "S9")
+        )
     if f.kind in ("X", "G"):
         v = str(f.value)
         return (v * f.length)[: f.length] if v in (LOW, HIGH) else v.ljust(f.length)[: f.length]
@@ -232,15 +334,15 @@ class Rec:
 
     def __getitem__(self, name: str) -> str:
         off, f = self._span(name)
-        return self.raw[off:off + f.length]
+        return self.raw[off : off + f.length]
 
     def num(self, name: str) -> Decimal:
         off, f = self._span(name)
-        return decode_zoned(self.raw[off:off + f.length], f.scale)
+        return decode_zoned(self.raw[off : off + f.length], f.scale)
 
     def put(self, name: str, text: str) -> None:
         off, f = self._span(name)
-        self.raw = self.raw[:off] + text + self.raw[off + f.length:]
+        self.raw = self.raw[:off] + text + self.raw[off + f.length :]
 
     def __setitem__(self, name: str, value) -> None:
         """MOVE ``value`` to ``name`` following the COBOL MOVE category rules."""
@@ -255,10 +357,10 @@ class Rec:
             if value in (LOW, HIGH, " "):
                 text = value * f.length
             elif f.kind in ("9", "S9") and f.scale == 0:
-                text = value[-f.length:].rjust(f.length, "0")
+                text = value[-f.length :].rjust(f.length, "0")
             else:
                 text = value.ljust(f.length)[: f.length]
-        self.raw = self.raw[:off] + text + self.raw[off + f.length:]
+        self.raw = self.raw[:off] + text + self.raw[off + f.length :]
 
     def initialize(self, name: str | None = None) -> None:
         """INITIALIZE: alphanumerics to spaces, numerics to zero, FILLER untouched."""
@@ -270,7 +372,7 @@ class Rec:
                     continue
                 self[leaf.name] = Decimal(0) if leaf.kind in ("9", "S9") else " "
 
-    def copy(self) -> "Rec":
+    def copy(self) -> Rec:
         return Rec(self.layout, self.raw)
 
 
@@ -299,7 +401,7 @@ def move_to_numeric(text: str, length: int, scale: int = 0, signed: bool = False
         neg = s[i] == "-"
         i += 1
     point = s.find(".", i)
-    count = sum(c.isdigit() for c in s[i:point if point >= 0 else e])
+    count = sum(c.isdigit() for c in s[i : point if point >= 0 else e])
     out = ["0"] * length
     o = size - count if count < size else 0
     while count > size:

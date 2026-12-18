@@ -76,8 +76,11 @@ class MemoryStore(DocumentStore):
 
     def settle(self, scope, key, status, info=None):
         with self._mutex:
-            self._claims[scope][key] = {**self._claims[scope].get(key, {}), **(info or {}),
-                                        "status": status}
+            self._claims[scope][key] = {
+                **self._claims[scope].get(key, {}),
+                **(info or {}),
+                "status": status,
+            }
 
     def release(self, scope, key):
         with self._mutex:

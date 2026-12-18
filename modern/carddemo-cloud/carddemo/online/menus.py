@@ -2,6 +2,7 @@
 
 The option tables are COMEN02Y / COADM02Y: (number, name, program, user type).
 """
+
 from __future__ import annotations
 
 from ..cics import DFHGREEN, MapBuf, Task
@@ -9,15 +10,22 @@ from ..cobol import is_numeric, move_to_numeric
 from .base import INVALID_KEY
 
 MAIN_MENU = [
-    (1, "Account View", "COACTVWC", "U"), (2, "Account Update", "COACTUPC", "U"),
-    (3, "Credit Card List", "COCRDLIC", "U"), (4, "Credit Card View", "COCRDSLC", "U"),
-    (5, "Credit Card Update", "COCRDUPC", "U"), (6, "Transaction List", "COTRN00C", "U"),
-    (7, "Transaction View", "COTRN01C", "U"), (8, "Transaction Add", "COTRN02C", "U"),
-    (9, "Transaction Reports", "CORPT00C", "U"), (10, "Bill Payment", "COBIL00C", "U"),
+    (1, "Account View", "COACTVWC", "U"),
+    (2, "Account Update", "COACTUPC", "U"),
+    (3, "Credit Card List", "COCRDLIC", "U"),
+    (4, "Credit Card View", "COCRDSLC", "U"),
+    (5, "Credit Card Update", "COCRDUPC", "U"),
+    (6, "Transaction List", "COTRN00C", "U"),
+    (7, "Transaction View", "COTRN01C", "U"),
+    (8, "Transaction Add", "COTRN02C", "U"),
+    (9, "Transaction Reports", "CORPT00C", "U"),
+    (10, "Bill Payment", "COBIL00C", "U"),
 ]
 ADMIN_MENU = [
-    (1, "User List (Security)", "COUSR00C", ""), (2, "User Add (Security)", "COUSR01C", ""),
-    (3, "User Update (Security)", "COUSR02C", ""), (4, "User Delete (Security)", "COUSR03C", ""),
+    (1, "User List (Security)", "COUSR00C", ""),
+    (2, "User Add (Security)", "COUSR01C", ""),
+    (3, "User Update (Security)", "COUSR02C", ""),
+    (4, "User Delete (Security)", "COUSR03C", ""),
 ]
 
 
@@ -28,6 +36,7 @@ class Menu:
 
     def __init__(self, t: Task):
         from ..copybooks import COMMAREA
+
         self.t = t
         self.ca = COMMAREA.wrap()
         self.map = MapBuf(self.MAP)
@@ -39,6 +48,7 @@ class Menu:
             self.ca["CDEMO-FROM-PROGRAM"] = "COSGN00C"
             self.return_to_signon_screen()
         from ..copybooks import COMMAREA
+
         self.ca = self.t.dfhcommarea(COMMAREA)
         if self.ca["CDEMO-PGM-CONTEXT"] != "1":
             self.ca["CDEMO-PGM-CONTEXT"] = 1
@@ -68,8 +78,13 @@ class Menu:
         if num is None or num > len(self.OPTIONS) or num == 0:
             self.err, self.message = True, "Please enter a valid option number..."
             self.send_menu_screen()
-        if (self.ADMIN_CHECK and self.ca["CDEMO-USER-TYPE"] == "U" and num
-                and 1 <= num <= len(self.OPTIONS) and self.OPTIONS[num - 1][3] == "A"):
+        if (
+            self.ADMIN_CHECK
+            and self.ca["CDEMO-USER-TYPE"] == "U"
+            and num
+            and 1 <= num <= len(self.OPTIONS)
+            and self.OPTIONS[num - 1][3] == "A"
+        ):
             self.err, self.message = True, "No access - Admin Only option... "
             self.send_menu_screen()
         if not self.err:
@@ -88,6 +103,7 @@ class Menu:
 
     def return_to_signon_screen(self) -> None:
         from ..cobol import is_blank
+
         if is_blank(self.ca["CDEMO-TO-PROGRAM"]):
             self.ca["CDEMO-TO-PROGRAM"] = "COSGN00C"
         self.t.xctl(self.ca["CDEMO-TO-PROGRAM"])

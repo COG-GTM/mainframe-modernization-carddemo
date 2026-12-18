@@ -7,6 +7,7 @@ buffers are derived from the legacy definitions rather than retyped.
     python tools/gen_contracts.py          # rewrite the JSON
     python tools/gen_contracts.py --check  # exit 1 if the JSON is stale
 """
+
 from __future__ import annotations
 
 import json
@@ -48,7 +49,7 @@ def _operands(text: str) -> dict[str, str]:
             j = i + 1
             val = ""
             while j < len(text):
-                if text[j] == "'" and text[j + 1:j + 2] == "'":
+                if text[j] == "'" and text[j + 1 : j + 2] == "'":
                     val, j = val + "'", j + 2
                 elif text[j] == "'":
                     break
@@ -57,7 +58,7 @@ def _operands(text: str) -> dict[str, str]:
             out[key], i = val, j + 1
         elif text[i] == "(":
             j = text.index(")", i)
-            out[key], i = text[i + 1:j], j + 1
+            out[key], i = text[i + 1 : j], j + 1
         else:
             m2 = re.match(r"[^,\s]*", text[i:])
             out[key], i = m2[0], i + len(m2[0])
@@ -101,9 +102,14 @@ def build() -> dict:
                 result[label] = current
             elif op == "DFHMDF" and current is not None:
                 row, col = (int(x) for x in ops["POS"].split(","))
-                item = {"row": row, "col": col, "length": int(ops["LENGTH"]),
-                        "attrb": [a.strip() for a in ops.get("ATTRB", "").split(",") if a.strip()],
-                        "color": ops.get("COLOR", ""), "initial": ops.get("INITIAL", "")}
+                item = {
+                    "row": row,
+                    "col": col,
+                    "length": int(ops["LENGTH"]),
+                    "attrb": [a.strip() for a in ops.get("ATTRB", "").split(",") if a.strip()],
+                    "color": ops.get("COLOR", ""),
+                    "initial": ops.get("INITIAL", ""),
+                }
                 if ops.get("HILIGHT"):
                     item["hilight"] = ops["HILIGHT"]
                 if label:

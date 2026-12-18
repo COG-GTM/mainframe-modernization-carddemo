@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import contextlib
 from decimal import Decimal
 
 from .base import DocumentStore, DuplicateKey, NotFound, add_deltas

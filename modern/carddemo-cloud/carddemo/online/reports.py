@@ -1,4 +1,5 @@
 """CORPT00C (CR00): submit the TRANREPT batch job through the JOBS transient data queue."""
+
 from __future__ import annotations
 
 import datetime as dt
@@ -12,20 +13,37 @@ from .base import INVALID_KEY, SimpleProgram
 def job_lines(start: str, end: str) -> list[str]:
     """JOB-DATA-1 up to and including the /*EOF line, each 80 bytes."""
     lines = [
-        "//TRNRPT00 JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,", "// NOTIFY=&SYSUID", "//*",
-        "//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')", "//*", "//STEP10 EXEC PROC=TRANREPT",
-        "//*", "//STEP05R.SYMNAMES DD *", "TRAN-CARD-NUM,263,16,ZD", "TRAN-PROC-DT,305,10,CH",
-        f"PARM-START-DATE,C'{start}'", f"PARM-END-DATE,C'{end}'", "/*",
-        "//STEP10R.DATEPARM DD *", f"{start} {end}", "/*", "/*EOF",
+        "//TRNRPT00 JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,",
+        "// NOTIFY=&SYSUID",
+        "//*",
+        "//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')",
+        "//*",
+        "//STEP10 EXEC PROC=TRANREPT",
+        "//*",
+        "//STEP05R.SYMNAMES DD *",
+        "TRAN-CARD-NUM,263,16,ZD",
+        "TRAN-PROC-DT,305,10,CH",
+        f"PARM-START-DATE,C'{start}'",
+        f"PARM-END-DATE,C'{end}'",
+        "/*",
+        "//STEP10R.DATEPARM DD *",
+        f"{start} {end}",
+        "/*",
+        "/*EOF",
     ]
     return [line.ljust(80) for line in lines]
 
 
 class CORPT00C(SimpleProgram):
     PGM, TRAN, MAP = "CORPT00C", "CR00", "CORPT0A"
-    DATE_FIELDS = (("SDTMM", "Start Date - Month", 2), ("SDTDD", "Start Date - Day", 2),
-                   ("SDTYYYY", "Start Date - Year", 4), ("EDTMM", "End Date - Month", 2),
-                   ("EDTDD", "End Date - Day", 2), ("EDTYYYY", "End Date - Year", 4))
+    DATE_FIELDS = (
+        ("SDTMM", "Start Date - Month", 2),
+        ("SDTDD", "Start Date - Day", 2),
+        ("SDTYYYY", "Start Date - Year", 4),
+        ("EDTMM", "End Date - Month", 2),
+        ("EDTDD", "End Date - Day", 2),
+        ("EDTYYYY", "End Date - Year", 4),
+    )
 
     def main_para(self) -> None:
         self.enter()
@@ -81,10 +99,12 @@ class CORPT00C(SimpleProgram):
                 break
         for f, _, n in self.DATE_FIELDS:
             m[f] = encode_zoned(fit(numval(m[f], currency=True), n, 0, False), n, 0, False)
-        for f, which, limit in (("SDTMM", "Start Date - Not a valid Month...", "12"),
-                                ("SDTDD", "Start Date - Not a valid Day...", "31"),
-                                ("EDTMM", "End Date - Not a valid Month...", "12"),
-                                ("EDTDD", "End Date - Not a valid Day...", "31")):
+        for f, which, limit in (
+            ("SDTMM", "Start Date - Not a valid Month...", "12"),
+            ("SDTDD", "Start Date - Not a valid Day...", "31"),
+            ("EDTMM", "End Date - Not a valid Month...", "12"),
+            ("EDTDD", "End Date - Not a valid Day...", "31"),
+        ):
             if m[f] > limit:
                 self.fail(which)
         start = f"{m['SDTYYYY']}-{m['SDTMM']}-{m['SDTDD']}"
@@ -114,13 +134,21 @@ class CORPT00C(SimpleProgram):
     def initialize_all_fields(self) -> None:
         m = self.map
         m.cursor["MONTHLY"] = -1
-        for f in ("MONTHLY", "YEARLY", "CUSTOM", "SDTMM", "SDTDD", "SDTYYYY", "EDTMM", "EDTDD",
-                  "EDTYYYY", "CONFIRM"):
+        for f in (
+            "MONTHLY",
+            "YEARLY",
+            "CUSTOM",
+            "SDTMM",
+            "SDTDD",
+            "SDTYYYY",
+            "EDTMM",
+            "EDTDD",
+            "EDTYYYY",
+            "CONFIRM",
+        ):
             m[f] = " "
         self.message = ""
 
 
 def run_corpt00c(t: Task) -> None:
     CORPT00C(t).main_para()
-
-

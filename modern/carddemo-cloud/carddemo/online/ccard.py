@@ -1,5 +1,6 @@
 """Shared shape of the CO*C programs written in the CC-WORK-AREA / WS-RETURN-MSG style
 (COACTVWC, COACTUPC, COCRDLIC, COCRDSLC, COCRDUPC)."""
+
 from __future__ import annotations
 
 from ..cics import MapBuf, Task
@@ -17,8 +18,10 @@ def resp_x(resp: int) -> str:
 
 def file_error_message(op: str, file: str, resp: int, resp2: int = 0) -> str:
     """WS-FILE-ERROR-MESSAGE as moved into the 75-byte WS-RETURN-MSG."""
-    msg = (f"File Error: {op:<8.8} on {file:<9.9} returned RESP {resp_x(resp)}"
-           f",RESP2 {resp_x(resp2)}{'':5}")
+    msg = (
+        f"File Error: {op:<8.8} on {file:<9.9} returned RESP {resp_x(resp)}"
+        f",RESP2 {resp_x(resp2)}{'':5}"
+    )
     return msg[:75]
 
 
@@ -47,7 +50,7 @@ class CcardProgram:
             self.ca = t.dfhcommarea(COMMAREA)
             n = COMMAREA.length
             # bytes past EIBCALEN are undefined storage; read as LOW-VALUES (ruling D-ONL-02)
-            self.this = t.commarea_in[n:n + self.THIS_LEN].ljust(self.THIS_LEN, LOW)
+            self.this = t.commarea_in[n : n + self.THIS_LEN].ljust(self.THIS_LEN, LOW)
 
     def pf3_exit(self) -> None:
         ca = self.ca

@@ -19,6 +19,7 @@ _cobol = None
 def cobol():
     """GnuCOBOL oracle. Missing toolchain => the parity tests SKIP; they never pass."""
     from harness.cobol import Cobol, cobc_available
+
     if not cobc_available():
         pytest.skip("GnuCOBOL (cobc) not installed: parity NOT verified")
     global _cobol

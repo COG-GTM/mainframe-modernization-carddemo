@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import abc
 import contextlib
+from collections.abc import Iterator
 from decimal import Decimal
-from enum import Enum
-from typing import Iterator
+from enum import StrEnum
 
 
 class DuplicateKey(Exception):
@@ -15,7 +15,7 @@ class NotFound(Exception):
     pass
 
 
-class Collation(str, Enum):
+class Collation(StrEnum):
     """Byte order used for key comparison and browse ordering."""
 
     EBCDIC = "ebcdic"
@@ -54,8 +54,9 @@ class DocumentStore(abc.ABC):
         """Exclusive lock spanning a read-modify-write of one document."""
 
     @abc.abstractmethod
-    def increment(self, coll: str, key: str, deltas: dict[str, Decimal],
-                  create: dict | None = None) -> dict:
+    def increment(
+        self, coll: str, key: str, deltas: dict[str, Decimal], create: dict | None = None
+    ) -> dict:
         """Atomically add ``deltas`` to decimal fields (stored as strings).
 
         When the document is absent it is created from ``create`` (with the deltas

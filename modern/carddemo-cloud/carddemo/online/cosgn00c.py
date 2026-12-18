@@ -1,4 +1,5 @@
 """COSGN00C - sign-on (transaction CC00, map COSGN0A)."""
+
 from __future__ import annotations
 
 from ..cics import MapBuf, Task

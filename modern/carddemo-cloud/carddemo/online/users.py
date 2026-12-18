@@ -1,4 +1,5 @@
 """COUSR01C (add), COUSR02C (update) and COUSR03C (delete) security users."""
+
 from __future__ import annotations
 
 from ..cics import DFHGREEN, DFHNEUTR, DFHRED, Task
@@ -10,9 +11,13 @@ from .base import INVALID_KEY, SimpleProgram
 def _cu(prefix: str):
     return commarea_with(
         f"CARDDEMO-COMMAREA + CDEMO-{prefix}-INFO",
-        X(f"CDEMO-{prefix}-USRID-FIRST", 8), X(f"CDEMO-{prefix}-USRID-LAST", 8),
-        N(f"CDEMO-{prefix}-PAGE-NUM", 8), X(f"CDEMO-{prefix}-NEXT-PAGE-FLG", 1, "N"),
-        X(f"CDEMO-{prefix}-USR-SEL-FLG", 1), X(f"CDEMO-{prefix}-USR-SELECTED", 8))
+        X(f"CDEMO-{prefix}-USRID-FIRST", 8),
+        X(f"CDEMO-{prefix}-USRID-LAST", 8),
+        N(f"CDEMO-{prefix}-PAGE-NUM", 8),
+        X(f"CDEMO-{prefix}-NEXT-PAGE-FLG", 1, "N"),
+        X(f"CDEMO-{prefix}-USR-SEL-FLG", 1),
+        X(f"CDEMO-{prefix}-USR-SELECTED", 8),
+    )
 
 
 class COUSR01C(SimpleProgram):
@@ -40,9 +45,13 @@ class COUSR01C(SimpleProgram):
 
     def process_enter_key(self) -> None:
         m = self.map
-        for field, label in (("FNAME", "First Name"), ("LNAME", "Last Name"),
-                             ("USERID", "User ID"), ("PASSWD", "Password"),
-                             ("USRTYPE", "User Type")):
+        for field, label in (
+            ("FNAME", "First Name"),
+            ("LNAME", "Last Name"),
+            ("USERID", "User ID"),
+            ("PASSWD", "Password"),
+            ("USRTYPE", "User Type"),
+        ):
             if is_blank(m[field]):
                 self.fail(f"{label} can NOT be empty...")
                 break
@@ -129,8 +138,14 @@ class _UserMaint(SimpleProgram):
             self.read_user_sec_file()
         if not self.err:
             for f in self.FIELDS:
-                self.map[f] = self.sec[{"FNAME": "SEC-USR-FNAME", "LNAME": "SEC-USR-LNAME",
-                                        "PASSWD": "SEC-USR-PWD", "USRTYPE": "SEC-USR-TYPE"}[f]]
+                self.map[f] = self.sec[
+                    {
+                        "FNAME": "SEC-USR-FNAME",
+                        "LNAME": "SEC-USR-LNAME",
+                        "PASSWD": "SEC-USR-PWD",
+                        "USRTYPE": "SEC-USR-TYPE",
+                    }[f]
+                ]
             self.send_screen()
 
     def read_user_sec_file(self) -> None:
@@ -167,9 +182,13 @@ class COUSR02C(_UserMaint):
 
     def update_user_info(self) -> None:
         m = self.map
-        for field, label in (("USRIDIN", "User ID"), ("FNAME", "First Name"),
-                             ("LNAME", "Last Name"), ("PASSWD", "Password"),
-                             ("USRTYPE", "User Type")):
+        for field, label in (
+            ("USRIDIN", "User ID"),
+            ("FNAME", "First Name"),
+            ("LNAME", "Last Name"),
+            ("PASSWD", "Password"),
+            ("USRTYPE", "User Type"),
+        ):
             if is_blank(m[field]):
                 self.fail(f"{label} can NOT be empty...")
                 break
@@ -179,8 +198,12 @@ class COUSR02C(_UserMaint):
         self.sec["SEC-USR-ID"] = m["USRIDIN"]
         self.read_user_sec_file()
         modified = False
-        for field, name in (("FNAME", "SEC-USR-FNAME"), ("LNAME", "SEC-USR-LNAME"),
-                            ("PASSWD", "SEC-USR-PWD"), ("USRTYPE", "SEC-USR-TYPE")):
+        for field, name in (
+            ("FNAME", "SEC-USR-FNAME"),
+            ("LNAME", "SEC-USR-LNAME"),
+            ("PASSWD", "SEC-USR-PWD"),
+            ("USRTYPE", "SEC-USR-TYPE"),
+        ):
             if m[field] != self.sec[name][: len(m[field])].ljust(len(m[field])):
                 self.sec[name] = m[field]
                 modified = True

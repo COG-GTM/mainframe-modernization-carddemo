@@ -1,11 +1,23 @@
 """COTRN01C (view, CT01), COTRN02C (add, CT02) and COBIL00C (bill payment, CB00)."""
+
 from __future__ import annotations
 
 from decimal import Decimal
 
 from ..cics import DFHGREEN, Task
-from ..cobol import HIGH, LOW, N, X, edit, encode_zoned, fit, is_blank, is_numeric, \
-    move_to_numeric, numval
+from ..cobol import (
+    HIGH,
+    LOW,
+    N,
+    X,
+    edit,
+    encode_zoned,
+    fit,
+    is_blank,
+    is_numeric,
+    move_to_numeric,
+    numval,
+)
 from ..copybooks import ACCOUNT, TRAN, XREF, commarea_with
 from ..dates import csutldtc
 from .base import INVALID_KEY, SimpleProgram
@@ -16,9 +28,13 @@ AMT_PIC = "+99999999.99"
 def _tran_ext(prefix: str):
     return commarea_with(
         f"CARDDEMO-COMMAREA + CDEMO-{prefix}-INFO",
-        X(f"CDEMO-{prefix}-TRNID-FIRST", 16), X(f"CDEMO-{prefix}-TRNID-LAST", 16),
-        N(f"CDEMO-{prefix}-PAGE-NUM", 8), X(f"CDEMO-{prefix}-NEXT-PAGE-FLG", 1, "N"),
-        X(f"CDEMO-{prefix}-TRN-SEL-FLG", 1), X(f"CDEMO-{prefix}-TRN-SELECTED", 16))
+        X(f"CDEMO-{prefix}-TRNID-FIRST", 16),
+        X(f"CDEMO-{prefix}-TRNID-LAST", 16),
+        N(f"CDEMO-{prefix}-PAGE-NUM", 8),
+        X(f"CDEMO-{prefix}-NEXT-PAGE-FLG", 1, "N"),
+        X(f"CDEMO-{prefix}-TRN-SEL-FLG", 1),
+        X(f"CDEMO-{prefix}-TRN-SELECTED", 16),
+    )
 
 
 class _TranProgram(SimpleProgram):
@@ -92,8 +108,21 @@ class _TranProgram(SimpleProgram):
 class COTRN01C(_TranProgram):
     PGM, TRAN, MAP, PREFIX, SELECTED_INTO = "COTRN01C", "CT01", "COTRN1A", "CT01", "TRNIDIN"
     LAYOUT = _tran_ext("CT01")
-    FIELDS = ("TRNID", "CARDNUM", "TTYPCD", "TCATCD", "TRNSRC", "TRNAMT", "TDESC", "TORIGDT",
-              "TPROCDT", "MID", "MNAME", "MCITY", "MZIP")
+    FIELDS = (
+        "TRNID",
+        "CARDNUM",
+        "TTYPCD",
+        "TCATCD",
+        "TRNSRC",
+        "TRNAMT",
+        "TDESC",
+        "TORIGDT",
+        "TPROCDT",
+        "MID",
+        "MNAME",
+        "MCITY",
+        "MZIP",
+    )
 
     def pf5(self) -> bool:
         self.ca["CDEMO-TO-PROGRAM"] = "COTRN00C"
@@ -143,10 +172,19 @@ class COTRN01C(_TranProgram):
 class COTRN02C(_TranProgram):
     PGM, TRAN, MAP, PREFIX, SELECTED_INTO = "COTRN02C", "CT02", "COTRN2A", "CT02", "CARDNIN"
     LAYOUT = _tran_ext("CT02")
-    DATA = (("TTYPCD", "Type CD"), ("TCATCD", "Category CD"), ("TRNSRC", "Source"),
-            ("TDESC", "Description"), ("TRNAMT", "Amount"), ("TORIGDT", "Orig Date"),
-            ("TPROCDT", "Proc Date"), ("MID", "Merchant ID"), ("MNAME", "Merchant Name"),
-            ("MCITY", "Merchant City"), ("MZIP", "Merchant Zip"))
+    DATA = (
+        ("TTYPCD", "Type CD"),
+        ("TCATCD", "Category CD"),
+        ("TRNSRC", "Source"),
+        ("TDESC", "Description"),
+        ("TRNAMT", "Amount"),
+        ("TORIGDT", "Orig Date"),
+        ("TPROCDT", "Proc Date"),
+        ("MID", "Merchant ID"),
+        ("MNAME", "Merchant Name"),
+        ("MCITY", "Merchant City"),
+        ("MZIP", "Merchant Zip"),
+    )
 
     def __init__(self, t: Task):
         super().__init__(t)
@@ -207,13 +245,22 @@ class COTRN02C(_TranProgram):
         elif not is_numeric(m["TCATCD"]):
             self.fail("Category CD must be Numeric...")
         amt = m["TRNAMT"]
-        if (amt[0] not in "-+" or not is_numeric(amt[1:9]) or amt[9] != "."
-                or not is_numeric(amt[10:12])):
+        if (
+            amt[0] not in "-+"
+            or not is_numeric(amt[1:9])
+            or amt[9] != "."
+            or not is_numeric(amt[10:12])
+        ):
             self.fail("Amount should be in format -99999999.99")
         for f, label in (("TORIGDT", "Orig Date"), ("TPROCDT", "Proc Date")):
             d = m[f]
-            if (not is_numeric(d[0:4]) or d[4] != "-" or not is_numeric(d[5:7]) or d[7] != "-"
-                    or not is_numeric(d[8:10])):
+            if (
+                not is_numeric(d[0:4])
+                or d[4] != "-"
+                or not is_numeric(d[5:7])
+                or d[7] != "-"
+                or not is_numeric(d[8:10])
+            ):
                 self.fail(f"{label} should be in format YYYY-MM-DD")
         m["TRNAMT"] = edit(fit(numval(m["TRNAMT"], currency=True), 11, 2), AMT_PIC)
         for f, label in (("TORIGDT", "Orig Date"), ("TPROCDT", "Proc Date")):

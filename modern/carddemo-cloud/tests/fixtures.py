@@ -2,6 +2,7 @@
 """Synthetic fixed-width records built from the copybook layouts. All names are obviously
 fake; user IDs use the TEST- prefix. Numeric keys (transaction IDs, account and card
 numbers) cannot carry a prefix because the copybooks define them as digits."""
+
 from __future__ import annotations
 
 from carddemo.copybooks import TRAN, USRSEC
@@ -24,6 +25,7 @@ def users(n: int) -> list[str]:
 
 def tran(i: int, amount: str = "12.34", card: str = "4000000000000001") -> str:
     from decimal import Decimal
+
     r = TRAN.wrap()
     r["TRAN-ID"] = f"{i:016d}"
     r["TRAN-TYPE-CD"] = "01"
@@ -41,12 +43,20 @@ def tran(i: int, amount: str = "12.34", card: str = "4000000000000001") -> str:
     return r.raw
 
 
-def account(acct_id: int, bal: str = "100.50", limit: str = "5000.00", status: str = "Y",
-            expiry: str = "2030-12-31", group: str = "TESTGRP", credit: str = "0",
-            debit: str = "0") -> str:
+def account(
+    acct_id: int,
+    bal: str = "100.50",
+    limit: str = "5000.00",
+    status: str = "Y",
+    expiry: str = "2030-12-31",
+    group: str = "TESTGRP",
+    credit: str = "0",
+    debit: str = "0",
+) -> str:
     from decimal import Decimal
 
     from carddemo.copybooks import ACCOUNT
+
     r = ACCOUNT.wrap()
     r["ACCT-ID"] = Decimal(acct_id)
     r["ACCT-ACTIVE-STATUS"] = status
@@ -67,6 +77,7 @@ def xref(card: str, cust: int, acct: int) -> str:
     from decimal import Decimal
 
     from carddemo.copybooks import XREF
+
     r = XREF.wrap()
     r["XREF-CARD-NUM"] = card
     r["XREF-CUST-ID"] = Decimal(cust)
@@ -74,17 +85,28 @@ def xref(card: str, cust: int, acct: int) -> str:
     return r.raw
 
 
-ACCOUNTS = [account(1, "100.50"), account(2, "0"), account(3, "-5.25"),
-            account(4, "9999999.99"), account(5, "12.34")]
-XREFS = [xref("4000000000000001", 1, 1), xref("4000000000000002", 2, 2),
-         xref("4000000000000003", 3, 3), xref("4000000000000004", 4, 4),
-         xref("4000000000000005", 5, 5), xref("4000000000000055", 5, 5)]
+ACCOUNTS = [
+    account(1, "100.50"),
+    account(2, "0"),
+    account(3, "-5.25"),
+    account(4, "9999999.99"),
+    account(5, "12.34"),
+]
+XREFS = [
+    xref("4000000000000001", 1, 1),
+    xref("4000000000000002", 2, 2),
+    xref("4000000000000003", 3, 3),
+    xref("4000000000000004", 4, 4),
+    xref("4000000000000005", 5, 5),
+    xref("4000000000000055", 5, 5),
+]
 
 
 def customer(cust_id: int) -> str:
     from decimal import Decimal
 
     from carddemo.copybooks import CUSTOMER
+
     r = CUSTOMER.wrap()
     r["CUST-ID"] = Decimal(cust_id)
     r["CUST-FIRST-NAME"] = f"TEST-FIRST{cust_id}"
@@ -113,14 +135,20 @@ XREFS = sorted(XREFS + [xref("4000000000000006", 6, 6)])
 
 
 def bank(n_trans: int = 12) -> dict[str, list[str]]:
-    return {"ACCTDAT": ACCOUNTS, "CCXREF": XREFS, "CXACAIX": XREFS, "CUSTDAT": CUSTOMERS,
-            "TRANSACT": [tran(i) for i in range(1, n_trans + 1)]}
+    return {
+        "ACCTDAT": ACCOUNTS,
+        "CCXREF": XREFS,
+        "CXACAIX": XREFS,
+        "CUSTDAT": CUSTOMERS,
+        "TRANSACT": [tran(i) for i in range(1, n_trans + 1)],
+    }
 
 
 def card(num: str, acct: int, status: str = "Y", cvv: int = 123) -> str:
     from decimal import Decimal
 
     from carddemo.copybooks import CARD
+
     r = CARD.wrap()
     r["CARD-NUM"] = num
     r["CARD-ACCT-ID"] = Decimal(acct)

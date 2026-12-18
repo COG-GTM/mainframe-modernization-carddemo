@@ -5,6 +5,7 @@ Observable outputs per task: each SEND MAP (map, every O/A/C field), SEND TEXT a
 records, XCTL target, RETURN TRANSID, ABEND code and the COMMAREA passed on. After the
 conversation, every dataset is compared record by record.
 """
+
 from __future__ import annotations
 
 import sys
@@ -60,8 +61,11 @@ def load_modern(files: dict[str, list[str]]) -> Files:
         if ds.key_off or not ds.unique:
             continue  # an alternate index is a view over its base collection
         for raw in recs:
-            store.insert(ds.collection, raw[ds.key_off:ds.key_off + ds.key_len],
-                         ds.to_doc(ds.layout.wrap(raw)))
+            store.insert(
+                ds.collection,
+                raw[ds.key_off : ds.key_off + ds.key_len],
+                ds.to_doc(ds.layout.wrap(raw)),
+            )
     return Files(store, dss)
 
 
@@ -71,15 +75,26 @@ def modern_records(files: Files, name: str) -> list[str]:
 
 
 def _oracle_outcome(res) -> Outcome:
-    return Outcome([(s.map, dict(s.fields)) for s in res.screens], list(res.texts),
-                   res.xctl, res.return_transid, res.abend,
-                   res.commarea.decode("latin-1") if res.commarea is not None else None)
+    return Outcome(
+        [(s.map, dict(s.fields)) for s in res.screens],
+        list(res.texts),
+        res.xctl,
+        res.return_transid,
+        res.abend,
+        res.commarea.decode("latin-1") if res.commarea is not None else None,
+    )
 
 
 def _modern_outcome(res) -> Outcome:
     screens = [(s.map, {k: v for k, v in s.fields.items()}) for s in res.screens]
-    return Outcome(screens, res.texts + [d for _, d in res.td], res.xctl,
-                   res.return_transid, res.abend, res.commarea)
+    return Outcome(
+        screens,
+        res.texts + [d for _, d in res.td],
+        res.xctl,
+        res.return_transid,
+        res.abend,
+        res.commarea,
+    )
 
 
 def _diff_outcome(i: int, o: Outcome, m: Outcome) -> list[str]:
@@ -92,14 +107,16 @@ def _diff_outcome(i: int, o: Outcome, m: Outcome) -> list[str]:
         diffs.append(f"step {i}: texts: cobol={o.texts!r} modern={m.texts!r}")
     if len(o.screens) != len(m.screens):
         diffs.append(f"step {i}: screens sent: cobol={len(o.screens)} modern={len(m.screens)}")
-    for j, ((om, of), (mm, mf)) in enumerate(zip(o.screens, m.screens)):
+    for j, ((om, of), (mm, mf)) in enumerate(zip(o.screens, m.screens, strict=False)):
         if om != mm:
             diffs.append(f"step {i}: screen {j}: map cobol={om} modern={mm}")
             continue
         for name in sorted(set(of) | set(mf)):
             if of.get(name, "") != mf.get(name, ""):
-                diffs.append(f"step {i}: screen {j} {om}.{name}: "
-                             f"cobol={of.get(name, '')!r} modern={mf.get(name, '')!r}")
+                diffs.append(
+                    f"step {i}: screen {j} {om}.{name}: "
+                    f"cobol={of.get(name, '')!r} modern={mf.get(name, '')!r}"
+                )
     return diffs
 
 
@@ -108,14 +125,16 @@ class Conversation:
 
     def __init__(self, cobol, workdir: Path, files: dict[str, list[str]]):
         from harness.cics import Cics
+
         self.cobol = cobol
         self.oracle = Cics(cobol, workdir)
         self.names = list(files)
         dss = modern_datasets()
         for name, recs in files.items():
             ds = dss[name]
-            self.oracle.dataset(name, _Shape(ds.layout.length, ds.key_len), recs,
-                                key=(ds.key_off, ds.key_len))
+            self.oracle.dataset(
+                name, _Shape(ds.layout.length, ds.key_len), recs, key=(ds.key_off, ds.key_len)
+            )
         self.modern = load_modern(files)
         self.ca_o: str | None = None
         self.ca_m: str | None = None
@@ -133,9 +152,10 @@ class Conversation:
         stub = BY_NAME.get(s.env.get("CEEDAYS_RESULT", "VALID"), (4, 2522))
         self.modern.faults = [f.split() for f in s.faults]
         self.modern.events = []
-        r_m = run_program(PROGRAMS[s.program],
-                          Task(s.program, self.modern, s.aid, ca_m, maps_m, NOW,
-                               ceedays=lambda d, f: stub))
+        r_m = run_program(
+            PROGRAMS[s.program],
+            Task(s.program, self.modern, s.aid, ca_m, maps_m, NOW, ceedays=lambda d, f: stub),
+        )
         o, m = _oracle_outcome(r_o), _modern_outcome(r_m)
         self.ca_o, self.ca_m = o.commarea, m.commarea
         self.outcomes.append((o, m))
@@ -151,10 +171,13 @@ class Conversation:
             rm = modern_records(self.modern, name)
             if ro != rm:
                 so, sm = set(ro), set(rm)
-                diffs.append(f"{name}: cobol-only={sorted(so - sm)!r} modern-only={sorted(sm - so)!r}")
+                diffs.append(
+                    f"{name}: cobol-only={sorted(so - sm)!r} modern-only={sorted(sm - so)!r}"
+                )
         return diffs
 
 
 def _default_map(program: str) -> str:
     from carddemo.online import MAP_OF
+
     return MAP_OF[program]

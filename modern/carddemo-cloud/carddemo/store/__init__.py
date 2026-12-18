@@ -5,6 +5,7 @@ Adapters: ``MemoryStore`` (tests), ``SqliteStore`` (durable, single node) and
 Keys are compared with a configurable collation so browse order can follow either
 z/OS (EBCDIC, the production system) or GnuCOBOL (ASCII, the parity oracle).
 """
+
 from __future__ import annotations
 
 from .base import Collation, DocumentStore, DuplicateKey, NotFound
@@ -12,5 +13,12 @@ from .memory import MemoryStore
 from .overlay import OverlayStore
 from .sqlite import SqliteStore
 
-__all__ = ["Collation", "DocumentStore", "DuplicateKey", "NotFound", "MemoryStore",
-           "OverlayStore", "SqliteStore"]
+__all__ = [
+    "Collation",
+    "DocumentStore",
+    "DuplicateKey",
+    "NotFound",
+    "MemoryStore",
+    "OverlayStore",
+    "SqliteStore",
+]

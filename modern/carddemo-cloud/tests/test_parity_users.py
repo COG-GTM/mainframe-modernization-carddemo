@@ -1,12 +1,13 @@
 # Synthetic data: no PHI
 """Parity: sign-on, menus and user administration (COSGN00C, COMEN01C, COADM01C,
 COUSR00C-03C) against the real COBOL programs."""
+
 from __future__ import annotations
 
 import pytest
+from fixtures import users
 
 from carddemo.copybooks import COMMAREA
-from fixtures import users
 from parity.online import Conversation, Step
 
 
@@ -39,8 +40,14 @@ SIGNON = [
     [Step("COSGN00C", fields={"USERID": "TEST-ADM", "PASSWD": "TESTPASS"}, commarea=" ")],
     [Step("COSGN00C", "PF3", fields={}, commarea=" ")],
     [Step("COSGN00C", "PF5", fields={}, commarea=" ")],
-    [Step("COSGN00C", fields={"USERID": "TEST-001", "PASSWD": "TESTPASS"}, commarea=" ",
-          faults=["READ USRSEC 17"])],
+    [
+        Step(
+            "COSGN00C",
+            fields={"USERID": "TEST-001", "PASSWD": "TESTPASS"},
+            commarea=" ",
+            faults=["READ USRSEC 17"],
+        )
+    ],
 ]
 
 
@@ -49,23 +56,46 @@ def test_signon(cobol, tmp_path, steps):
     assert run(Conversation(cobol, tmp_path, {"USRSEC": users(3)}), steps) == []
 
 
-MENU_INPUTS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "0", "11", "99", "ab",
-               " 5", "5 ", "", "1a", "05"]
+MENU_INPUTS = [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "0",
+    "11",
+    "99",
+    "ab",
+    " 5",
+    "5 ",
+    "",
+    "1a",
+    "05",
+]
 
 
 @pytest.mark.parametrize("opt", MENU_INPUTS)
 def test_main_menu_option(cobol, tmp_path, opt):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(1)})
-    steps = [Step("COMEN01C", commarea=ca("U", frm="COSGN00C", tranid="CC00")),
-             Step("COMEN01C", fields={"OPTION": opt} if opt else {})]
+    steps = [
+        Step("COMEN01C", commarea=ca("U", frm="COSGN00C", tranid="CC00")),
+        Step("COMEN01C", fields={"OPTION": opt} if opt else {}),
+    ]
     assert run(conv, steps) == []
 
 
 @pytest.mark.parametrize("opt", ["1", "2", "3", "4", "5", "0", "x", ""])
 def test_admin_menu_option(cobol, tmp_path, opt):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(1)})
-    steps = [Step("COADM01C", commarea=ca("A", frm="COSGN00C", tranid="CC00")),
-             Step("COADM01C", fields={"OPTION": opt} if opt else {})]
+    steps = [
+        Step("COADM01C", commarea=ca("A", frm="COSGN00C", tranid="CC00")),
+        Step("COADM01C", fields={"OPTION": opt} if opt else {}),
+    ]
     assert run(conv, steps) == []
 
 
@@ -73,9 +103,17 @@ def test_admin_menu_option(cobol, tmp_path, opt):
 @pytest.mark.parametrize("aid", ["PF3", "PF7", "CLEAR"])
 def test_menu_keys(cobol, tmp_path, program, aid):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(1)})
-    assert run(conv, [Step(program, commarea=None),
-                      Step(program, commarea=ca(context=1)),
-                      Step(program, aid, fields={}, commarea=ca(context=1))]) == []
+    assert (
+        run(
+            conv,
+            [
+                Step(program, commarea=None),
+                Step(program, commarea=ca(context=1)),
+                Step(program, aid, fields={}, commarea=ca(context=1)),
+            ],
+        )
+        == []
+    )
 
 
 # User list: 0, 9, 10, 11, 20 and 23 rows cross every page / look-ahead boundary.
@@ -88,10 +126,18 @@ def test_user_list_paging(cobol, tmp_path, n):
     assert run(conv, steps) == []
 
 
-@pytest.mark.parametrize("fields", [
-    {"USRIDIN": "TEST-005"}, {"USRIDIN": "TEST-999"}, {"USRIDIN": "A"},
-    {"SEL0002": "U"}, {"SEL0003": "d"}, {"SEL0001": "X"}, {"SEL0004": "U", "SEL0005": "D"},
-])
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"USRIDIN": "TEST-005"},
+        {"USRIDIN": "TEST-999"},
+        {"USRIDIN": "A"},
+        {"SEL0002": "U"},
+        {"SEL0003": "d"},
+        {"SEL0001": "X"},
+        {"SEL0004": "U", "SEL0005": "D"},
+    ],
+)
 def test_user_list_enter(cobol, tmp_path, fields):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(12)})
     steps = [Step("COUSR00C", commarea=ca()), Step("COUSR00C", fields=fields)]
@@ -101,46 +147,106 @@ def test_user_list_enter(cobol, tmp_path, fields):
 @pytest.mark.parametrize("aid", ["PF3", "PF5"])
 def test_user_list_keys(cobol, tmp_path, aid):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(3)})
-    assert run(conv, [Step("COUSR00C", commarea=ca()), Step("COUSR00C", aid, fields={}),
-                      Step("COUSR00C", commarea=None)]) == []
+    assert (
+        run(
+            conv,
+            [
+                Step("COUSR00C", commarea=ca()),
+                Step("COUSR00C", aid, fields={}),
+                Step("COUSR00C", commarea=None),
+            ],
+        )
+        == []
+    )
 
 
-FULL_ADD = {"FNAME": "TESTNEW", "LNAME": "TESTUSER", "USERID": "TEST-NEW",
-            "PASSWD": "TESTPW", "USRTYPE": "U"}
+FULL_ADD = {
+    "FNAME": "TESTNEW",
+    "LNAME": "TESTUSER",
+    "USERID": "TEST-NEW",
+    "PASSWD": "TESTPW",
+    "USRTYPE": "U",
+}
 
 
-@pytest.mark.parametrize("fields", [
-    FULL_ADD, {**FULL_ADD, "USERID": "TEST-001"},
-    *({k: v for k, v in FULL_ADD.items() if k != drop} for drop in FULL_ADD), {},
-])
+@pytest.mark.parametrize(
+    "fields",
+    [
+        FULL_ADD,
+        {**FULL_ADD, "USERID": "TEST-001"},
+        *({k: v for k, v in FULL_ADD.items() if k != drop} for drop in FULL_ADD),
+        {},
+    ],
+)
 def test_user_add(cobol, tmp_path, fields):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(2)})
     assert run(conv, [Step("COUSR01C", commarea=ca()), Step("COUSR01C", fields=fields)]) == []
 
 
-@pytest.mark.parametrize("aid,fault", [("PF4", None), ("PF3", None), ("PF9", None),
-                                       ("ENTER", "WRITE USRSEC 17")])
+@pytest.mark.parametrize(
+    "aid,fault", [("PF4", None), ("PF3", None), ("PF9", None), ("ENTER", "WRITE USRSEC 17")]
+)
 def test_user_add_keys(cobol, tmp_path, aid, fault):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(2)})
-    assert run(conv, [Step("COUSR01C", commarea=ca()),
-                      Step("COUSR01C", aid, fields=FULL_ADD,
-                           faults=[fault] if fault else [])]) == []
+    assert (
+        run(
+            conv,
+            [
+                Step("COUSR01C", commarea=ca()),
+                Step("COUSR01C", aid, fields=FULL_ADD, faults=[fault] if fault else []),
+            ],
+        )
+        == []
+    )
 
 
 UPD = [
-    [("ENTER", {"USRIDIN": "TEST-002"}), ("PF5", {"USRIDIN": "TEST-002", "FNAME": "TESTCHANGED",
-                                                  "LNAME": "TESTLAST002", "PASSWD": "TESTPASS",
-                                                  "USRTYPE": "A"})],
-    [("ENTER", {"USRIDIN": "TEST-002"}), ("PF5", {"USRIDIN": "TEST-002", "FNAME": "TESTFIRST002",
-                                                  "LNAME": "TESTLAST002", "PASSWD": "TESTPASS",
-                                                  "USRTYPE": "U"})],
+    [
+        ("ENTER", {"USRIDIN": "TEST-002"}),
+        (
+            "PF5",
+            {
+                "USRIDIN": "TEST-002",
+                "FNAME": "TESTCHANGED",
+                "LNAME": "TESTLAST002",
+                "PASSWD": "TESTPASS",
+                "USRTYPE": "A",
+            },
+        ),
+    ],
+    [
+        ("ENTER", {"USRIDIN": "TEST-002"}),
+        (
+            "PF5",
+            {
+                "USRIDIN": "TEST-002",
+                "FNAME": "TESTFIRST002",
+                "LNAME": "TESTLAST002",
+                "PASSWD": "TESTPASS",
+                "USRTYPE": "U",
+            },
+        ),
+    ],
     [("ENTER", {"USRIDIN": ""}), ("ENTER", {"USRIDIN": "TEST-999"})],
     [("PF5", {"USRIDIN": "TEST-999", "FNAME": "A", "LNAME": "B", "PASSWD": "C", "USRTYPE": "U"})],
     [("PF5", {"USRIDIN": "TEST-001", "FNAME": "A", "LNAME": "B", "PASSWD": "C"})],
-    [("PF5", {"USRIDIN": "TEST-001"})], [("PF5", {})],
-    [("PF3", {"USRIDIN": "TEST-001", "FNAME": "TESTPF3", "LNAME": "B", "PASSWD": "C",
-              "USRTYPE": "U"})],
-    [("PF4", {"USRIDIN": "TEST-001"})], [("PF12", {})], [("PF2", {})],
+    [("PF5", {"USRIDIN": "TEST-001"})],
+    [("PF5", {})],
+    [
+        (
+            "PF3",
+            {
+                "USRIDIN": "TEST-001",
+                "FNAME": "TESTPF3",
+                "LNAME": "B",
+                "PASSWD": "C",
+                "USRTYPE": "U",
+            },
+        )
+    ],
+    [("PF4", {"USRIDIN": "TEST-001"})],
+    [("PF12", {})],
+    [("PF2", {})],
 ]
 
 
@@ -154,15 +260,24 @@ def test_user_update(cobol, tmp_path, script):
 
 def test_user_update_preselected(cobol, tmp_path):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(12)})
-    steps = [Step("COUSR00C", commarea=ca()), Step("COUSR00C", fields={"SEL0003": "u"}),
-             Step("COUSR02C"), Step("COUSR02C", "PF3", fields={})]
+    steps = [
+        Step("COUSR00C", commarea=ca()),
+        Step("COUSR00C", fields={"SEL0003": "u"}),
+        Step("COUSR02C"),
+        Step("COUSR02C", "PF3", fields={}),
+    ]
     assert run(conv, steps) == []
 
 
 DEL = [
     [("ENTER", {"USRIDIN": "TEST-002"}), ("PF5", {"USRIDIN": "TEST-002"})],
-    [("PF5", {"USRIDIN": "TEST-999"})], [("PF5", {})], [("ENTER", {})],
-    [("PF4", {"USRIDIN": "TEST-002"})], [("PF3", {})], [("PF12", {})], [("PF1", {})],
+    [("PF5", {"USRIDIN": "TEST-999"})],
+    [("PF5", {})],
+    [("ENTER", {})],
+    [("PF4", {"USRIDIN": "TEST-002"})],
+    [("PF3", {})],
+    [("PF12", {})],
+    [("PF1", {})],
 ]
 
 
@@ -174,14 +289,27 @@ def test_user_delete(cobol, tmp_path, script):
     assert run(conv, steps) == []
 
 
-@pytest.mark.parametrize("fault", ["DELETE USRSEC 17", "READ USRSEC 17", "STARTBR USRSEC 17",
-                                   "REWRITE USRSEC 17"])
+@pytest.mark.parametrize(
+    "fault", ["DELETE USRSEC 17", "READ USRSEC 17", "STARTBR USRSEC 17", "REWRITE USRSEC 17"]
+)
 def test_user_file_errors(cobol, tmp_path, fault):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(3)})
-    steps = [Step("COUSR03C", commarea=ca()),
-             Step("COUSR03C", "PF5", fields={"USRIDIN": "TEST-001"}, faults=[fault]),
-             Step("COUSR02C", commarea=ca()),
-             Step("COUSR02C", "PF5", fields={"USRIDIN": "TEST-002", "FNAME": "X", "LNAME": "Y",
-                                             "PASSWD": "Z", "USRTYPE": "U"}, faults=[fault]),
-             Step("COUSR00C", commarea=ca(), faults=[fault])]
+    steps = [
+        Step("COUSR03C", commarea=ca()),
+        Step("COUSR03C", "PF5", fields={"USRIDIN": "TEST-001"}, faults=[fault]),
+        Step("COUSR02C", commarea=ca()),
+        Step(
+            "COUSR02C",
+            "PF5",
+            fields={
+                "USRIDIN": "TEST-002",
+                "FNAME": "X",
+                "LNAME": "Y",
+                "PASSWD": "Z",
+                "USRTYPE": "U",
+            },
+            faults=[fault],
+        ),
+        Step("COUSR00C", commarea=ca(), faults=[fault]),
+    ]
     assert run(conv, steps) == []
