@@ -151,9 +151,8 @@ class Conversation:
             maps_m = {mp: {k.upper(): str(v) for k, v in s.fields.items()}}
         r_o = self.oracle.run(s.program, s.aid, ca_o, maps_o, s.faults, DATE, TIME, env=s.env)
         stub = BY_NAME.get(s.env.get("CEEDAYS_RESULT", "VALID"), (4, 2522))
-        self.modern.faults = [f.split() for f in s.faults]
-        self.modern._journal = []  # each task is its own unit of work, as in Region.task
-        self.modern.events = []
+        # each task gets fresh file state (no browse, update lock or journal), as in Region.task
+        self.modern = Files(self.modern.store, self.modern.datasets, list(s.faults))
         r_m = run_program(
             PROGRAMS[s.program],
             Task(s.program, self.modern, s.aid, ca_m, maps_m, NOW, ceedays=lambda d, f: stub),
