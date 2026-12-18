@@ -115,3 +115,21 @@ XREFS = sorted(XREFS + [xref("4000000000000006", 6, 6)])
 def bank(n_trans: int = 12) -> dict[str, list[str]]:
     return {"ACCTDAT": ACCOUNTS, "CCXREF": XREFS, "CXACAIX": XREFS, "CUSTDAT": CUSTOMERS,
             "TRANSACT": [tran(i) for i in range(1, n_trans + 1)]}
+
+
+def card(num: str, acct: int, status: str = "Y", cvv: int = 123) -> str:
+    from decimal import Decimal
+
+    from carddemo.copybooks import CARD
+    r = CARD.wrap()
+    r["CARD-NUM"] = num
+    r["CARD-ACCT-ID"] = Decimal(acct)
+    r["CARD-CVV-CD"] = Decimal(cvv)
+    r["CARD-EMBOSSED-NAME"] = f"TEST CARDHOLDER {acct}"
+    r["CARD-EXPIRAION-DATE"] = "2030-12-31"
+    r["CARD-ACTIVE-STATUS"] = status
+    return r.raw
+
+
+def cards(n: int) -> list[str]:
+    return [card(f"40000000{i:08d}", i % 5 + 1, "Y" if i % 3 else "N") for i in range(1, n + 1)]

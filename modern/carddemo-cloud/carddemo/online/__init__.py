@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from ..cics import ProgramFn
-from . import accounts, coadm01c, comen01c, cosgn00c, lists, reports, transactions, users
+from . import accounts, cards, coadm01c, comen01c, cosgn00c, lists, reports, transactions, users
 
 PROGRAMS: dict[str, ProgramFn] = {
     "COSGN00C": cosgn00c.run, "COMEN01C": comen01c.run, "COADM01C": coadm01c.run,
@@ -12,6 +12,8 @@ PROGRAMS: dict[str, ProgramFn] = {
     "COTRN01C": transactions.run_cotrn01c, "COTRN02C": transactions.run_cotrn02c,
     "COBIL00C": transactions.run_cobil00c,
     "CORPT00C": reports.run_corpt00c, "COACTVWC": accounts.run_coactvwc,
+    "COCRDLIC": cards.run_cocrdlic,
+    "COCRDSLC": cards.run_cocrdslc,
 }
 
 MAP_OF = {"COSGN00C": "COSGN0A", "COMEN01C": "COMEN1A", "COADM01C": "COADM1A",
