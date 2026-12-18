@@ -140,3 +140,12 @@ def test_shadow_run_leaves_live_documents_untouched():
     assert res.rc == 0 and balance(shadow) == Decimal("110.50")
     assert {c: list(live.scan(c)) for c in before} == before
     assert live.claims("POSTTRAN") == {}
+
+
+def test_intcalc_abend_on_the_next_account_keeps_the_previous_posting_applied():
+    store = modern_store(intcalc_files("mixed"))
+    accts = sorted({k[:11] for k in store.keys("tran_cat_balances")})
+    store.delete("accounts", accts[1])
+    res = batch.IntCalc(store, NOW).run(PARM)
+    assert res.abended and res.partial == []
+    assert store.claims(batch.IntCalc.SCOPE)[f"{PARM}:{accts[0]}"]["status"] == "applied"

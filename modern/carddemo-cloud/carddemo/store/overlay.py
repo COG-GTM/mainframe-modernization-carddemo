@@ -67,6 +67,8 @@ class OverlayStore(DocumentStore):
             return updated
 
     def claim(self, scope, key, info):
+        if key in self.base.claims(scope):
+            return False
         return self.overlay.claim(scope, key, info)
 
     def settle(self, scope, key, status, info=None):

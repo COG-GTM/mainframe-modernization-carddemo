@@ -22,7 +22,9 @@ class Collation(StrEnum):
     ASCII = "ascii"
 
     def sort_key(self, key: str) -> bytes:
-        return key.encode("cp037" if self is Collation.EBCDIC else "latin-1")
+        if self is Collation.EBCDIC:  # HIGH-VALUES is X'FF', which is U+009F in cp037
+            return key.replace("\xff", "\x9f").encode("cp037")
+        return key.encode("latin-1")
 
 
 class DocumentStore(abc.ABC):

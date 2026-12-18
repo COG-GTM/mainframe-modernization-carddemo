@@ -223,6 +223,7 @@ class IntCalc(_Batch):
                         if applying:
                             self.update_account(total_int)
                             self.finish_claim(claim, wrote)
+                            applying = False
                     first_time = False
                     total_int, last_acct = Decimal(0), acct_id
                     self.get_acct_data(acct_id)
