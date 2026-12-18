@@ -222,7 +222,8 @@
   document.addEventListener("keydown", (e) => {
     // like a 3270, every PF key reaches the program, listed on the screen or not
     const m = /^F([1-9]|1[0-2])$/.exec(e.key);
-    if (!m || !view || view.kind !== "map") return;
+    if (!m || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!view || view.kind !== "map") return;
     const aid = "PF" + m[1];
     e.preventDefault();
     send(aid);
