@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["carddemo*"]
+
+[project]
+name = "carddemo-cloud"
+version = "0.1.0"
+description = "CardDemo migrated alongside the COBOL: REST service, document store, browser UI"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110", "starlette>=0.49.1", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.4", "mypy>=1.10"]
+ui = ["playwright>=1.40"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["parity/oracle"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+exclude = ["parity/oracle/"]

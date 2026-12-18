@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardDemo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="banner">
+    <div class="brand">
+      <span class="brand-name">CardDemo</span>
+      <span class="brand-sub">Mainframe Modernization</span>
+    </div>
+    <p class="mode" id="mode">Shadow mode: changes are kept apart from the system of record.</p>
+    <p class="who" id="who" hidden></p>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="screen-meta" id="meta" hidden>
+      <dl>
+        <div><dt>Transaction</dt><dd id="meta-tran"></dd></div>
+        <div><dt>Program</dt><dd id="meta-prog"></dd></div>
+        <div><dt>Date</dt><dd id="meta-date"></dd></div>
+        <div><dt>Time</dt><dd id="meta-time"></dd></div>
+      </dl>
+    </div>
+    <h1 id="title" tabindex="-1">Loading CardDemo</h1>
+    <div id="error" class="message message-error" role="alert" hidden></div>
+    <div id="info" class="message message-info" role="status" aria-live="polite"></div>
+    <form id="screen" novalidate>
+      <p class="required-note" id="input-note" hidden>Fields you can type in are outlined. Press Enter to continue.</p>
+      <div id="rows"></div>
+      <div id="table-wrap"></div>
+      <div id="pager" class="pager" hidden></div>
+      <div id="keys" class="keys" role="group" aria-label="Function keys"></div>
+    </form>
+    <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  </main>
+  <footer class="footer">
+    <p>Keyboard: Enter submits; F3, F4, F5, F7, F8 and F12 work as on the 3270 terminal.</p>
+  </footer>
+</body>
+</html>
