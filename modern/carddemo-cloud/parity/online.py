@@ -8,6 +8,7 @@ conversation, every dataset is compared record by record.
 
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -21,6 +22,34 @@ from carddemo.online import PROGRAMS
 from carddemo.store import Collation, MemoryStore
 
 sys.path.insert(0, str(Path(__file__).parent / "oracle"))
+
+JCL_DIR = Path(__file__).resolve().parents[3] / "app" / "jcl"
+# where each dataset's IDCAMS DEFINE lives: the oracle's keys come from there, not from the port
+JCL_DEFINES = {
+    "ACCTDAT": ("ACCTFILE", "CLUSTER"),
+    "CARDDAT": ("CARDFILE", "CLUSTER"),
+    "CARDAIX": ("CARDFILE", "ALTERNATEINDEX"),
+    "CUSTDAT": ("CUSTFILE", "CLUSTER"),
+    "CCXREF": ("XREFFILE", "CLUSTER"),
+    "CXACAIX": ("XREFFILE", "ALTERNATEINDEX"),
+    "TRANSACT": ("TRANFILE", "CLUSTER"),
+    "USRSEC": ("DUSRSECJ", "CLUSTER"),
+    "TCATBALF": ("TCATBALF", "CLUSTER"),
+    "DISCGRP": ("DISCGRP", "CLUSTER"),
+    "TRANTYPE": ("TRANTYPE", "CLUSTER"),
+    "TRANCATG": ("TRANCATG", "CLUSTER"),
+}
+
+
+def jcl_key(dd: str) -> tuple[int, int]:
+    """(offset, length) from the dataset's IDCAMS KEYS(length offset)."""
+    jcl, kind = JCL_DEFINES[dd]
+    text = (JCL_DIR / f"{jcl}.jcl").read_text()
+    m = re.search(rf"DEFINE\s+{kind}\b.*?KEYS\((\d+)[ ,]+(\d+)\)", text, re.S)
+    if m is None:
+        raise ValueError(f"no KEYS in {jcl}.jcl {kind}")
+    return int(m[2]), int(m[1])
+
 
 DATE, TIME = "2024-03-15", "10:11:12"
 NOW = datetime(2024, 3, 15, 10, 11, 12)
@@ -132,10 +161,8 @@ class Conversation:
         self.names = list(files)
         dss = modern_datasets()
         for name, recs in files.items():
-            ds = dss[name]
-            self.oracle.dataset(
-                name, _Shape(ds.layout.length, ds.key_len), recs, key=(ds.key_off, ds.key_len)
-            )
+            key = jcl_key(name)
+            self.oracle.dataset(name, _Shape(dss[name].layout.length, key[1]), recs, key=key)
         self.modern = load_modern(files)
         self.ca_o: str | None = None
         self.ca_m: str | None = None

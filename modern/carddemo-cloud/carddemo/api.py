@@ -170,8 +170,11 @@ def create_app(
     if base is None:
         path = env.get("CARDDEMO_DB")
         base = SqliteStore(path) if path else MemoryStore(Collation.EBCDIC)
-        if seed_data and not base.keys("accounts"):
+        if seed_data and base.get("_seed", "complete") is None:
+            if base.keys("accounts"):
+                raise RuntimeError(f"{path} holds an interrupted seed; delete it and restart")
             seed(base, clock(), env)
+            base.insert("_seed", "complete", {})
     token = api_token if api_token is not None else env.get("CARDDEMO_API_TOKEN", "")
     shadow = OverlayStore(base)
     region = Region(shadow, clock)

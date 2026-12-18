@@ -15,7 +15,8 @@ export CARDDEMO_SEED_USER_PASSWORD=...   # sign-on user TEST-USR (main menu)
 python -m carddemo.api                   # http://127.0.0.1:8000
 ```
 
-`CARDDEMO_DB=/path/carddemo.db` keeps the base store in SQLite instead of memory.
+`CARDDEMO_DB=/path/carddemo.db` keeps the base store in SQLite instead of memory. The first boot seeds it;
+a file whose seed was interrupted is refused at startup (delete it and restart).
 
 | Route | Program | Auth |
 |---|---|---|

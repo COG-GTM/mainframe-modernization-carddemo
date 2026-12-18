@@ -13,8 +13,9 @@ from fastapi.testclient import TestClient
 
 from carddemo.api import create_app
 from carddemo.batch import PostTran
+from carddemo.copybooks import datasets
 from carddemo.seed import DATA_DIR
-from carddemo.store import Collation, MemoryStore, OverlayStore
+from carddemo.store import Collation, MemoryStore, OverlayStore, SqliteStore
 from carddemo.store.base import add_deltas
 from carddemo.terminal import SessionExpired
 
@@ -369,3 +370,25 @@ def test_rolled_back_shadow_writes_leave_no_change():
     shadow.insert("accounts", "1", {"bal": "1.00"})
     shadow.delete("accounts", "2")
     assert shadow.overlay.keys("accounts") == [] and shadow.keys("accounts") == ["1"]
+
+
+def test_dataset_keys_match_the_idcams_defines():
+    from parity.online import JCL_DEFINES, jcl_key
+
+    for dd, ds in datasets().items():
+        assert jcl_key(dd) == (ds.key_off, ds.key_len), dd
+    assert set(JCL_DEFINES) == set(datasets())
+
+
+def test_interrupted_sqlite_seed_is_refused(tmp_path):
+    db = tmp_path / "carddemo.db"
+    env = {**ENV, "CARDDEMO_DB": str(db)}
+    create_app(api_token="test-token", clock=lambda: NOW, env=env)
+    reopened = create_app(api_token="test-token", clock=lambda: NOW, env=env)
+    assert reopened.state.base.keys("users")  # reused, not reseeded
+    partial = tmp_path / "partial.db"
+    SqliteStore(str(partial)).insert("accounts", "00000000001", {})
+    with pytest.raises(RuntimeError, match="interrupted seed"):
+        create_app(
+            api_token="test-token", clock=lambda: NOW, env={**ENV, "CARDDEMO_DB": str(partial)}
+        )
