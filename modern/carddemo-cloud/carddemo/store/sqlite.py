@@ -25,8 +25,7 @@ class SqliteStore(DocumentStore):
         self._local = threading.local()
         self._locks: dict[tuple[str, str], threading.RLock] = {}
         self._mutex = threading.Lock()
-        with self._tx() as db:
-            db.executescript(_SCHEMA)
+        self._db().executescript(_SCHEMA)  # executescript commits on its own
 
     def _db(self) -> sqlite3.Connection:
         db = getattr(self._local, "db", None)
@@ -92,19 +91,19 @@ class SqliteStore(DocumentStore):
         with lk:
             yield
 
-    def increment(self, coll, key, deltas: dict[str, Decimal], create=None):
+    def increment(self, coll, key, deltas: dict[str, Decimal], create=None, sets=None, digits=None):
         with self._tx() as db:
             row = db.execute("SELECT doc FROM docs WHERE coll=? AND k=?", (coll, key)).fetchone()
             if row is None:
                 if create is None:
                     raise NotFound(key)
-                updated = add_deltas(create, deltas)
+                updated = add_deltas(create, deltas, sets, digits)
                 db.execute(
                     "INSERT INTO docs VALUES (?,?,?,?)",
                     (coll, key, self.collation.sort_key(key), json.dumps(updated)),
                 )
             else:
-                updated = add_deltas(json.loads(row[0]), deltas)
+                updated = add_deltas(json.loads(row[0]), deltas, sets, digits)
                 db.execute(
                     "UPDATE docs SET doc=? WHERE coll=? AND k=?", (json.dumps(updated), coll, key)
                 )

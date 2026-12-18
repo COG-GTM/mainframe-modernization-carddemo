@@ -55,10 +55,18 @@ class DocumentStore(abc.ABC):
 
     @abc.abstractmethod
     def increment(
-        self, coll: str, key: str, deltas: dict[str, Decimal], create: dict | None = None
+        self,
+        coll: str,
+        key: str,
+        deltas: dict[str, Decimal],
+        create: dict | None = None,
+        sets: dict[str, Decimal] | None = None,
+        digits: dict[str, tuple[int, int]] | None = None,
     ) -> dict:
-        """Atomically add ``deltas`` to decimal fields (stored as strings).
+        """Atomically add ``deltas`` to decimal fields (stored as strings), then store ``sets``.
 
+        ``digits`` gives a field's PIC S9(n)V9(s) as (n, s): the sum is stored the way COBOL
+        ADD does without ON SIZE ERROR (excess decimals and high-order digits dropped).
         When the document is absent it is created from ``create`` (with the deltas
         applied) or NotFound is raised. Returns the stored document.
         """
@@ -83,8 +91,20 @@ class DocumentStore(abc.ABC):
                 yield k, doc
 
 
-def add_deltas(doc: dict, deltas: dict[str, Decimal]) -> dict:
+def add_deltas(
+    doc: dict,
+    deltas: dict[str, Decimal],
+    sets: dict[str, Decimal] | None = None,
+    digits: dict[str, tuple[int, int]] | None = None,
+) -> dict:
+    from ..cobol import fit
+
     out = dict(doc)
     for field, delta in deltas.items():
-        out[field] = str(Decimal(out.get(field) or "0") + delta)
+        value = Decimal(out.get(field) or "0") + delta
+        if digits and field in digits:
+            value = fit(value, *digits[field])
+        out[field] = str(value)
+    for field, value in (sets or {}).items():
+        out[field] = str(value)
     return out

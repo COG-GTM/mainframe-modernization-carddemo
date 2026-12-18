@@ -55,7 +55,7 @@ class MemoryStore(DocumentStore):
         with lk:
             yield
 
-    def increment(self, coll, key, deltas: dict[str, Decimal], create=None):
+    def increment(self, coll, key, deltas: dict[str, Decimal], create=None, sets=None, digits=None):
         with self._mutex:
             current = self._docs[coll].get(key)
             if current is None:
@@ -63,7 +63,7 @@ class MemoryStore(DocumentStore):
                     raise NotFound(key)
                 current = create
                 bisect.insort(self._order[coll], (self.collation.sort_key(key), key))
-            updated = add_deltas(current, deltas)
+            updated = add_deltas(current, deltas, sets, digits)
             self._docs[coll][key] = updated
             return copy.deepcopy(updated)
 

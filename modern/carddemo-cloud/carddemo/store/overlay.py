@@ -55,14 +55,14 @@ class OverlayStore(DocumentStore):
     def lock(self, coll, key):
         return self.overlay.lock(coll, key)
 
-    def increment(self, coll, key, deltas: dict[str, Decimal], create=None):
+    def increment(self, coll, key, deltas: dict[str, Decimal], create=None, sets=None, digits=None):
         with self.overlay.lock(coll, key):
             current = self.get(coll, key)
             if current is None:
                 if create is None:
                     raise NotFound(key)
                 current = create
-            updated = add_deltas(current, deltas)
+            updated = add_deltas(current, deltas, sets, digits)
             self._put(coll, key, updated)
             return updated
 
