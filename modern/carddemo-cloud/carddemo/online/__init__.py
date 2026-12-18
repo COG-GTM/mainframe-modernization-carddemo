@@ -14,6 +14,7 @@ PROGRAMS: dict[str, ProgramFn] = {
     "CORPT00C": reports.run_corpt00c, "COACTVWC": accounts.run_coactvwc,
     "COCRDLIC": cards.run_cocrdlic,
     "COCRDSLC": cards.run_cocrdslc,
+    "COCRDUPC": cards.run_cocrdupc,
 }
 
 MAP_OF = {"COSGN00C": "COSGN0A", "COMEN01C": "COMEN1A", "COADM01C": "COADM1A",

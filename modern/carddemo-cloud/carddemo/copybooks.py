@@ -3,10 +3,11 @@ copybook's; tests/test_contracts.py re-parses the copybooks to catch drift) and 
 CICS datasets from app/csd/CARDDEMO.CSD mapped onto document-store collections."""
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 
 from .cics import Dataset
-from .cobol import G, Layout, N, Rec, S, X
+from .cobol import G, Layout, N, Rec, S, X, encode_zoned
 
 COMMAREA_FIELDS = (
     G("CDEMO-GENERAL-INFO",
@@ -98,19 +99,37 @@ def _doc_name(cobol_name: str) -> str:
 
 
 def to_doc(layout: Layout):
-    """Canonical document: X(n) trimmed, numerics as Decimal strings (never floats)."""
-    leaves = [(n, f) for n, (_, f) in layout.items.items() if not f.children and not f.redefines
-              and not n.endswith("FILLER")]
+    """Canonical document: X(n) trimmed, numerics as Decimal strings (never floats).
+
+    Bytes the canonical form cannot carry (non-numeric content in a PIC 9 field, a FILLER that
+    is not spaces) go verbatim under ``_raw`` so a document round-trips to the exact record
+    (ruling D-STO-01). Clean data never produces a ``_raw`` entry.
+    """
+    leaves = [(n, f) for n, (_, f) in layout.items.items() if not f.children and not f.redefines]
+    named = {i for off, f in layout.items.values() for i in range(off, off + f.length)}
+    fillers = [(m.start(), m.end()) for m in
+               re.finditer("1+", "".join("0" if i in named else "1" for i in range(layout.length)))]
 
     def convert(rec: Rec) -> dict:
-        doc = {}
+        doc: dict = {}
+        raw: dict[str, str] = {}
+        for start, end in fillers:
+            if rec.raw[start:end].strip(" "):
+                raw[f"FILLER@{start}"] = rec.raw[start:end]
         for name, f in leaves:
-            if f.kind == "X":
-                doc[_doc_name(name)] = rec[name].rstrip(" ")
-            elif f.scale:
-                doc[_doc_name(name)] = str(rec.num(name))
+            text = rec[name]
+            if name.endswith("FILLER"):
+                if text.strip(" "):
+                    raw[name] = text
+            elif f.kind == "X":
+                doc[_doc_name(name)] = text.rstrip(" ")
             else:
-                doc[_doc_name(name)] = int(rec.num(name))
+                value = rec.num(name)
+                doc[_doc_name(name)] = str(value) if f.scale else int(value)
+                if encode_zoned(value, f.length, f.scale, f.kind == "S9") != text:
+                    raw[name] = text
+        if raw:
+            doc["_raw"] = raw
         return doc
     return convert
 
@@ -126,6 +145,12 @@ def from_doc(layout: Layout):
             if v is None:
                 continue
             rec[name] = Decimal(str(v)) if f.kind != "X" else v
+        for name, text in doc.get("_raw", {}).items():
+            if name.startswith("FILLER@"):
+                start = int(name[7:])
+                rec.raw = rec.raw[:start] + text + rec.raw[start + len(text):]
+            else:
+                rec.put(name, text)
         return rec.raw
     return convert
 

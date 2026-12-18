@@ -361,6 +361,9 @@ class Task:
         self.result.commarea = commarea
         raise TaskEnd
 
+    def syncpoint(self) -> None:
+        """EXEC CICS SYNCPOINT: every file call is already durable, so committing is a no-op."""
+
     def abend(self, code: str) -> None:
         self.result.abend = code
         raise TaskEnd

@@ -104,3 +104,71 @@ def test_card_list_select_then_view(cobol, tmp_path):
     conv = Conversation(cobol, tmp_path, files(10))
     assert run(conv, [Step("COCRDLIC", commarea=uca()), Step("COCRDLIC", fields={"CRDSEL3": "S"}),
                       Step("COCRDSLC"), Step("COCRDSLC", "PF3", fields={}), Step("COCRDLIC")]) == []
+
+
+def upd_from_list(acct: int, card: str) -> str:
+    return from_list(acct, card)
+
+
+CARD1 = {"ACCTSID": "00000000002", "CARDSID": "4000000000000001", "EXPDAY": "31"}
+GOOD = {**CARD1, "CRDNAME": "TEST NEW NAME", "CRDSTCD": "N", "EXPMON": "11", "EXPYEAR": "2031"}
+
+
+def test_card_update_happy_path(cobol, tmp_path):
+    conv = Conversation(cobol, tmp_path, files(8))
+    assert run(conv, [Step("COCRDUPC", commarea=upd_from_list(2, "4000000000000001")),
+                      Step("COCRDUPC", fields=GOOD), Step("COCRDUPC", "PF5", fields=GOOD),
+                      Step("COCRDUPC", fields={})]) == []
+
+
+@pytest.mark.parametrize("change", [
+    {"CRDNAME": ""}, {"CRDNAME": "*"}, {"CRDNAME": "TEST 123"}, {"CRDNAME": "test lower name"},
+    {"CRDSTCD": "X"}, {"CRDSTCD": ""}, {"CRDSTCD": "y"}, {"EXPMON": "13"}, {"EXPMON": "00"},
+    {"EXPMON": "1"}, {"EXPMON": "ab"}, {"EXPYEAR": "1900"}, {"EXPYEAR": "abcd"},
+    {"EXPYEAR": "0000"}, {"EXPYEAR": "2100"}, {"CRDNAME": "", "CRDSTCD": "X", "EXPMON": "99"},
+])
+def test_card_update_validation(cobol, tmp_path, change):
+    conv = Conversation(cobol, tmp_path, files(8))
+    bad = {**GOOD, **change}
+    assert run(conv, [Step("COCRDUPC", commarea=upd_from_list(2, "4000000000000001")),
+                      Step("COCRDUPC", fields=bad), Step("COCRDUPC", "PF5", fields=bad),
+                      Step("COCRDUPC", fields=GOOD), Step("COCRDUPC", "PF12", fields=GOOD),
+                      Step("COCRDUPC", fields=GOOD)]) == []
+
+
+def test_card_update_no_change(cobol, tmp_path):
+    conv = Conversation(cobol, tmp_path, files(8))
+    same = {**CARD1, "CRDNAME": "test cardholder 2", "CRDSTCD": "Y", "EXPMON": "12",
+            "EXPYEAR": "2030"}
+    assert run(conv, [Step("COCRDUPC", commarea=upd_from_list(2, "4000000000000001")),
+                      Step("COCRDUPC", fields=same), Step("COCRDUPC", "PF5", fields=same),
+                      Step("COCRDUPC", "PF3", fields={})]) == []
+
+
+@pytest.mark.parametrize("keys", [
+    {}, {"ACCTSID": "00000000002", "CARDSID": "4000000000000001"}, {"ACCTSID": "00000000002"},
+    {"CARDSID": "4000000000000001"}, {"ACCTSID": "abc", "CARDSID": "4000000000000001"},
+    {"ACCTSID": "00000000002", "CARDSID": "x"}, {"ACCTSID": "*", "CARDSID": "*"},
+    {"ACCTSID": "00000000002", "CARDSID": "4000000000000999"},
+])
+def test_card_update_from_menu(cobol, tmp_path, keys):
+    conv = Conversation(cobol, tmp_path, files(8))
+    edit = {**keys, "CRDNAME": "TEST OTHER", "CRDSTCD": "Y", "EXPMON": "01", "EXPYEAR": "2029",
+            "EXPDAY": "31"}
+    assert run(conv, [Step("COCRDUPC", commarea=uca()), Step("COCRDUPC", fields=keys),
+                      Step("COCRDUPC", fields=edit), Step("COCRDUPC", "PF5", fields=edit),
+                      Step("COCRDUPC", "PF7", fields={}), Step("COCRDUPC", "PF3", fields={})]) == []
+
+
+@pytest.mark.parametrize("fault", ["READ CARDDAT 17", "REWRITE CARDDAT 17"])
+def test_card_update_faults(cobol, tmp_path, fault):
+    conv = Conversation(cobol, tmp_path, files(8))
+    assert run(conv, [Step("COCRDUPC", commarea=upd_from_list(2, "4000000000000001")),
+                      Step("COCRDUPC", fields=GOOD),
+                      Step("COCRDUPC", "PF5", fields=GOOD, faults=[fault]),
+                      Step("COCRDUPC", fields=GOOD)]) == []
+
+
+def test_card_update_no_commarea(cobol, tmp_path):
+    conv = Conversation(cobol, tmp_path, files(3))
+    assert run(conv, [Step("COCRDUPC", commarea=None)]) == []

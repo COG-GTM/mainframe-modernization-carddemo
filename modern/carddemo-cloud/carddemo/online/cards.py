@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from ..cics import DFHBMDAR, DFHBMFSE, DFHDFCOL, DFHBMPRF, DFHBMPRO, DFHNEUTR, DFHRED, LOW, Task
-from ..cobol import N, X, Layout, fit, is_numeric
+from ..cics import DFHBMBRY, DFHBMDAR, DFHBMFSE, DFHDFCOL, DFHBMPRF, DFHBMPRO, DFHNEUTR, DFHRED, LOW, Task
+from ..cobol import N, X, Layout, fit, is_blank, is_numeric
 from ..copybooks import CARD, COMMAREA
 from .ccard import CcardProgram, file_error_message
 
@@ -244,14 +244,10 @@ class COCRDLIC(CcardProgram):
         self.edit_card()
         self.edit_array()
 
-    @staticmethod
-    def _numeric_zero(text: str) -> bool:
-        return all((ord(c) & 0x0F) == 0 for c in text)
-
     def edit_account(self) -> None:
         self.acct_flag = " "
         cc = self.cc_acct_id
-        if cc in (LOW * 11, " " * 11) or self._numeric_zero(cc):
+        if cc in (LOW * 11, " " * 11) or cc == "0" * len(cc):
             self.ca["CDEMO-ACCT-ID"] = 0
             return
         if not is_numeric(cc):
@@ -267,7 +263,7 @@ class COCRDLIC(CcardProgram):
     def edit_card(self) -> None:
         self.card_flag = " "
         cc = self.cc_card_num
-        if cc in (LOW * 16, " " * 16) or self._numeric_zero(cc):
+        if cc in (LOW * 16, " " * 16) or cc == "0" * len(cc):
             self.ca["CDEMO-CARD-NUM"] = 0
             return
         if not is_numeric(cc):
@@ -503,7 +499,7 @@ class COCRDSLC(CcardProgram):
     def edit_account(self) -> None:
         cc = self.cc_acct_id
         self.acct_flag = "0"
-        if cc in (LOW * 11, " " * 11) or COCRDLIC._numeric_zero(cc):
+        if cc in (LOW * 11, " " * 11) or cc == "0" * len(cc):
             self.input_error = True
             self.acct_flag = " "
             self.return_msg = self.return_msg or "Account number not provided"
@@ -520,7 +516,7 @@ class COCRDSLC(CcardProgram):
     def edit_card(self) -> None:
         cc = self.cc_card_num
         self.card_flag = "0"
-        if cc in (LOW * 16, " " * 16) or COCRDLIC._numeric_zero(cc):
+        if cc in (LOW * 16, " " * 16) or cc == "0" * len(cc):
             self.input_error = True
             self.card_flag = " "
             self.return_msg = self.return_msg or "Card number not provided"
@@ -554,3 +550,415 @@ class COCRDSLC(CcardProgram):
 
 def run_cocrdslc(t: Task) -> None:
     COCRDSLC(t).main()
+
+
+CCUP = Layout(
+    "WS-THIS-PROGCOMMAREA (COCRDUPC)",
+    X("CCUP-CHANGE-ACTION", 1),
+    X("CCUP-OLD-ACCTID", 11), X("CCUP-OLD-CARDID", 16), X("CCUP-OLD-CVV-CD", 3),
+    X("CCUP-OLD-CRDNAME", 50), X("CCUP-OLD-EXPYEAR", 4), X("CCUP-OLD-EXPMON", 2),
+    X("CCUP-OLD-EXPDAY", 2), X("CCUP-OLD-CRDSTCD", 1),
+    X("CCUP-NEW-ACCTID", 11), X("CCUP-NEW-CARDID", 16), X("CCUP-NEW-CVV-CD", 3),
+    X("CCUP-NEW-CRDNAME", 50), X("CCUP-NEW-EXPYEAR", 4), X("CCUP-NEW-EXPMON", 2),
+    X("CCUP-NEW-EXPDAY", 2), X("CCUP-NEW-CRDSTCD", 1),
+    X("CARD-UPDATE-NUM", 16), N("CARD-UPDATE-ACCT-ID", 11), N("CARD-UPDATE-CVV-CD", 3),
+    X("CARD-UPDATE-EMBOSSED-NAME", 50), X("CARD-UPDATE-EXPIRAION-DATE", 10),
+    X("CARD-UPDATE-ACTIVE-STATUS", 1), X("FILLER", 59))
+OLD_CARDDATA, NEW_CARDDATA = slice(31, 90), slice(120, 179)
+
+DETAILS_FOUND = "Details of selected card shown above"
+PROMPT_FOR_SEARCH_KEYS = "Please enter Account and Card Number"
+PROMPT_FOR_CHANGES = "Update card details presented above."
+PROMPT_FOR_CONFIRMATION = "Changes validated.Press F5 to save"
+CONFIRM_UPDATE_SUCCESS = "Changes committed to database"
+INFORM_FAILURE = "Changes unsuccessful. Please try again"
+NO_CHANGES_DETECTED = "No change detected with respect to values fetched."
+COULD_NOT_LOCK = "Could not lock record for update"
+DATA_CHANGED = "Record changed by some one else. Please review"
+UPDATE_FAILED = "Update of record failed"
+ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+UPPER = str.maketrans("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+class COCRDUPC(CcardProgram):
+    """COCRDUPC (CCUP): card update. CCUP-CHANGE-ACTION drives a fetch, edit, confirm, save cycle."""
+    PGM, TRAN, MAPSET, MAP = "COCRDUPC", "CCUP", "COCRDUP", "CCRDUPA"
+    THIS_LEN = CCUP.length
+    FLAGS = ("acct", "card", "name", "status", "mon", "year")
+
+    def __init__(self, t: Task):
+        super().__init__(t)
+        self.flag = dict.fromkeys(self.FLAGS, " ")
+        self.info_msg = ""
+        self.cc_acct_id, self.cc_card_num = " " * 11, " " * 16
+        self.card = CARD.wrap()
+
+    @property
+    def action(self) -> str:
+        return self.st["CCUP-CHANGE-ACTION"]
+
+    @action.setter
+    def action(self, value: str) -> None:
+        self.st["CCUP-CHANGE-ACTION"] = value
+
+    def main(self) -> None:
+        t = self.t
+        self.load_commarea()
+        ca = self.ca
+        self.st = CCUP.wrap(self.this)
+        if t.eibcalen == 0:
+            self.st = CCUP.wrap()
+            ca["CDEMO-PGM-CONTEXT"] = 0
+            self.action = LOW
+        aid, action, ctx = self.aid, self.action, ca["CDEMO-PGM-CONTEXT"]
+        not_fetched = action in (LOW, " ")
+        if not (aid in ("ENTER", "PF3") or (aid == "PF5" and action == "N")
+                or (aid == "PF12" and not not_fetched)):
+            self.aid = aid = "ENTER"
+        from_list_mapset = ca["CDEMO-LAST-MAPSET"].rstrip() == "COCRDLI"
+        from_list = ca["CDEMO-FROM-PROGRAM"] == "COCRDLIC"
+        if aid == "PF3" or (action in ("C", "L", "F") and from_list_mapset):
+            self.aid = "PF3"
+            frm_tran, frm_pgm = ca["CDEMO-FROM-TRANID"], ca["CDEMO-FROM-PROGRAM"]
+            ca["CDEMO-TO-TRANID"] = self.MENU_TRAN if is_blank(frm_tran) else frm_tran
+            ca["CDEMO-TO-PROGRAM"] = self.MENU_PGM if is_blank(frm_pgm) else frm_pgm
+            ca["CDEMO-FROM-TRANID"] = self.TRAN
+            ca["CDEMO-FROM-PROGRAM"] = self.PGM
+            if from_list_mapset:
+                ca["CDEMO-ACCT-ID"] = 0
+                ca["CDEMO-CARD-NUM"] = 0
+            ca["CDEMO-USER-TYPE"] = "U"
+            ca["CDEMO-PGM-CONTEXT"] = 0
+            ca["CDEMO-LAST-MAPSET"] = self.MAPSET
+            ca["CDEMO-LAST-MAP"] = self.MAP
+            t.syncpoint()
+            t.xctl(ca["CDEMO-TO-PROGRAM"], ca.raw)
+        elif (ctx == "0" or aid == "PF12") and from_list:
+            ca["CDEMO-PGM-CONTEXT"] = 1
+            self.flag["acct"] = self.flag["card"] = "1"
+            self.cc_acct_id = ca["CDEMO-ACCT-ID"]
+            self.cc_card_num = ca["CDEMO-CARD-NUM"]
+            self.read_data()
+            self.action = "S"
+            self.send_map()
+        elif (not_fetched and ctx == "0") or (ca["CDEMO-FROM-PROGRAM"] == self.MENU_PGM
+                                              and ctx != "1"):
+            self.st = CCUP.wrap(CCUP.wrap().raw[:-59] + self.st.raw[-59:])
+            self.send_map()
+            ca["CDEMO-PGM-CONTEXT"] = 1
+            self.action = LOW
+        elif action in ("C", "L", "F"):
+            self.st = CCUP.wrap(CCUP.wrap().raw[:-59] + self.st.raw[-59:])
+            ca["CDEMO-ACCT-ID"] = 0
+            ca["CDEMO-CARD-NUM"] = 0
+            ca["CDEMO-PGM-CONTEXT"] = 0
+            self.send_map()
+            ca["CDEMO-PGM-CONTEXT"] = 1
+            self.action = LOW
+        else:
+            self.process_inputs()
+            self.decide_action()
+            self.send_map()
+        self.this = self.st.raw
+        self.common_return()
+
+    # 1100-RECEIVE-MAP
+    def process_inputs(self) -> None:
+        m, st = self.map, self.st
+        self.t.receive(m)
+        for f in ("ACCTID", "CARDID", "CVV-CD", "CRDNAME", "EXPYEAR", "EXPMON", "EXPDAY", "CRDSTCD"):
+            st[f"CCUP-NEW-{f}"] = ""
+        starred = {f: m[f].rstrip(" ") in ("*", "") for f in
+                   ("ACCTSID", "CARDSID", "CRDNAME", "CRDSTCD", "EXPMON", "EXPYEAR")}
+        self.cc_acct_id = LOW * 11 if starred["ACCTSID"] else m["ACCTSID"]
+        st["CCUP-NEW-ACCTID"] = self.cc_acct_id
+        self.cc_card_num = LOW * 16 if starred["CARDSID"] else m["CARDSID"]
+        st["CCUP-NEW-CARDID"] = self.cc_card_num
+        for fld, new in (("CRDNAME", "CRDNAME"), ("CRDSTCD", "CRDSTCD")):
+            st[f"CCUP-NEW-{new}"] = LOW * len(m[fld]) if starred[fld] else m[fld]
+        st["CCUP-NEW-EXPDAY"] = m["EXPDAY"]
+        for fld in ("EXPMON", "EXPYEAR"):
+            st[f"CCUP-NEW-{fld}"] = LOW * len(m[fld]) if starred[fld] else m[fld]
+        self.edit_map_inputs()
+
+    # 1200-EDIT-MAP-INPUTS
+    def edit_map_inputs(self) -> None:
+        st, ca = self.st, self.ca
+        if self.action in (LOW, " "):
+            self.edit_account()
+            self.edit_card()
+            st.raw = st.raw[:NEW_CARDDATA.start] + LOW * 59 + st.raw[NEW_CARDDATA.stop:]
+            if self.flag["acct"] == " " and self.flag["card"] == " ":
+                self.return_msg = "No input received"
+            return
+        self.info_msg = DETAILS_FOUND
+        self.flag["acct"] = self.flag["card"] = "1"
+        ca.put("CDEMO-ACCT-ID", st["CCUP-OLD-ACCTID"])
+        ca.put("CDEMO-CARD-NUM", st["CCUP-OLD-CARDID"])
+        if st.raw[NEW_CARDDATA].upper() == st.raw[OLD_CARDDATA].upper():
+            self.return_msg = NO_CHANGES_DETECTED
+        if self.return_msg == NO_CHANGES_DETECTED or self.action in ("N", "C"):
+            for k in ("name", "status", "mon", "year"):
+                self.flag[k] = "1"
+            return
+        self.action = "E"
+        self.edit_name()
+        self.edit_status()
+        self.edit_month()
+        self.edit_year()
+        if not self.input_error:
+            self.action = "N"
+
+    def _error(self, flag: str, value: str, msg: str) -> None:
+        self.input_error = True
+        self.flag[flag] = value
+        self.return_msg = self.return_msg or msg
+
+    def edit_account(self) -> None:
+        cc = self.cc_acct_id
+        self.flag["acct"] = "0"
+        if cc in (LOW * 11, " " * 11) or cc == "0" * 11:
+            self._error("acct", " ", "Account number not provided")
+            self.ca["CDEMO-ACCT-ID"] = 0
+            self.st["CCUP-NEW-ACCTID"] = LOW * 11
+        elif not is_numeric(cc):
+            self._error("acct", "0", "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER")
+            self.ca["CDEMO-ACCT-ID"] = 0
+            self.st["CCUP-NEW-ACCTID"] = LOW * 11
+        else:
+            self.ca.put("CDEMO-ACCT-ID", cc)
+            self.st["CCUP-NEW-ACCTID"] = cc
+            self.flag["acct"] = "1"
+
+    def edit_card(self) -> None:
+        cc = self.cc_card_num
+        self.flag["card"] = "0"
+        if cc in (LOW * 16, " " * 16) or cc == "0" * 16:
+            self._error("card", " ", "Card number not provided")
+            self.ca["CDEMO-CARD-NUM"] = 0
+            self.st["CCUP-NEW-CARDID"] = "0" * 16
+        elif not is_numeric(cc):
+            self._error("card", "0", "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER")
+            self.ca["CDEMO-CARD-NUM"] = 0
+            self.st["CCUP-NEW-CARDID"] = LOW * 16
+        else:
+            self.ca.put("CDEMO-CARD-NUM", cc)
+            self.st["CCUP-NEW-CARDID"] = cc
+            self.flag["card"] = "1"
+
+    def edit_name(self) -> None:
+        name = self.st["CCUP-NEW-CRDNAME"]
+        self.flag["name"] = "0"
+        if name in (LOW * 50, " " * 50, "0" * 50):
+            self._error("name", " ", "Card name not provided")
+        elif name.translate(str.maketrans(ALPHA, " " * len(ALPHA))).strip(" "):
+            self._error("name", "0", "Card name can only contain alphabets and spaces")
+        else:
+            self.flag["name"] = "1"
+
+    def edit_status(self) -> None:
+        stcd = self.st["CCUP-NEW-CRDSTCD"]
+        self.flag["status"] = "0"
+        if stcd in (LOW, " ", "0"):
+            self._error("status", " ", "Card Active Status must be Y or N")
+        elif stcd in ("Y", "N"):
+            self.flag["status"] = "1"
+        else:
+            self._error("status", "0", "Card Active Status must be Y or N")
+
+    def edit_month(self) -> None:
+        mon = self.st["CCUP-NEW-EXPMON"]
+        self.flag["mon"] = "0"
+        if mon in (LOW * 2, "  ", "00"):
+            self._error("mon", " ", "Card expiry month must be between 1 and 12")
+        elif mon.isdigit() and 1 <= int(mon) <= 12:
+            self.flag["mon"] = "1"
+        else:
+            self._error("mon", "0", "Card expiry month must be between 1 and 12")
+
+    def edit_year(self) -> None:
+        year = self.st["CCUP-NEW-EXPYEAR"]
+        if year in (LOW * 4, " " * 4, "0000"):
+            self._error("year", " ", "Invalid card expiry year")
+            return
+        self.flag["year"] = "0"
+        if year.isdigit() and 1950 <= int(year) <= 2099:
+            self.flag["year"] = "1"
+        else:
+            self._error("year", "0", "Invalid card expiry year")
+
+    # 2000-DECIDE-ACTION
+    def decide_action(self) -> None:
+        action, ca = self.action, self.ca
+        if action in (LOW, " ") or self.aid == "PF12":
+            if self.flag["acct"] == "1" and self.flag["card"] == "1":
+                self.read_data()
+                if self.info_msg == DETAILS_FOUND:
+                    self.action = "S"
+        elif action == "S":
+            if not (self.input_error or self.return_msg == NO_CHANGES_DETECTED):
+                self.action = "N"
+        elif action == "E":
+            pass
+        elif action == "N" and self.aid == "PF5":
+            self.write_processing()
+            self.action = {COULD_NOT_LOCK: "L", UPDATE_FAILED: "F",
+                           DATA_CHANGED: "S"}.get(self.return_msg, "C")
+        elif action == "N":
+            pass
+        elif action == "C":
+            self.action = "S"
+            if is_blank(ca["CDEMO-FROM-TRANID"]):
+                ca["CDEMO-ACCT-ID"] = 0
+                ca["CDEMO-CARD-NUM"] = 0
+                ca["CDEMO-ACCT-STATUS"] = LOW
+        else:
+            abend = ("0001" + self.PGM + " " * 50 + "UNEXPECTED DATA SCENARIO".ljust(72))
+            self.t.send_text(abend)
+            self.t.abend("9999")
+
+    # 3000-SEND-MAP
+    def send_map(self) -> None:
+        m, ca, st, t = self.map, self.ca, self.st, self.t
+        action = self.action
+        m.low()
+        t.header(m, self.TRAN, self.PGM)
+        reenter = ca["CDEMO-PGM-CONTEXT"] == "1"
+        if ca["CDEMO-PGM-CONTEXT"] != "0":  # 3200-SETUP-SCREEN-VARS
+            m["ACCTSID"] = LOW if self.cc_acct_id == "0" * 11 else self.cc_acct_id
+            m["CARDSID"] = LOW if self.cc_card_num == "0" * 16 else self.cc_card_num
+            if action in (LOW, " "):
+                for f in ("CRDNAME", "CRDSTCD", "EXPDAY", "EXPMON", "EXPYEAR"):
+                    m[f] = LOW
+            elif action in ("E", "N", "C", "L", "F") and action != "S":
+                m["CRDNAME"] = st["CCUP-NEW-CRDNAME"]
+                m["CRDSTCD"] = st["CCUP-NEW-CRDSTCD"]
+                m["EXPMON"] = st["CCUP-NEW-EXPMON"]
+                m["EXPYEAR"] = st["CCUP-NEW-EXPYEAR"]
+                m["EXPDAY"] = st["CCUP-OLD-EXPDAY"]
+            else:
+                m["CRDNAME"] = st["CCUP-OLD-CRDNAME"]
+                m["CRDSTCD"] = st["CCUP-OLD-CRDSTCD"]
+                m["EXPDAY"] = st["CCUP-OLD-EXPDAY"]
+                m["EXPMON"] = st["CCUP-OLD-EXPMON"]
+                m["EXPYEAR"] = st["CCUP-OLD-EXPYEAR"]
+        # 3250-SETUP-INFOMSG
+        if ca["CDEMO-PGM-CONTEXT"] == "0" or action in (LOW, " "):
+            self.info_msg = PROMPT_FOR_SEARCH_KEYS
+        elif action in ("S", "E", "N", "C", "L", "F"):
+            self.info_msg = {"S": DETAILS_FOUND, "E": PROMPT_FOR_CHANGES,
+                             "N": PROMPT_FOR_CONFIRMATION, "C": CONFIRM_UPDATE_SUCCESS,
+                             "L": INFORM_FAILURE, "F": INFORM_FAILURE}[action]
+        elif not self.info_msg.strip(" " + LOW):
+            self.info_msg = PROMPT_FOR_SEARCH_KEYS
+        m["INFOMSG"] = self.info_msg
+        m["ERRMSG"] = self.return_msg
+        # 3300-SETUP-SCREEN-ATTRS
+        details = ("CRDNAME", "CRDSTCD", "EXPMON", "EXPYEAR")
+        keys_attr, detail_attr = {"S": (DFHBMPRF, DFHBMFSE), "E": (DFHBMPRF, DFHBMFSE),
+                                  "N": (DFHBMPRF, DFHBMPRF), "C": (DFHBMPRF, DFHBMPRF)
+                                  }.get(action, (DFHBMFSE, DFHBMPRF))
+        for f in ("ACCTSID", "CARDSID"):
+            m.attr[f] = keys_attr
+        for f in details:
+            m.attr[f] = detail_attr
+        fl = self.flag
+        if self.info_msg == DETAILS_FOUND or self.return_msg == NO_CHANGES_DETECTED:
+            m.cursor["CRDNAME"] = -1
+        else:
+            for k, f in (("acct", "ACCTSID"), ("card", "CARDSID"), ("name", "CRDNAME"),
+                         ("status", "CRDSTCD"), ("mon", "EXPMON"), ("year", "EXPYEAR")):
+                if fl[k] in ("0", " "):
+                    m.cursor[f] = -1
+                    break
+            else:
+                m.cursor["ACCTSID"] = -1
+        if ca["CDEMO-LAST-MAPSET"].rstrip() == "COCRDLI":
+            m.color["ACCTSID"] = m.color["CARDSID"] = DFHDFCOL
+        for k, f in (("acct", "ACCTSID"), ("card", "CARDSID")):
+            if fl[k] == "0":
+                m.color[f] = DFHRED
+            if fl[k] == " " and reenter:
+                m[f] = "*"
+                m.color[f] = DFHRED
+        if action == "E":
+            for k, f in (("name", "CRDNAME"), ("status", "CRDSTCD"), ("mon", "EXPMON"),
+                         ("year", "EXPYEAR")):
+                if fl[k] == "0":
+                    m.color[f] = DFHRED
+                if fl[k] == " ":
+                    m[f] = "*"
+                    m.color[f] = DFHRED
+        m.color["EXPDAY"] = DFHBMDAR
+        m.attr["INFOMSG"] = DFHBMDAR if not self.info_msg.strip(" " + LOW) else DFHBMBRY
+        if self.info_msg == PROMPT_FOR_CONFIRMATION:
+            m.attr["FKEYSC"] = DFHBMBRY
+        t.send_map(m, ("CURSOR", "ERASE", "FREEKB"))
+
+    # 9000-READ-DATA
+    def read_data(self) -> None:
+        st = self.st
+        for f in ("ACCTID", "CARDID", "CVV-CD", "CRDNAME", "EXPYEAR", "EXPMON", "EXPDAY", "CRDSTCD"):
+            st[f"CCUP-OLD-{f}"] = ""
+        st["CCUP-OLD-ACCTID"] = self.cc_acct_id
+        st["CCUP-OLD-CARDID"] = self.cc_card_num
+        resp, raw = self.t.files.read("CARDDAT", self.cc_card_num)
+        if raw is not None:
+            self.card = CARD.wrap(raw)
+        if resp == 0:
+            self.info_msg = DETAILS_FOUND
+        elif resp == 13:
+            self.input_error = True
+            self.flag["acct"] = self.flag["card"] = "0"
+            self.return_msg = self.return_msg or "Did not find cards for this search condition"
+        else:
+            self.input_error = True
+            if not self.return_msg:
+                self.flag["acct"] = "0"
+            self.return_msg = file_error_message("READ", "CARDDAT", resp)
+        if self.info_msg == DETAILS_FOUND:
+            card = self.card
+            exp = card["CARD-EXPIRAION-DATE"]
+            st["CCUP-OLD-CVV-CD"] = card["CARD-CVV-CD"]
+            st["CCUP-OLD-CRDNAME"] = card["CARD-EMBOSSED-NAME"].translate(UPPER)
+            st["CCUP-OLD-EXPYEAR"], st["CCUP-OLD-EXPMON"] = exp[0:4], exp[5:7]
+            st["CCUP-OLD-EXPDAY"] = exp[8:10]
+            st["CCUP-OLD-CRDSTCD"] = card["CARD-ACTIVE-STATUS"]
+
+    # 9200-WRITE-PROCESSING
+    def write_processing(self) -> None:
+        st, f = self.st, self.t.files
+        resp, raw = f.read("CARDDAT", self.cc_card_num, update=True)
+        if resp != 0:
+            self.input_error = True
+            self.return_msg = self.return_msg or COULD_NOT_LOCK
+            return
+        card = CARD.wrap(raw)
+        exp = card["CARD-EXPIRAION-DATE"]
+        name = card["CARD-EMBOSSED-NAME"].translate(UPPER)
+        current = (card["CARD-CVV-CD"], name, exp[0:4], exp[5:7], exp[8:10],
+                   card["CARD-ACTIVE-STATUS"])
+        old = tuple(st[f"CCUP-OLD-{k}"] for k in
+                    ("CVV-CD", "CRDNAME", "EXPYEAR", "EXPMON", "EXPDAY", "CRDSTCD"))
+        if current != old:  # 9300-CHECK-CHANGE-IN-REC
+            self.return_msg = DATA_CHANGED
+            for k, v in zip(("CVV-CD", "CRDNAME", "EXPYEAR", "EXPMON", "EXPDAY", "CRDSTCD"),
+                            current):
+                st[f"CCUP-OLD-{k}"] = v
+            return
+        for k in ("NUM", "EMBOSSED-NAME", "EXPIRAION-DATE", "ACTIVE-STATUS"):
+            st[f"CARD-UPDATE-{k}"] = ""
+        st.put("CARD-UPDATE-NUM", st["CCUP-NEW-CARDID"])
+        st.put("CARD-UPDATE-ACCT-ID", self.cc_acct_id)
+        # CCUP-NEW-CVV-CD is never filled: its spaces reach the file unchanged (ruling D-CRD-01)
+        st.put("CARD-UPDATE-CVV-CD", st["CCUP-NEW-CVV-CD"])
+        st["CARD-UPDATE-EMBOSSED-NAME"] = st["CCUP-NEW-CRDNAME"]
+        st["CARD-UPDATE-EXPIRAION-DATE"] = (st["CCUP-NEW-EXPYEAR"] + "-" + st["CCUP-NEW-EXPMON"]
+                                            + "-" + st["CCUP-NEW-EXPDAY"])
+        st["CARD-UPDATE-ACTIVE-STATUS"] = st["CCUP-NEW-CRDSTCD"]
+        if f.rewrite("CARDDAT", st.raw[179:]) != 0:
+            self.return_msg = UPDATE_FAILED
+
+
+def run_cocrdupc(t: Task) -> None:
+    COCRDUPC(t).main()
