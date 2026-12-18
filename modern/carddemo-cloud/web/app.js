@@ -3,7 +3,6 @@
 // stays on the server. DOM is built with textContent only, never innerHTML.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const FKEYS = { F3: "PF3", F4: "PF4", F5: "PF5", F7: "PF7", F8: "PF8", F12: "PF12" };
   let view = null;
   let busy = false;
 
@@ -221,9 +220,10 @@
     send("ENTER");
   });
   document.addEventListener("keydown", (e) => {
-    const aid = FKEYS[e.key];
-    if (!aid || !view || view.kind !== "map") return;
-    if (!(view.keys || []).some((k) => k.aid === aid)) return;
+    // like a 3270, every PF key reaches the program, listed on the screen or not
+    const m = /^F([1-9]|1[0-2])$/.exec(e.key);
+    if (!m || !view || view.kind !== "map") return;
+    const aid = "PF" + m[1];
     e.preventDefault();
     send(aid);
   });

@@ -79,14 +79,18 @@ def test_batch_runs_in_shadow_and_is_exactly_once():
     c = TestClient(app)
     live_before = app.state.base.get("accounts", "00000000001")
     replay = c.post("/api/v1/batch/posttran", json={}, headers=AUTH).json()
-    # seeding already posted dailytran.txt: every posted record is a duplicate, none re-applied
+    # seeding posted 262 of dailytran.txt: each is a duplicate, never re-validated or re-applied
     assert replay["transactions_written"] == 0 and not replay["abended"]
-    assert len(replay["duplicates"]) == 221 and app.state.shadow.overlay.keys("accounts") == []
+    assert len(replay["duplicates"]) == 262 and app.state.shadow.overlay.keys("accounts") == []
+    posted = set(replay["duplicates"])
     r = c.post("/api/v1/batch/intcalc", json={"parm_date": "2022071800"}, headers=AUTH).json()
     assert r["mode"] == "shadow" and r["transactions_written"] > 0
     again = c.post("/api/v1/batch/intcalc", json={"parm_date": "2022071800"}, headers=AUTH).json()
     assert again["transactions_written"] == 0 and again["duplicates"]
     assert app.state.base.get("accounts", "00000000001") == live_before
+    after = c.post("/api/v1/batch/posttran", json={}, headers=AUTH).json()
+    assert set(after["duplicates"]) == posted  # applied ones are never re-validated as rejects
+    assert not posted & {r["transaction_id"] for r in after["rejects"]}
     changes = c.get("/api/v1/shadow/changes", headers=AUTH).json()
     assert "00000000001" in changes["accounts"]
     bad = c.post("/api/v1/batch/intcalc", json={"parm_date": "x"}, headers=AUTH)
@@ -231,3 +235,39 @@ def test_ebcdic_high_values_sort_after_every_key(app, client):
     screen(client, ACTIDIN="00000000002")
     v = screen(client, ACTIDIN="00000000002", CONFIRM="Y")
     assert f"Your Transaction ID is {int(top) + 1:016d}" in v["messages"]["error"], v["messages"]
+
+
+def test_sign_off_clears_identity_and_idle_sessions_expire(app):
+    c = TestClient(app)
+    c.post("/api/terminal/start")
+    screen(c, USERID="TEST-ADM", PASSWD="adm1n")
+    v = screen(c, "PF3")
+    assert v["title"] == "Sign-on" and not v["signed_on"] and v["user"] is None
+    before = c.cookies.get("carddemo_sid")
+    assert screen(c, USERID="TEST-USR", PASSWD="us3r")["user"] == "TEST-USR"
+    assert c.cookies.get("carddemo_sid") != before
+    app.state.region.sessions[c.cookies.get("carddemo_sid")].touched -= 16 * 60
+    r = c.post("/api/terminal/input", json={"aid": "ENTER", "fields": {}})
+    assert r.status_code == 409 and r.json()["kind"] == "expired"
+
+
+def test_full_region_evicts_anonymous_sessions_first(monkeypatch):
+    app = create_app(api_token="test-token", clock=lambda: NOW, env=ENV)
+    c = TestClient(app)
+    c.post("/api/terminal/start")
+    screen(c, USERID="TEST-USR", PASSWD="us3r")
+    sid = c.cookies.get("carddemo_sid")
+    app.state.region.sessions[sid].touched -= 600  # the oldest, but signed on
+    monkeypatch.setattr("carddemo.terminal.MAX_SESSIONS", 2)
+    for _ in range(4):
+        TestClient(app).post("/api/terminal/start")
+    assert sid in app.state.region.sessions
+
+
+def test_rejected_search_is_not_paged_and_past_end_is_flag_based(client):
+    r = client.get("/api/v1/transactions?start_id=abc&page=2", headers=AUTH)
+    assert r.status_code == 422 and r.json()["return_code"] == "08"
+    last = client.get("/api/v1/users?page=1", headers=AUTH).json()
+    assert not last["more_data"]
+    past = client.get("/api/v1/users?page=2", headers=AUTH).json()
+    assert past["return_code"] == "04" and past["records"] == []

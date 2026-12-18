@@ -84,9 +84,12 @@ def diff(cobol: dict, modern: dict) -> list[str]:
             out.append(f"{name}: {len(a)} records in COBOL, {len(b)} in modern")
         for i, (ra, rb) in enumerate(zip(a, b, strict=False)):
             fa, fb = layout.wrap(ra[: layout.length]), layout.wrap(rb[: layout.length])
+            before = len(out)
             for field in layout.items:
                 if fa[field] != fb[field]:
                     out.append(f"{name}[{i}].{field}: cobol={fa[field]!r} modern={fb[field]!r}")
+            if len(out) == before and fa.raw != fb.raw:
+                out.append(f"{name}[{i}] FILLER bytes: cobol={fa.raw!r} modern={fb.raw!r}")
             if ra[layout.length :] != rb[layout.length :]:
                 out.append(
                     f"{name}[{i}] trailer: {ra[layout.length :]!r} != {rb[layout.length :]!r}"

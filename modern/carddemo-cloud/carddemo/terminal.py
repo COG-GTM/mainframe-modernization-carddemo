@@ -50,6 +50,12 @@ HEADER_FIELDS = {"TRNNAME", "PGMNAME", "CURDATE", "CURTIME", "TITLE01", "TITLE02
 MESSAGE_FIELDS = {"ERRMSG": "error", "INFOMSG": "info"}
 SESSION_IDLE_SECONDS = 15 * 60
 MAX_SESSIONS = 1000
+# List programs' input-validation literals (COCRDLIC 2210/2220-EDIT, COTRN00C PROCESS-ENTER-KEY)
+INPUT_REJECTED = {
+    "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER",
+    "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER",
+    "Tran ID must be Numeric ...",
+}
 MAX_XCTL = 10
 WRITE_CMDS = {"WRITE", "REWRITE", "DELETE"}
 
@@ -89,7 +95,13 @@ def paging(program: str, commarea: str | None) -> dict | None:
         st = CCLI_THIS.wrap(commarea[n : n + CCLI_THIS.length].ljust(CCLI_THIS.length))
         screen = st["WS-CA-SCREEN-NUM"]
         page = int(screen) if screen.isdigit() else 0
-        return {"page": page, "has_prev": page > 1, "has_next": st["WS-CA-NEXT-PAGE-IND"] == "Y"}
+        # WS-CA-SCREEN-NUM is PIC 9(1): the tenth page shows as 0 and can still go back
+        wrapped = page == 0 and not is_blank(st["WS-CA-FIRST-CARD-NUM"])
+        return {
+            "page": page,
+            "has_prev": page > 1 or wrapped,
+            "has_next": st["WS-CA-NEXT-PAGE-IND"] == "Y",
+        }
     return None
 
 
@@ -322,7 +334,11 @@ class Region:
             s.touched = now
             return sid, s
         while len(self.sessions) >= MAX_SESSIONS:
-            del self.sessions[min(self.sessions, key=lambda k: self.sessions[k].touched)]
+            oldest = min(
+                self.sessions,
+                key=lambda k: (self.sessions[k].user is not None, self.sessions[k].touched),
+            )
+            del self.sessions[oldest]
         sid = secrets.token_urlsafe(32)
         self.sessions[sid] = Session()
         return sid, self.sessions[sid]
@@ -377,6 +393,8 @@ class Region:
                     "message": f"Transaction abended with code {res.abend}",
                 }
                 return s.view
+            if res.program == "COSGN00C":
+                s.user = s.user_type = None
             if res.return_transid:
                 s.transid, s.commarea = res.return_transid.strip(), res.commarea
             else:
@@ -412,8 +430,12 @@ class Region:
         commarea: str | None = ca.raw
         events: list = []
         held: dict[str, str] = {}
+        past_end = False
         with self.lock:
             for aid, typed in steps:
+                pager = paging(program, commarea)
+                if aid == "PF8" and pager and not pager["has_next"]:
+                    past_end = True  # the program repaints instead of paging
                 maps_in = None if typed is None else {mp: {**held, **typed}}
                 res = self.task(program, aid, commarea, maps_in)
                 events = res.file_events
@@ -422,11 +444,14 @@ class Region:
                 if any(e.cmd in WRITE_CMDS for e in events):
                     raise RegionError(f"{program} attempted a write during an inquiry")
                 commarea, held = res.commarea, held_fields(res.screens[-1])
+                if typed and res.screens[-1].fields.get("ERRMSGO", "").strip() in INPUT_REJECTED:
+                    break
         screen = res.screens[-1]
         return {
             "fields": {k[:-1]: v for k, v in screen.fields.items() if k.endswith("O")},
             "events": events,
             "pager": paging(program, commarea),
+            "past_end": past_end,
             "notfound": any(e.resp == NOTFND for e in events),
         }
 

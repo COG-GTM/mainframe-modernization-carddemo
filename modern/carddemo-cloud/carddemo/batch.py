@@ -94,10 +94,19 @@ class PostTran(_Batch):
             for raw in daily:  # 1000-DALYTRAN-GET-NEXT
                 tran = DALYTRAN.wrap(raw)
                 count += 1
-                reason, desc = self.validate_tran(tran)
+                key = tran["DALYTRAN-ID"]
+                if not self.store.claim(self.SCOPE, key, {"card": tran["DALYTRAN-CARD-NUM"]}):
+                    out.duplicates.append(key)  # already applied: not re-validated
+                    continue
+                try:
+                    reason, desc = self.validate_tran(tran)
+                except BaseException:
+                    self.store.release(self.SCOPE, key)
+                    raise
                 if reason == 0:
                     self.post_transaction(tran)
                 else:
+                    self.store.release(self.SCOPE, key)
                     rejects += 1
                     out.rejects.append(raw + f"{reason:04d}" + desc.ljust(76))  # 2500
         except Abend:
@@ -134,11 +143,8 @@ class PostTran(_Batch):
         return reason, desc
 
     def post_transaction(self, tran: Rec) -> None:
-        """2000-POST-TRANSACTION, claimed by DALYTRAN-ID before the first write."""
+        """2000-POST-TRANSACTION; run() claimed DALYTRAN-ID before validating."""
         key = tran["DALYTRAN-ID"]
-        if not self.store.claim(self.SCOPE, key, {"card": tran["DALYTRAN-CARD-NUM"]}):
-            self.out.duplicates.append(key)
-            return
         record = tran.raw[:304] + self.db2_ts + " " * 20  # TRAN-RECORD, TRAN-PROC-TS now
         wrote = False
         try:

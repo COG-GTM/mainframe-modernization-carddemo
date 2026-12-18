@@ -28,7 +28,7 @@ from .cics import ENDFILE, NORMAL, NOTFND
 from .copybooks import DALYTRAN, datasets
 from .seed import DATA_DIR, read_records, seed
 from .store import Collation, DocumentStore, MemoryStore, OverlayStore, SqliteStore
-from .terminal import Region, RegionError
+from .terminal import INPUT_REJECTED, Region, RegionError
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 COOKIE = "carddemo_sid"
@@ -115,12 +115,6 @@ LISTS = {  # program -> (rows per page, {json name: field name pattern}, key)
     ),
 }
 HTTP_OF = {"00": 200, "04": 404, "08": 422, "12": 502}
-# List programs' input-validation literals (COCRDLIC 2210/2220-EDIT, COTRN00C PROCESS-ENTER-KEY)
-INPUT_REJECTED = {
-    "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER",
-    "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER",
-    "Tran ID must be Numeric ...",
-}
 MAX_BODY_BYTES = 4 * 1024 * 1024
 
 
@@ -239,7 +233,12 @@ def create_app(
             return JSONResponse(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
-        sid, session = region.session(sid)
+        live, session = region.session(sid)
+        if live != sid:  # idled out: tell the browser instead of answering from a new session
+            region.sessions.pop(live, None)
+            return JSONResponse(
+                {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
+            )
         was_signed_on = bool(session.user)
         try:
             view = region.converse(session, body.aid, body.fields)
@@ -269,7 +268,7 @@ def create_app(
             for i in range(1, rows + 1)
         ]
         body = envelope(program, out, [r for r in records if r[key]], is_list=True)
-        if body["return_code"] == "00" and body["page"] is not None and body["page"] < page:
+        if body["return_code"] == "00" and out["past_end"]:
             # past the last page the program repaints the last one; that is not page `page`
             body.update(return_code="04", records=[], record_count=0, more_data=False)
         body["page_size"] = rows
