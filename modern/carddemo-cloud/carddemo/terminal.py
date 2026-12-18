@@ -323,25 +323,29 @@ class Region:
         self.clock = clock
         self.sessions: dict[str, Session] = {}
         self.lock = threading.Lock()
+        self.sessions_lock = threading.Lock()  # sessions are looked up outside the task lock
 
     # -- sessions
     def session(self, sid: str | None) -> tuple[str, Session]:
-        now = time.monotonic()
-        for k in [k for k, s in self.sessions.items() if now - s.touched > SESSION_IDLE_SECONDS]:
-            del self.sessions[k]
-        if sid and sid in self.sessions:
-            s = self.sessions[sid]
-            s.touched = now
-            return sid, s
-        while len(self.sessions) >= MAX_SESSIONS:
-            oldest = min(
-                self.sessions,
-                key=lambda k: (self.sessions[k].user is not None, self.sessions[k].touched),
-            )
-            del self.sessions[oldest]
-        sid = secrets.token_urlsafe(32)
-        self.sessions[sid] = Session()
-        return sid, self.sessions[sid]
+        with self.sessions_lock:
+            now = time.monotonic()
+            for k in [
+                k for k, s in self.sessions.items() if now - s.touched > SESSION_IDLE_SECONDS
+            ]:
+                del self.sessions[k]
+            if sid and sid in self.sessions:
+                s = self.sessions[sid]
+                s.touched = now
+                return sid, s
+            while len(self.sessions) >= MAX_SESSIONS:
+                oldest = min(
+                    self.sessions,
+                    key=lambda k: (self.sessions[k].user is not None, self.sessions[k].touched),
+                )
+                del self.sessions[oldest]
+            sid = secrets.token_urlsafe(32)
+            self.sessions[sid] = Session()
+            return sid, self.sessions[sid]
 
     def task(self, program: str, aid: str, commarea: str | None, maps_in=None) -> TaskResult:
         files = Files(self.store, self.datasets)

@@ -222,7 +222,8 @@ def create_app(
     def terminal_start(request: Request) -> Response:
         old = request.cookies.get(COOKIE)
         if old:
-            region.sessions.pop(old, None)
+            with region.sessions_lock:
+                region.sessions.pop(old, None)
         sid, session = region.session(None)
         return terminal_reply(sid, region.converse(session, "ENTER", None))
 
@@ -235,7 +236,8 @@ def create_app(
             )
         live, session = region.session(sid)
         if live != sid:  # idled out: tell the browser instead of answering from a new session
-            region.sessions.pop(live, None)
+            with region.sessions_lock:
+                region.sessions.pop(live, None)
             return JSONResponse(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
@@ -245,9 +247,10 @@ def create_app(
         except RegionError as exc:
             raise HTTPException(400, str(exc)) from None
         if session.user and not was_signed_on:  # new session id at sign-on (no fixation)
-            region.sessions.pop(sid, None)
-            sid = secrets.token_urlsafe(32)
-            region.sessions[sid] = session
+            with region.sessions_lock:
+                region.sessions.pop(sid, None)
+                sid = secrets.token_urlsafe(32)
+                region.sessions[sid] = session
         return terminal_reply(sid, view)
 
     # ---------------------------------------------------------------- inquiries
