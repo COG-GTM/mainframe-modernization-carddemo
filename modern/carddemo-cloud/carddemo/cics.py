@@ -137,9 +137,9 @@ class Dataset:
     layout: Layout
     key_off: int
     key_len: int
-    unique: bool = True
-    to_doc: Callable[[Rec], dict] | None = None
-    from_doc: Callable[[dict], str] | None = None
+    unique: bool
+    to_doc: Callable[[Rec], dict]
+    from_doc: Callable[[dict], str]
 
 
 @dataclass
@@ -362,7 +362,7 @@ class Task:
         self.applid, self.sysid = applid, sysid
         self.files = files
         self.eibaid = aid
-        self.commarea_in = commarea
+        self.commarea_in = commarea or ""
         self.eibcalen = len(commarea) if commarea else 0
         self.maps_in = maps_in or {}
         self.now = now or datetime.now()

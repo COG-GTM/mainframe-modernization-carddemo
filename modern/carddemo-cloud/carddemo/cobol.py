@@ -279,7 +279,7 @@ class Layout:
         return "".join(buf)
 
     def _roots(self) -> list[F]:
-        names = set()
+        names: set[str] = set()
         for _, f in self.items.values():
             names.update(c.name for c in f.children)
         return [f for n, (_, f) in self.items.items() if n not in names]
@@ -314,7 +314,7 @@ def _initial_text(f: F) -> str:
     if f.kind in ("X", "G"):
         v = str(f.value)
         return (v * f.length)[: f.length] if v in (LOW, HIGH) else v.ljust(f.length)[: f.length]
-    return encode_zoned(Decimal(f.value), f.length, f.scale, f.kind == "S9")
+    return encode_zoned(Decimal(str(f.value)), f.length, f.scale, f.kind == "S9")
 
 
 class Rec:

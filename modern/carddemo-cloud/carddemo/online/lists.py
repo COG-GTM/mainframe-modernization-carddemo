@@ -7,6 +7,8 @@ codes, the key field and how a row is populated.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from ..cics import Task
 from ..cobol import HIGH, LOW, N, X, edit, is_blank, is_numeric
 from ..copybooks import TRAN as TRAN_REC
@@ -25,7 +27,11 @@ class _ListProgram(SimpleProgram):
     REC = USRSEC
     KEYFIELD = ""
     ID = ""
-    SEL = {}
+    SEL: dict[str, str] = {}
+    FIRST = LAST = SEL_FLG = SELECTED = ""
+    row_id: Callable[[int], str]
+    row_field: Callable[[str, int], str]
+    populate_row: Callable[[int], None]
     INVALID_SEL = ""
     ROW_FIELDS: tuple[str, ...] = ()
     LOOKUP_ERR = ""

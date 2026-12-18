@@ -14,6 +14,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parents[1] / "carddemo" / "contracts" / "bms_maps.json"
@@ -61,6 +62,7 @@ def _operands(text: str) -> dict[str, str]:
             out[key], i = text[i + 1 : j], j + 1
         else:
             m2 = re.match(r"[^,\s]*", text[i:])
+            assert m2 is not None  # the pattern matches the empty string
             out[key], i = m2[0], i + len(m2[0])
     return out
 
@@ -94,7 +96,7 @@ def build() -> dict:
     for bms in sorted((ROOT / "app" / "bms").glob("*.bms")):
         mapset = bms.stem.upper()
         sym = _symbolic(ROOT / "app" / "cpy-bms" / f"{mapset}.CPY")
-        current = None
+        current: Any = None
         for label, op, text in _statements(bms):
             ops = _operands(text)
             if op == "DFHMDI":

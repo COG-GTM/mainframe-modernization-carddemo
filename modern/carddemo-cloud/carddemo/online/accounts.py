@@ -706,7 +706,7 @@ class COACTUPC(CcardProgram):
         """1205-COMPARE-OLD-NEW: raw compares, or UPPER-CASE(TRIM()) where the COBOL says so."""
         st = self.st
 
-        def norm(item: str) -> tuple[str, str]:
+        def norm(item: str) -> tuple[str, ...]:
             return tuple(
                 st[f"ACUP-{s}-{item}"].strip(" ").translate(TO_UPPER) for s in ("NEW", "OLD")
             )
@@ -1050,7 +1050,7 @@ class COACTUPC(CcardProgram):
                 st[p + "CUST-PHONE-NUM-1"],
                 st[p + "CUST-PHONE-NUM-2"],
             )
-            parts = (
+            parts: tuple[str, ...] = (
                 ssn[0:3],
                 ssn[3:5],
                 ssn[5:9],

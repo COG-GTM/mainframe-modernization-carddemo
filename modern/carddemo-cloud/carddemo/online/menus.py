@@ -87,7 +87,7 @@ class Menu:
         ):
             self.err, self.message = True, "No access - Admin Only option... "
             self.send_menu_screen()
-        if not self.err:
+        if not self.err and num:
             name, pgm = self.OPTIONS[num - 1][1], self.OPTIONS[num - 1][2]
             if pgm[:5] != "DUMMY":
                 self.ca["CDEMO-FROM-TRANID"] = self.TRAN

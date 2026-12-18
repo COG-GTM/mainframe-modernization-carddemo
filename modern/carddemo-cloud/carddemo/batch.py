@@ -17,6 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal, localcontext
+from typing import NoReturn
 
 from .cobol import Rec, fit
 from .copybooks import ACCOUNT, DALYTRAN, DISCGRP, TCATBAL, TRAN, XREF, datasets
@@ -57,7 +58,7 @@ class _Batch:
         doc = self.store.get(ds.collection, key)
         return None if doc is None else ds.layout.wrap(ds.from_doc(doc))
 
-    def abend(self, message: str, status: str) -> None:
+    def abend(self, message: str, status: str) -> NoReturn:
         """DISPLAY message, 9910-DISPLAY-IO-STATUS, 9999-ABEND-PROGRAM."""
         self.out.sysout += [message, f"FILE STATUS IS: NNNN00{status}", "ABENDING PROGRAM"]
         self.out.abended = True

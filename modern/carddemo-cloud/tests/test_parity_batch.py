@@ -77,7 +77,7 @@ def diff(cobol: dict, modern: dict) -> list[str]:
         if a == b:
             continue
         layout: Layout | None = LAYOUTS.get(name)
-        if not isinstance(a, list) or layout is None:
+        if not isinstance(a, list) or not isinstance(b, list) or layout is None:
             out.append(f"{name}: cobol={a!r} modern={b!r}")
             continue
         if len(a) != len(b):

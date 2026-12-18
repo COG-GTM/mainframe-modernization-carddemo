@@ -12,6 +12,7 @@ import sys
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import cast
 
 from carddemo.cics import Files, Task, run_program
 from carddemo.copybooks import datasets as modern_datasets
@@ -142,7 +143,7 @@ class Conversation:
 
     def step(self, s: Step) -> list[str]:
         ca_o = self.ca_o if s.commarea is CHAIN else s.commarea
-        ca_m = self.ca_m if s.commarea is CHAIN else s.commarea
+        ca_m = cast("str | None", self.ca_m if s.commarea is CHAIN else s.commarea)
         maps_o, maps_m = None, None
         if s.fields is not None:
             mp = s.map or _default_map(s.program)
