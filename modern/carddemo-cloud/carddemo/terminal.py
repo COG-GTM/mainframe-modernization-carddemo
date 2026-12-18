@@ -64,6 +64,10 @@ class RegionError(Exception):
     pass
 
 
+class SessionExpired(RegionError):
+    pass
+
+
 @dataclass
 class Session:
     transid: str | None = None
@@ -322,7 +326,7 @@ class Region:
         self.datasets = datasets()
         self.clock = clock
         self.sessions: dict[str, Session] = {}
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         self.sessions_lock = threading.Lock()  # sessions are looked up outside the task lock
 
     # -- sessions
@@ -354,6 +358,23 @@ class Region:
         )
 
     # -- the terminal
+    def converse_as(
+        self, sid: str, s: Session, aid: str, fields: dict[str, str] | None
+    ) -> tuple[str, dict]:
+        """converse for the session still registered under sid. Sign-on moves it to a new
+        sid inside the task lock, so no request holding the old sid sees the signed-on screen."""
+        with self.lock:
+            if self.sessions.get(sid) is not s:
+                raise SessionExpired(sid)
+            was_signed_on = bool(s.user)
+            view = self.converse(s, aid, fields)
+            if s.user and not was_signed_on:
+                with self.sessions_lock:
+                    self.sessions.pop(sid, None)
+                    sid = secrets.token_urlsafe(32)
+                    self.sessions[sid] = s
+            return sid, view
+
     def converse(self, s: Session, aid: str, fields: dict[str, str] | None) -> dict:
         if aid not in AIDS:
             raise RegionError(f"unknown AID {aid!r}")

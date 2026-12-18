@@ -152,6 +152,7 @@ class Conversation:
         r_o = self.oracle.run(s.program, s.aid, ca_o, maps_o, s.faults, DATE, TIME, env=s.env)
         stub = BY_NAME.get(s.env.get("CEEDAYS_RESULT", "VALID"), (4, 2522))
         self.modern.faults = [f.split() for f in s.faults]
+        self.modern._journal = []  # each task is its own unit of work, as in Region.task
         self.modern.events = []
         r_m = run_program(
             PROGRAMS[s.program],

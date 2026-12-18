@@ -102,6 +102,11 @@ def add_deltas(
     from ..cobol import fit
 
     out = dict(doc)
+    if "_raw" in out:  # raw bytes kept for a field would hide its new value
+        changed = set(deltas) | set(sets or {})
+        out["_raw"] = {
+            k: v for k, v in out["_raw"].items() if k.lower().replace("-", "_") not in changed
+        }
     for field, delta in deltas.items():
         value = Decimal(out.get(field) or "0") + delta
         if digits and field in digits:

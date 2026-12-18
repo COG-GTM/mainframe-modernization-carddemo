@@ -5,11 +5,16 @@ server-held terminal session."""
 from __future__ import annotations
 
 from datetime import datetime
+from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
 
 from carddemo.api import create_app
+from carddemo.batch import PostTran
+from carddemo.seed import DATA_DIR
+from carddemo.store.base import add_deltas
+from carddemo.terminal import SessionExpired
 
 NOW = datetime(2024, 3, 15, 10, 11, 12)
 ENV = {"CARDDEMO_SEED_ADMIN_PASSWORD": "adm1n", "CARDDEMO_SEED_USER_PASSWORD": "us3r"}
@@ -271,3 +276,35 @@ def test_rejected_search_is_not_paged_and_past_end_is_flag_based(client):
     assert not last["more_data"]
     past = client.get("/api/v1/users?page=2", headers=AUTH).json()
     assert past["return_code"] == "04" and past["records"] == []
+
+
+def test_stale_session_id_cannot_converse_after_sign_on(app):
+    region = app.state.region
+    sid, s = region.session(None)
+    region.converse(s, "ENTER", None)
+    new_sid, view = region.converse_as(sid, s, "ENTER", {"USERID": "TEST-USR", "PASSWD": "us3r"})
+    assert view["user"] == "TEST-USR" and new_sid != sid and sid not in region.sessions
+    with pytest.raises(SessionExpired):
+        region.converse_as(sid, s, "ENTER", {})
+
+
+def test_unexpected_batch_error_reports_partial_claims(monkeypatch):
+    app = create_app(api_token="test-token", clock=lambda: NOW, env=ENV)
+    c = TestClient(app)
+
+    def boom(self, tran):
+        raise RuntimeError("disk full")
+
+    posted = (DATA_DIR / "dailytran.txt").read_text().splitlines()[0]
+    monkeypatch.setattr(PostTran, "validate_tran", lambda self, tran: (0, ""))
+    monkeypatch.setattr(PostTran, "update_account_rec", boom)
+    fresh = {"daily_records": ["9999999999999999" + posted[16:]]}
+    r = c.post("/api/v1/batch/posttran", json=fresh, headers=AUTH)
+    assert r.status_code == 502 and r.json()["detail"] == "batch failed: RuntimeError"
+    assert r.json()["partial"]  # the TCATBAL write landed before the error
+
+
+def test_add_deltas_drops_stale_raw_bytes():
+    doc = {"acct_curr_bal": "1.00", "_raw": {"ACCT-CURR-BAL": "junk", "ACCT-GROUP-ID": "g"}}
+    out = add_deltas(doc, {"acct_curr_bal": Decimal("2.00")})
+    assert out["acct_curr_bal"] == "3.00" and out["_raw"] == {"ACCT-GROUP-ID": "g"}

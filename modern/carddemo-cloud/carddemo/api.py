@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hmac
 import os
-import secrets
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
@@ -28,7 +27,7 @@ from .cics import ENDFILE, NORMAL, NOTFND
 from .copybooks import DALYTRAN, datasets
 from .seed import DATA_DIR, read_records, seed
 from .store import Collation, DocumentStore, MemoryStore, OverlayStore, SqliteStore
-from .terminal import INPUT_REJECTED, Region, RegionError
+from .terminal import INPUT_REJECTED, Region, RegionError, SessionExpired
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 COOKIE = "carddemo_sid"
@@ -241,16 +240,14 @@ def create_app(
             return JSONResponse(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
-        was_signed_on = bool(session.user)
-        try:
-            view = region.converse(session, body.aid, body.fields)
+        try:  # the session id changes at sign-on (no fixation)
+            sid, view = region.converse_as(sid, session, body.aid, body.fields)
+        except SessionExpired:
+            return JSONResponse(
+                {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
+            )
         except RegionError as exc:
             raise HTTPException(400, str(exc)) from None
-        if session.user and not was_signed_on:  # new session id at sign-on (no fixation)
-            with region.sessions_lock:
-                region.sessions.pop(sid, None)
-                sid = secrets.token_urlsafe(32)
-                region.sessions[sid] = session
         return terminal_reply(sid, view)
 
     # ---------------------------------------------------------------- inquiries
@@ -332,6 +329,12 @@ def create_app(
             "sysout": res.sysout,
         }
 
+    def batch_failure(res, exc: Exception) -> JSONResponse:
+        """An unexpected error mid-run: report claims whose writes landed for reconciliation."""
+        return JSONResponse(
+            {"detail": f"batch failed: {type(exc).__name__}", "partial": res.partial}, 502
+        )
+
     @app.post("/api/v1/batch/posttran", dependencies=auth)
     def posttran(body: PostTranRequest):
         """POSTTRAN / CBTRN02C against the shadow overlay; defaults to dailytran.txt."""
@@ -341,14 +344,22 @@ def create_app(
             if daily is not None
             else read_records(DATA_DIR / "dailytran.txt", DALYTRAN.length)
         )
+        job = PostTran(shadow, clock())
         with region.lock:  # a batch step and a terminal task never interleave on a record
-            return batch_body(PostTran(shadow, clock()).run(records))
+            try:
+                return batch_body(job.run(records))
+            except Exception as exc:
+                return batch_failure(job.out, exc)
 
     @app.post("/api/v1/batch/intcalc", dependencies=auth)
     def intcalc(body: IntCalcRequest):
         """INTCALC / CBACT04C against the shadow overlay."""
+        job = IntCalc(shadow, clock())
         with region.lock:
-            return batch_body(IntCalc(shadow, clock()).run(body.parm_date))
+            try:
+                return batch_body(job.run(body.parm_date))
+            except Exception as exc:
+                return batch_failure(job.out, exc)
 
     @app.get("/api/v1/shadow/changes", dependencies=auth)
     def shadow_changes():
