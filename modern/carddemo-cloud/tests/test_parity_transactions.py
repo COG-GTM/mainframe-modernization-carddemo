@@ -55,20 +55,17 @@ def test_tran_list_enter(cobol, tmp_path, fields):
 
 def test_tran_list_to_view(cobol, tmp_path):
     conv = Conversation(cobol, tmp_path, bank(15))
-    assert (
-        run(
-            conv,
-            [
-                Step("COTRN00C", commarea=uca()),
-                Step("COTRN00C", fields={"SEL0004": "S"}),
-                Step("COTRN01C"),
-                Step("COTRN01C", "PF5", fields={}),
-                Step("COTRN00C"),
-                Step("COTRN00C", "PF5", fields={}),
-            ],
-        )
-        == []
-    )
+    diffs = conv.step(Step("COTRN00C", commarea=uca()))
+    tran_id = conv.outcomes[-1][1].screens[-1][1]["TRNID04O"]
+    diffs += conv.step(Step("COTRN00C", fields={"SEL0004": "S", "TRNID04": tran_id}))
+    assert [side.xctl for side in conv.outcomes[-1]] == ["COTRN01C", "COTRN01C"]
+    steps = [
+        Step("COTRN01C"),
+        Step("COTRN01C", "PF5", fields={}),
+        Step("COTRN00C"),
+        Step("COTRN00C", "PF5", fields={}),
+    ]
+    assert diffs + run(conv, steps) == []
 
 
 @pytest.mark.parametrize(

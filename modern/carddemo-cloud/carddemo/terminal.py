@@ -68,6 +68,10 @@ class SessionExpired(RegionError):
     pass
 
 
+class ScreenSuperseded(RegionError):
+    pass
+
+
 @dataclass
 class Session:
     transid: str | None = None
@@ -76,6 +80,7 @@ class Session:
     user_type: str | None = None
     view: dict | None = None
     held: dict[str, str] = field(default_factory=dict)
+    screen: str = ""
     touched: float = field(default_factory=time.monotonic)
 
 
@@ -359,13 +364,20 @@ class Region:
 
     # -- the terminal
     def converse_as(
-        self, sid: str, s: Session, aid: str, fields: dict[str, str] | None
+        self,
+        sid: str,
+        s: Session,
+        aid: str,
+        fields: dict[str, str] | None,
+        screen: str | None = None,
     ) -> tuple[str, dict]:
         """converse for the session still registered under sid. Sign-on moves it to a new
         sid inside the task lock, so no request holding the old sid sees the signed-on screen."""
         with self.lock:
             if self.sessions.get(sid) is not s:
                 raise SessionExpired(sid)
+            if screen is not None and screen != s.screen:  # answered from another tab
+                raise ScreenSuperseded(sid)
             was_signed_on = bool(s.user)
             view = self.converse(s, aid, fields)
             if s.user and not was_signed_on:
@@ -379,6 +391,7 @@ class Region:
         if aid not in AIDS:
             raise RegionError(f"unknown AID {aid!r}")
         with self.lock:
+            s.screen = secrets.token_urlsafe(8)
             program = TRANSACTIONS.get(s.transid or "CC00", "COSGN00C")
             commarea = s.commarea if s.transid else None
             if program != "COSGN00C" and not s.user:

@@ -404,3 +404,14 @@ def test_generated_contracts_match_the_copybooks(tool):
         [sys.executable, str(root / "tools" / tool), "--check"], capture_output=True, text=True
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_input_from_a_superseded_tab_is_refused(client):
+    first = client.post("/api/terminal/start").json()["screen"]
+    second = client.post("/api/terminal/start").json()["screen"]
+    stale = client.post("/api/terminal/input", json={"aid": "ENTER", "fields": {}, "screen": first})
+    assert stale.status_code == 409 and stale.json()["kind"] == "superseded"
+    fresh = client.post(
+        "/api/terminal/input", json={"aid": "ENTER", "fields": {}, "screen": second}
+    )
+    assert fresh.status_code == 200 and fresh.json()["screen"] not in (first, second)

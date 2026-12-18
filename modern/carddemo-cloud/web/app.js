@@ -24,6 +24,7 @@
       body: JSON.stringify(body || {}),
     });
     const data = await res.json().catch(() => ({}));
+    if (res.status === 409 && data.kind === "superseded") return render({ kind: "failure", message: data.message });
     if (res.status === 409) return start("Your session expired. Sign on again.");
     if (!res.ok) {
       return render({ kind: "failure", message: data.detail ? String(data.detail) : "The request failed (HTTP " + res.status + ")." });
@@ -52,7 +53,7 @@
     const key = (view.keys || []).find((k) => k.aid === aid);
     if (key && key.disabled) return;
     busy = true;
-    call("/api/terminal/input", { aid: aid, fields: fieldsToSend() }).finally(() => { busy = false; });
+    call("/api/terminal/input", { aid: aid, fields: fieldsToSend(), screen: view.screen }).finally(() => { busy = false; });
   }
 
   function isArt(text) { return /^[|+%]/.test(text.trim()); }

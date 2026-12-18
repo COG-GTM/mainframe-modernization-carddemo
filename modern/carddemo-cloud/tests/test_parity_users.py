@@ -260,13 +260,15 @@ def test_user_update(cobol, tmp_path, script):
 
 def test_user_update_preselected(cobol, tmp_path):
     conv = Conversation(cobol, tmp_path, {"USRSEC": users(12)})
+    diffs = conv.step(Step("COUSR00C", commarea=ca()))
+    user_id = conv.outcomes[-1][1].screens[-1][1]["USRID03O"]
+    diffs += conv.step(Step("COUSR00C", fields={"SEL0003": "u", "USRID03": user_id}))
+    assert [side.xctl for side in conv.outcomes[-1]] == ["COUSR02C", "COUSR02C"]
     steps = [
-        Step("COUSR00C", commarea=ca()),
-        Step("COUSR00C", fields={"SEL0003": "u"}),
         Step("COUSR02C"),
         Step("COUSR02C", "PF3", fields={}),
     ]
-    assert run(conv, steps) == []
+    assert diffs + run(conv, steps) == []
 
 
 DEL = [

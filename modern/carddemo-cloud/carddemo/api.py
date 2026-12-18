@@ -28,7 +28,7 @@ from .cics import ENDFILE, NORMAL, NOTFND
 from .copybooks import DALYTRAN, datasets
 from .seed import DATA_DIR, read_records, seed
 from .store import Collation, DocumentStore, MemoryStore, OverlayStore, SqliteStore
-from .terminal import INPUT_REJECTED, Region, RegionError, SessionExpired
+from .terminal import INPUT_REJECTED, Region, RegionError, ScreenSuperseded, SessionExpired
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 COOKIE = "carddemo_sid"
@@ -121,6 +121,7 @@ MAX_BODY_BYTES = 4 * 1024 * 1024
 class TerminalInput(BaseModel):
     aid: str = Field(pattern=r"^(ENTER|CLEAR|PA[1-3]|PF([1-9]|1[0-9]|2[0-4]))$")
     fields: dict[str, Annotated[str, Field(max_length=80)]] = Field(default_factory=dict)
+    screen: str | None = Field(default=None, max_length=32)
 
 
 class PostTranRequest(BaseModel):
@@ -236,7 +237,8 @@ def create_app(
             with region.sessions_lock:
                 region.sessions.pop(old, None)
         sid, session = region.session(None)
-        return terminal_reply(sid, region.converse(session, "ENTER", None), request)
+        view = region.converse(session, "ENTER", None)
+        return terminal_reply(sid, {**view, "screen": session.screen}, request)
 
     @app.post("/api/terminal/input")
     def terminal_input(body: TerminalInput, request: Request) -> Response:
@@ -253,14 +255,22 @@ def create_app(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
         try:  # the session id changes at sign-on (no fixation)
-            sid, view = region.converse_as(sid, session, body.aid, body.fields)
+            sid, view = region.converse_as(sid, session, body.aid, body.fields, body.screen)
+        except ScreenSuperseded:
+            return JSONResponse(
+                {
+                    "kind": "superseded",
+                    "message": "This terminal was opened in another tab. Reload to use it here.",
+                },
+                status_code=409,
+            )
         except SessionExpired:
             return JSONResponse(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
         except RegionError as exc:
             raise HTTPException(400, str(exc)) from None
-        return terminal_reply(sid, view, request)
+        return terminal_reply(sid, {**view, "screen": session.screen}, request)
 
     # ---------------------------------------------------------------- inquiries
     def file_error(program: str, exc: Exception) -> JSONResponse:
