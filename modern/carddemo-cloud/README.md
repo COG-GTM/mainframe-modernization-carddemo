@@ -36,7 +36,7 @@ a file whose seed was interrupted is refused at startup (delete it and restart).
 ```bash
 ruff format --check . && ruff check . && mypy --explicit-package-bases carddemo parity tools tests
 CARDDEMO_REQUIRE_PARITY=1 python -m pytest -q   # fails instead of skipping without GnuCOBOL
-python tools/gen_contracts.py --check
+python tools/gen_contracts.py --check && python tools/gen_lookups.py --check   # also run by pytest
 pip install -e '.[ui]' && playwright install chromium   # for ui_check; axe.min.js from npm axe-core
 AXE_JS=/path/to/axe.min.js CARDDEMO_ADMIN_PASSWORD=... CARDDEMO_USER_PASSWORD=... python tools/ui_check.py
 ```

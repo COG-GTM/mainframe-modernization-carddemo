@@ -5,8 +5,11 @@ server-held terminal session."""
 from __future__ import annotations
 
 import sqlite3
+import subprocess
+import sys
 from datetime import datetime
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -392,3 +395,12 @@ def test_interrupted_sqlite_seed_is_refused(tmp_path):
         create_app(
             api_token="test-token", clock=lambda: NOW, env={**ENV, "CARDDEMO_DB": str(partial)}
         )
+
+
+@pytest.mark.parametrize("tool", ["gen_contracts.py", "gen_lookups.py"])
+def test_generated_contracts_match_the_copybooks(tool):
+    root = Path(__file__).resolve().parents[1]
+    run = subprocess.run(
+        [sys.executable, str(root / "tools" / tool), "--check"], capture_output=True, text=True
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
