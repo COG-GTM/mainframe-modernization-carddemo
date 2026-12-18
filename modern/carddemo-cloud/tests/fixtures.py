@@ -81,6 +81,37 @@ XREFS = [xref("4000000000000001", 1, 1), xref("4000000000000002", 2, 2),
          xref("4000000000000005", 5, 5), xref("4000000000000055", 5, 5)]
 
 
+def customer(cust_id: int) -> str:
+    from decimal import Decimal
+
+    from carddemo.copybooks import CUSTOMER
+    r = CUSTOMER.wrap()
+    r["CUST-ID"] = Decimal(cust_id)
+    r["CUST-FIRST-NAME"] = f"TEST-FIRST{cust_id}"
+    r["CUST-MIDDLE-NAME"] = "TEST-M"
+    r["CUST-LAST-NAME"] = f"TEST-LAST{cust_id}"
+    r["CUST-ADDR-LINE-1"] = f"{cust_id} TEST STREET"
+    r["CUST-ADDR-LINE-2"] = "SUITE 0"
+    r["CUST-ADDR-LINE-3"] = "TESTVILLE"
+    r["CUST-ADDR-STATE-CD"] = "ZZ"
+    r["CUST-ADDR-COUNTRY-CD"] = "USA"
+    r["CUST-ADDR-ZIP"] = "00000"
+    r["CUST-PHONE-NUM-1"] = "(000)555-0100"
+    r["CUST-PHONE-NUM-2"] = "(000)555-0199"
+    r["CUST-SSN"] = Decimal(900000000 + cust_id)
+    r["CUST-GOVT-ISSUED-ID"] = f"TEST-ID-{cust_id}"
+    r["CUST-DOB-YYYY-MM-DD"] = "1980-01-01"
+    r["CUST-EFT-ACCOUNT-ID"] = "0000000000"
+    r["CUST-PRI-CARD-HOLDER-IND"] = "Y"
+    r["CUST-FICO-CREDIT-SCORE"] = Decimal(700 + cust_id)
+    return r.raw
+
+
+# account 3 has no customer record; account 6 has a cross-reference but no account record
+CUSTOMERS = [customer(i) for i in (1, 2, 4, 5, 6)]
+XREFS = sorted(XREFS + [xref("4000000000000006", 6, 6)])
+
+
 def bank(n_trans: int = 12) -> dict[str, list[str]]:
-    return {"ACCTDAT": ACCOUNTS, "CCXREF": XREFS, "CXACAIX": XREFS,
+    return {"ACCTDAT": ACCOUNTS, "CCXREF": XREFS, "CXACAIX": XREFS, "CUSTDAT": CUSTOMERS,
             "TRANSACT": [tran(i) for i in range(1, n_trans + 1)]}

@@ -344,6 +344,9 @@ class Task:
     def writeq_td(self, queue: str, data: str) -> int:
         if queue in self.td_faults:
             return IOERR
+        forced = self.files._fault("WRITEQ", queue)
+        if forced:
+            return forced
         self.result.td.append((queue, data))
         return NORMAL
 
