@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import random
 import shutil
 import subprocess
@@ -89,6 +90,8 @@ def corpus() -> list[str]:
 @pytest.fixture(scope="module")
 def gnucobol(tmp_path_factory):
     if not shutil.which("cobc"):
+        if os.environ.get("CARDDEMO_REQUIRE_PARITY") == "1":
+            pytest.fail("CARDDEMO_REQUIRE_PARITY=1 but GnuCOBOL (cobc) is not installed")
         pytest.skip("GnuCOBOL (cobc) not installed: NUMVAL parity NOT checked")
     d = tmp_path_factory.mktemp("numval")
     (d / "NUMVALT.cbl").write_text(PROGRAM)
