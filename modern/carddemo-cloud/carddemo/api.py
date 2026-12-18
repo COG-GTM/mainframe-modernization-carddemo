@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import secrets
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
@@ -114,6 +115,13 @@ LISTS = {  # program -> (rows per page, {json name: field name pattern}, key)
     ),
 }
 HTTP_OF = {"00": 200, "04": 404, "08": 422, "12": 502}
+# List programs' input-validation literals (COCRDLIC 2210/2220-EDIT, COTRN00C PROCESS-ENTER-KEY)
+INPUT_REJECTED = {
+    "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER",
+    "CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER",
+    "Tran ID must be Numeric ...",
+}
+MAX_BODY_BYTES = 4 * 1024 * 1024
 
 
 class TerminalInput(BaseModel):
@@ -138,6 +146,8 @@ def envelope(program: str, out: dict, records: list[dict], is_list: bool) -> dic
     message = fields.get("ERRMSG", "").strip() or fields.get("INFOMSG", "").strip()
     if any(e.resp not in (NORMAL, NOTFND, ENDFILE) for e in out["events"]):
         rc = "12"
+    elif message in INPUT_REJECTED:
+        rc, records = "08", []
     elif records:
         rc = "00"
     elif out["notfound"] or is_list or any(e.resp == ENDFILE for e in out["events"]):
@@ -177,7 +187,13 @@ def create_app(
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
-        response = await call_next(request)
+        length = request.headers.get("content-length")
+        if request.method == "POST" and (not length or not length.isdigit()):
+            response: Response = JSONResponse({"detail": "Content-Length required"}, 411)
+        elif length and length.isdigit() and int(length) > MAX_BODY_BYTES:
+            response = JSONResponse({"detail": "request body too large"}, 413)
+        else:
+            response = await call_next(request)
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
             "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
@@ -224,10 +240,15 @@ def create_app(
                 {"kind": "expired", "message": "Session expired. Sign on again."}, status_code=409
             )
         sid, session = region.session(sid)
+        was_signed_on = bool(session.user)
         try:
             view = region.converse(session, body.aid, body.fields)
         except RegionError as exc:
             raise HTTPException(400, str(exc)) from None
+        if session.user and not was_signed_on:  # new session id at sign-on (no fixation)
+            region.sessions.pop(sid, None)
+            sid = secrets.token_urlsafe(32)
+            region.sessions[sid] = session
         return terminal_reply(sid, view)
 
     # ---------------------------------------------------------------- inquiries
@@ -248,6 +269,9 @@ def create_app(
             for i in range(1, rows + 1)
         ]
         body = envelope(program, out, [r for r in records if r[key]], is_list=True)
+        if body["return_code"] == "00" and body["page"] is not None and body["page"] < page:
+            # past the last page the program repaints the last one; that is not page `page`
+            body.update(return_code="04", records=[], record_count=0, more_data=False)
         body["page_size"] = rows
         status = 200 if body["return_code"] in ("00", "04") else HTTP_OF[body["return_code"]]
         return JSONResponse(body, status_code=status)
@@ -315,12 +339,14 @@ def create_app(
             if daily is not None
             else read_records(DATA_DIR / "dailytran.txt", DALYTRAN.length)
         )
-        return batch_body(PostTran(shadow, clock()).run(records))
+        with region.lock:  # a batch step and a terminal task never interleave on a record
+            return batch_body(PostTran(shadow, clock()).run(records))
 
     @app.post("/api/v1/batch/intcalc", dependencies=auth)
     def intcalc(body: IntCalcRequest):
         """INTCALC / CBACT04C against the shadow overlay."""
-        return batch_body(IntCalc(shadow, clock()).run(body.parm_date))
+        with region.lock:
+            return batch_body(IntCalc(shadow, clock()).run(body.parm_date))
 
     @app.get("/api/v1/shadow/changes", dependencies=auth)
     def shadow_changes():
@@ -343,6 +369,7 @@ def main() -> None:  # pragma: no cover - exercised by the browser run
         create_app(),
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "8000")),
+        access_log=False,  # request paths carry card numbers
     )
 
 
